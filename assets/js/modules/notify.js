@@ -1,0 +1,23 @@
+const NOTIFY_TIMEOUT = 5000;
+
+let container = null;
+
+export function initNotify() {
+    if (container) return;
+
+    container = document.createElement('div');
+    container.className = 'notify-list';
+    container.setAttribute('aria-live', 'polite');
+    document.body.append(container);
+}
+
+export function notify(message, type = 'info') {
+    if (!container) initNotify();
+
+    const toast = document.createElement('p');
+    toast.className = `notify notify--${type}`;
+    toast.textContent = message;
+    container.append(toast);
+
+    window.setTimeout(() => toast.remove(), NOTIFY_TIMEOUT);
+}

@@ -1,0 +1,37 @@
+.categories {
+    position: relative;
+    padding-block: var(--space-section);
+    overflow: hidden;
+}
+
+.categories__decor {
+    top: -1rem;
+    left: -0.5rem;
+    width: 15rem;
+    opacity: 0.92;
+}
+
+.categories__inner {
+    position: relative;
+    z-index: var(--z-base);
+    display: grid;
+    gap: var(--space-8);
+}
+
+.categories__list {
+    display: grid;
+    gap: var(--space-6);
+}
+
+@media (min-width: 48em) {
+    .categories__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 64em) {
+    .categories__list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-6);
+    }
+}

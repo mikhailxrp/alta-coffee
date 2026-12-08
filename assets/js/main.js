@@ -1,0 +1,17 @@
+import { initNotify } from './modules/notify.js';
+import { initMobileMenu } from './modules/mobile-menu.js';
+import { initTabs } from './modules/tabs.js';
+import { initShowMore } from './modules/show-more.js';
+import { initModal } from './modules/modal.js';
+import { initReviewsSlider } from './modules/reviews-slider.js';
+import { initForms } from './modules/form.js';
+
+document.addEventListener('DOMContentLoaded', () => {
+    initNotify();
+    initMobileMenu();
+    initTabs();
+    initShowMore();
+    initModal();
+    initReviewsSlider();
+    initForms();
+});

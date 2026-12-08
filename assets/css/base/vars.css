@@ -1,0 +1,276 @@
+/* --------------------------------------------------------------------------
+   Local variable font: Jost (100–900)
+-------------------------------------------------------------------------- */
+@font-face {
+    font-family: 'Jost';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../../fonts/jost/jost-variable-cyrillic.woff2') format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+    font-family: 'Jost';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../../fonts/jost/jost-variable-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Jost';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../../fonts/jost/jost-variable-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --------------------------------------------------------------------------
+   Base tokens (light color scheme)
+-------------------------------------------------------------------------- */
+:root {
+    color-scheme: light;
+
+    /* Palette — surfaces */
+    --color-bg-page:            #f8f8fa;
+    --color-bg-hero:            #eeeff1;
+    --color-bg-surface:         #ffffff;
+    --color-bg-surface-subtle:  #f3f4f6;
+    --color-bg-surface-hover:   #e9ebee;
+    --color-bg-elevated:        #ffffff;
+    --color-bg-backdrop:        rgba(27, 27, 29, 0.56);
+
+    /* Palette — text */
+    --color-text-primary:       #1b1b1d;
+    --color-text-secondary:     #64646a;
+    --color-text-inverse:       #ffffff;
+
+    /* Palette — actions & accents */
+    --color-accent:             #1b1b1d;
+    --color-accent-hover:       #323236;
+    --color-accent-active:      #0e0e10;
+    --color-brand-green:        #78a942;
+    --color-brand-green-soft:   #eef6e5;
+    --color-brand-star:         #ffb703;
+    --color-danger:             #d64545;
+    --color-danger-soft:        #fdecec;
+    --color-success:            #2f7d32;
+    --color-success-soft:       #eaf5eb;
+
+    /* Palette — borders */
+    --color-border:             #e5e6ea;
+    --color-border-strong:      #c9cbd2;
+    --color-focus-ring:         #1b1b1d;
+
+    /* Typography */
+    --font-family-base:         'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-size-xs:             0.8125rem;
+    --font-size-sm:             0.9375rem;
+    --font-size-base:           1rem;
+    --font-size-md:             1.125rem;
+    --font-size-lg:             clamp(1.25rem, 1.8vw, 1.5rem);
+    --font-size-h3:             clamp(1.375rem, 2.2vw, 1.875rem);
+    --font-size-h2:             clamp(2rem, 4.2vw, 3.5rem);
+    --font-size-h1:             clamp(2.5rem, 5.2vw, 4.75rem);
+    --line-height-tight:        1.08;
+    --line-height-snug:         1.2;
+    --line-height-base:         1.6;
+
+    /* Spacing */
+    --space-1:                  0.25rem;
+    --space-2:                  0.5rem;
+    --space-3:                  0.75rem;
+    --space-4:                  1rem;
+    --space-5:                  1.5rem;
+    --space-6:                  2rem;
+    --space-7:                  2.5rem;
+    --space-8:                  3rem;
+    --space-10:                 4rem;
+    --space-section:            clamp(4rem, 7.5vw, 7rem);
+
+    /* Containers (matches Bootstrap 6 breakpoints in docs/specs/css.md) */
+    --container-sm:             540px;
+    --container-md:             720px;
+    --container-lg:             960px;
+    --container-xl:             1200px;
+    --container-2xl:            1320px;
+
+    /* Radii */
+    --radius-sm:                0.75rem;
+    --radius-md:                1.25rem;
+    --radius-lg:                1.5rem;
+    --radius-pill:              9999px;
+
+    /* Shadows */
+    --shadow-sm:                0 8px 24px rgba(27, 27, 29, 0.06);
+    --shadow-md:                0 20px 45px rgba(27, 27, 29, 0.07);
+    --shadow-lg:                0 28px 64px rgba(27, 27, 29, 0.12);
+    --shadow-focus:             0 0 0 3px rgba(27, 27, 29, 0.14);
+    --drop-shadow-product:      drop-shadow(0 16px 24px rgba(27, 27, 29, 0.14));
+
+    /* Transitions */
+    --transition-fast:          160ms ease;
+    --transition-base:          240ms ease;
+
+    /* Z-index */
+    --z-decor:                  0;
+    --z-base:                   1;
+    --z-header:                 50;
+    --z-drawer:                 80;
+    --z-notify:                 120;
+}
+
+/* --------------------------------------------------------------------------
+   logo
+-------------------------------------------------------------------------- */
+:root {
+    --logo-color:               var(--color-text-primary);
+    --logo-mark-bg:             var(--color-accent);
+    --logo-mark-color:          var(--color-text-inverse);
+    --logo-sub-color:           var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   btn
+-------------------------------------------------------------------------- */
+:root {
+    --btn-primary-color:                var(--color-text-inverse);
+    --btn-primary-bg:                   var(--color-accent);
+    --btn-primary-border-color:         var(--color-accent);
+    --btn-primary-hover-color:          var(--color-text-inverse);
+    --btn-primary-hover-bg:             var(--color-accent-hover);
+    --btn-primary-hover-border-color:   var(--color-accent-hover);
+    --btn-primary-active-bg:            var(--color-accent-active);
+    --btn-primary-shadow:               var(--shadow-sm);
+
+    --btn-secondary-color:              var(--color-text-primary);
+    --btn-secondary-bg:                 var(--color-bg-surface);
+    --btn-secondary-border-color:       var(--color-border);
+    --btn-secondary-hover-color:        var(--color-text-primary);
+    --btn-secondary-hover-bg:           var(--color-bg-surface-subtle);
+    --btn-secondary-hover-border-color: var(--color-border-strong);
+    --btn-secondary-active-bg:          var(--color-bg-surface-hover);
+    --btn-secondary-shadow:             var(--shadow-sm);
+
+    --btn-link-color:                   var(--color-text-primary);
+    --btn-link-hover-color:             var(--color-text-secondary);
+    --btn-link-border-color:            var(--color-text-primary);
+
+    --btn-circle-color:                 var(--color-text-primary);
+    --btn-circle-bg:                    var(--color-bg-surface);
+    --btn-circle-border-color:          transparent;
+    --btn-circle-hover-color:           var(--color-text-primary);
+    --btn-circle-hover-bg:              var(--color-bg-surface-subtle);
+    --btn-circle-active-bg:             var(--color-bg-surface-hover);
+    --btn-circle-shadow:                var(--shadow-sm);
+}
+
+/* --------------------------------------------------------------------------
+   card
+-------------------------------------------------------------------------- */
+:root {
+    --card-bg:                  var(--color-bg-surface);
+    --card-border-color:        transparent;
+    --card-color:               var(--color-text-primary);
+    --card-desc-color:          var(--color-text-secondary);
+    --card-icon-color:          var(--color-text-secondary);
+    --card-meta-color:          var(--color-text-secondary);
+    --card-shadow:              var(--shadow-md);
+    --card-hover-shadow:        var(--shadow-lg);
+}
+
+/* --------------------------------------------------------------------------
+   tabs
+-------------------------------------------------------------------------- */
+:root {
+    --tabs-bg:                  var(--color-bg-surface);
+    --tabs-border-color:        var(--color-border);
+    --tabs-shadow:              var(--shadow-sm);
+    --tabs-tab-color:           var(--color-text-secondary);
+    --tabs-tab-bg:              transparent;
+    --tabs-tab-hover-color:     var(--color-text-primary);
+    --tabs-tab-hover-bg:        var(--color-bg-surface-subtle);
+    --tabs-tab-active-color:    var(--color-text-inverse);
+    --tabs-tab-active-bg:       var(--color-accent);
+}
+
+/* --------------------------------------------------------------------------
+   site-header & site-nav
+-------------------------------------------------------------------------- */
+:root {
+    --site-header-bg:           var(--color-bg-hero);
+    --site-header-border-color: transparent;
+    --site-nav-color:           var(--color-text-primary);
+    --site-nav-hover-color:     var(--color-text-secondary);
+    --site-nav-drawer-bg:       var(--color-bg-surface);
+    --site-nav-drawer-shadow:   var(--shadow-lg);
+}
+
+/* --------------------------------------------------------------------------
+   form
+-------------------------------------------------------------------------- */
+:root {
+    --form-label-color:         var(--color-text-primary);
+    --form-input-bg:            var(--color-bg-surface);
+    --form-input-color:         var(--color-text-primary);
+    --form-input-border-color:  var(--color-border);
+    --form-input-hover-border-color: var(--color-border-strong);
+    --form-input-focus-border-color: var(--color-focus-ring);
+    --form-input-shadow:        var(--shadow-sm);
+    --form-hint-color:          var(--color-text-secondary);
+    --form-error-color:         var(--color-danger);
+    --form-error-border-color:  var(--color-danger);
+    --form-error-bg:            var(--color-danger-soft);
+}
+
+/* --------------------------------------------------------------------------
+   modal
+-------------------------------------------------------------------------- */
+:root {
+    --modal-bg:                 var(--color-bg-surface);
+    --modal-color:              var(--color-text-primary);
+    --modal-desc-color:         var(--color-text-secondary);
+    --modal-border-color:       var(--color-border);
+    --modal-shadow:             var(--shadow-lg);
+}
+
+/* --------------------------------------------------------------------------
+   notify
+-------------------------------------------------------------------------- */
+:root {
+    --notify-bg:                var(--color-bg-surface);
+    --notify-color:             var(--color-text-primary);
+    --notify-border-color:      var(--color-border);
+    --notify-shadow:            var(--shadow-lg);
+    --notify-success-bg:        var(--color-success-soft);
+    --notify-success-color:     var(--color-success);
+    --notify-success-border-color: var(--color-success);
+    --notify-error-bg:          var(--color-danger-soft);
+    --notify-error-color:       var(--color-danger);
+    --notify-error-border-color: var(--color-danger);
+}
+
+/* --------------------------------------------------------------------------
+   faq
+-------------------------------------------------------------------------- */
+:root {
+    --faq-item-bg:              var(--color-bg-surface);
+    --faq-item-border-color:    var(--color-border);
+    --faq-item-shadow:          var(--shadow-sm);
+    --faq-question-color:       var(--color-text-primary);
+    --faq-answer-color:         var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   site-footer
+-------------------------------------------------------------------------- */
+:root {
+    --site-footer-bg:           var(--color-bg-hero);
+    --site-footer-color:        var(--color-text-primary);
+    --site-footer-muted-color:  var(--color-text-secondary);
+    --site-footer-border-color: var(--color-border);
+}
+

@@ -1,0 +1,35 @@
+.notify-list {
+    position: fixed;
+    right: var(--space-4);
+    bottom: var(--space-4);
+    z-index: var(--z-notify);
+    display: grid;
+    gap: var(--space-3);
+    width: min(24rem, calc(100% - 2rem));
+    pointer-events: none;
+}
+
+.notify {
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--notify-border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--notify-bg);
+    color: var(--notify-color);
+    box-shadow: var(--notify-shadow);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    line-height: 1.45;
+    pointer-events: auto;
+}
+
+.notify--success {
+    background-color: var(--notify-success-bg);
+    color: var(--notify-success-color);
+    border-color: var(--notify-success-border-color);
+}
+
+.notify--error {
+    background-color: var(--notify-error-bg);
+    color: var(--notify-error-color);
+    border-color: var(--notify-error-border-color);
+}

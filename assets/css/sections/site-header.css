@@ -1,0 +1,101 @@
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background-color: var(--site-header-bg);
+    border-bottom: 1px solid var(--site-header-border-color);
+    transition: background-color var(--transition-base), border-color var(--transition-base);
+}
+
+.site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 5rem;
+    padding-block: var(--space-3);
+}
+
+.site-nav {
+    display: none;
+    position: fixed;
+    inset: 5rem 0 auto 0;
+    z-index: var(--z-drawer);
+    padding: var(--space-6) var(--space-4);
+    background-color: var(--site-nav-drawer-bg);
+    box-shadow: var(--site-nav-drawer-shadow);
+}
+
+.site-nav.is-open {
+    display: grid;
+    gap: var(--space-5);
+}
+
+.site-nav__list {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.site-nav__link {
+    display: inline-block;
+    padding-block: var(--space-1);
+    font-size: var(--font-size-md);
+    font-weight: 500;
+    color: var(--site-nav-color);
+    transition: color var(--transition-fast);
+}
+
+.site-nav__link:hover {
+    color: var(--site-nav-hover-color);
+}
+
+.site-nav__mobile-action {
+    padding-top: var(--space-2);
+}
+
+.site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.site-header__cta {
+    display: none;
+}
+
+@media (min-width: 64em) {
+    .site-header__inner {
+        min-height: 5.5rem;
+    }
+
+    .site-nav {
+        position: static;
+        display: block;
+        margin-left: auto;
+        padding: 0;
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    .site-nav__list {
+        display: flex;
+        align-items: center;
+        gap: var(--space-6);
+    }
+
+    .site-nav__link {
+        font-size: var(--font-size-sm);
+    }
+
+    .site-nav__mobile-action {
+        display: none;
+    }
+
+    .site-header__cta {
+        display: inline-flex;
+    }
+
+    .site-header__burger {
+        display: none;
+    }
+}

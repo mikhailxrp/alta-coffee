@@ -1,0 +1,100 @@
+.form {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.form__group {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.form__field {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.form__label {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--form-label-color);
+}
+
+.form__input,
+.form__textarea {
+    width: 100%;
+    padding: 0.875rem 1.25rem;
+    border: 1px solid var(--form-input-border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--form-input-bg);
+    color: var(--form-input-color);
+    font-size: var(--font-size-base);
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background-color var(--transition-fast);
+}
+
+.form__input--pill {
+    border-radius: var(--radius-pill);
+    box-shadow: var(--form-input-shadow);
+    border-color: transparent;
+}
+
+.form__textarea {
+    resize: vertical;
+    min-height: 6rem;
+}
+
+.form__input:hover,
+.form__textarea:hover {
+    border-color: var(--form-input-hover-border-color);
+}
+
+.form__input:focus-visible,
+.form__textarea:focus-visible {
+    outline: none;
+    border-color: var(--form-input-focus-border-color);
+    box-shadow: var(--shadow-focus);
+}
+
+.form__input[readonly] {
+    opacity: 0.85;
+    cursor: default;
+}
+
+.form__input[aria-invalid="true"],
+.form__textarea[aria-invalid="true"] {
+    border-color: var(--form-error-border-color);
+    background-color: var(--form-error-bg);
+}
+
+.form__hint {
+    font-size: var(--font-size-xs);
+    color: var(--form-hint-color);
+}
+
+.form__error {
+    min-height: 1.125rem;
+    font-size: var(--font-size-xs);
+    color: var(--form-error-color);
+}
+
+.form__error:empty {
+    min-height: 0;
+}
+
+.form__submit {
+    justify-self: start;
+}
+
+.form.is-loading {
+    opacity: 0.78;
+}
+
+.form--subscribe {
+    max-width: 24rem;
+}
+
+.form--subscribe .btn--primary {
+    justify-self: start;
+}

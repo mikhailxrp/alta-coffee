@@ -1,0 +1,274 @@
+- generic [active] [ref=e1]:
+  - link "Перейти к основному содержимому" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Кофейня «Альта-Кофе» — наверх" [ref=e5] [cursor=pointer]:
+        - /url: "#top"
+        - generic [aria-hidden] [ref=e6]: A
+        - generic [ref=e7]:
+          - generic [ref=e8]: Альта-Кофе
+          - generic [ref=e9]: specialty coffee
+      - generic [ref=e10]:
+        - button "Включить тёмную тему" [ref=e11] [cursor=pointer]
+        - button "Открыть меню навигации" [ref=e14] [cursor=pointer]
+  - main [ref=e17]:
+    - region "Кофе, к которому хочется вернуться." [ref=e18]:
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - paragraph [ref=e21]: Альта-Кофе · кофейня на Покровке
+          - heading "Кофе, к которому хочется вернуться." [level=1] [ref=e22]
+          - paragraph [ref=e23]: "Обжариваем зерно каждую неделю и помогаем найти свой вкус: от мягкого шоколадно-орехового до яркого ягодного. Выпей чашку у нас или забери свежее зерно с помолом для дома."
+          - generic [ref=e24]:
+            - link "Выбрать кофе" [ref=e25] [cursor=pointer]:
+              - /url: "#hits"
+            - link "Получить скидку на первый кофе" [ref=e26] [cursor=pointer]:
+              - /url: "#first-cup"
+          - list "Главные факты о кофейне" [ref=e27]:
+            - listitem [ref=e28]: ул. Покровка, 24
+            - listitem [ref=e29]: Ежедневно 08:00–21:00
+            - listitem [ref=e30]: Свежая обжарка каждую неделю
+        - img "Белый фирменный стаканчик кофе «Альта-Кофе» с монограммой A и ботаническим узором" [ref=e33]
+    - region "Кофе для твоего дня" [ref=e34]:
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - heading "Кофе для твоего дня" [level=2] [ref=e37]
+          - paragraph [ref=e38]: Загляни за любимым напитком, возьми свежее зерно домой или выбери чашку или термос для кофе с собой.
+        - list [ref=e39]:
+          - listitem [ref=e40]:
+            - article [ref=e41]:
+              - generic [ref=e42]:
+                - heading "Твоя чашка в кофейне или с собой" [level=3] [ref=e43]
+                - paragraph [ref=e44]: "Классика и авторские напитки на свежем зерне: стабильный мягкий вкус каждый день, на обычном или альтернативном молоке."
+              - link "Смотреть напитки" [ref=e52] [cursor=pointer]:
+                - /url: "#hits"
+          - listitem [ref=e53]:
+            - article [ref=e54]:
+              - generic [ref=e55]:
+                - heading "Зерно для дома" [level=3] [ref=e56]
+                - paragraph [ref=e57]: Обжариваем малыми партиями раз в неделю и мелем пачку прямо под твой способ заваривания — турку, гейзерку, фильтр или эспрессо.
+              - link "Выбрать зерно" [ref=e65] [cursor=pointer]:
+                - /url: "#hits"
+          - listitem [ref=e66]:
+            - article [ref=e67]:
+              - generic [ref=e68]:
+                - heading "Чашки и термосы" [level=3] [ref=e69]
+                - paragraph [ref=e70]: Минималистичные керамические чашки и герметичные термосы в эстетике «Альта-Кофе» — держат тепло до 6 часов и не протекают в сумке.
+              - link "Смотреть мерч" [ref=e78] [cursor=pointer]:
+                - /url: "#hits"
+    - region "Вкус, который ты выбираешь сам" [ref=e79]:
+      - generic [ref=e80]:
+        - img "Три фирменных стакана «Альта-Кофе» с кофе с собой" [ref=e82]
+        - generic [ref=e83]:
+          - heading "Вкус, который ты выбираешь сам" [level=2] [ref=e84]
+          - paragraph [ref=e85]: "«Альта» в названии отсылает к высокогорному зерну — началу пути кофе до твоей чашки. А дальше всё просто: мы обжариваем зерно каждую неделю, указываем дату на пачке и помогаем подобрать вкус и помол."
+          - list [ref=e86]:
+            - listitem [ref=e87]:
+              - strong [ref=e88]: Свежая обжарка каждый вторник
+              - text: — дата обжарки указана на пачке.
+            - listitem [ref=e89]:
+              - strong [ref=e90]: Помол под твой способ
+              - text: — турка, гейзерка, фильтр, френч-пресс или эспрессо.
+            - listitem [ref=e91]:
+              - strong [ref=e92]: Понятный выбор вкуса
+              - text: — держим мягкие шоколадно-ореховые сорта без резкой кислинки.
+          - button "Помоги выбрать кофе" [ref=e94] [cursor=pointer]
+    - region "Что попробовать в Альта-Кофе" [ref=e95]:
+      - generic [ref=e96]:
+        - generic [ref=e97]:
+          - heading "Что попробовать в Альта-Кофе" [level=2] [ref=e98]
+          - paragraph [ref=e99]: То, за чем гости возвращаются чаще всего — выбирай напиток в кофейне, пачку свежего зерна или мерч в дорогу.
+        - generic [ref=e100]:
+          - tablist "Категории витрины" [ref=e101]:
+            - tab "Напитки" [selected] [ref=e102] [cursor=pointer]
+            - tab "Зерно для дома" [ref=e103] [cursor=pointer]
+            - tab "Мерч" [ref=e104] [cursor=pointer]
+          - tabpanel "Напитки" [ref=e105]:
+            - list [ref=e106]:
+              - listitem [ref=e107]:
+                - article [ref=e108]:
+                  - generic [ref=e109]:
+                    - img "Стакан двойного эспрессо «Альта-Кофе»" [ref=e110]
+                    - generic [ref=e111]:
+                      - paragraph [ref=e112]: "#1 Хит"
+                      - heading "Двойной эспрессо" [level=3] [ref=e113]
+                  - paragraph [ref=e114]: Плотный, бархатный вкус с нотами тёмного шоколада и жареного фундука. Ровная сладость без резкой горечи.
+                  - generic [ref=e115]:
+                    - paragraph [ref=e116]: 210 ₽
+                    - button "Забрать с собой" [ref=e117] [cursor=pointer]
+              - listitem [ref=e118]:
+                - article [ref=e119]:
+                  - generic [ref=e120]:
+                    - img "Стакан карамельного флэта «Альта-Кофе»" [ref=e121]
+                    - generic [ref=e122]:
+                      - paragraph [ref=e123]: "#2 Хит"
+                      - heading "Карамельный флэт" [level=3] [ref=e124]
+                  - paragraph [ref=e125]: Сливочная текстура на цельном или овсяном молоке с нашей домашней солёной карамелью без готовых сиропов.
+                  - generic [ref=e126]:
+                    - paragraph [ref=e127]: 290 ₽
+                    - button "Забрать с собой" [ref=e128] [cursor=pointer]
+              - listitem [ref=e129]:
+                - article [ref=e130]:
+                  - generic [ref=e131]:
+                    - img "Стакан айс-латте «Альта-Кофе»" [ref=e132]
+                    - generic [ref=e133]:
+                      - paragraph [ref=e134]: "#3 Хит"
+                      - heading "Айс-латте «Альта-Кофе»" [level=3] [ref=e135]
+                  - paragraph [ref=e136]: Свежий двойной эспрессо на кристальном льду с нежным молоком и мягкой ванильной сладостью.
+                  - generic [ref=e137]:
+                    - paragraph [ref=e138]: 310 ₽
+                    - button "Забрать с собой" [ref=e139] [cursor=pointer]
+              - listitem [ref=e140]:
+                - article [ref=e141]:
+                  - generic [ref=e142]:
+                    - img "Стакан капучино «Альта-Кофе»" [ref=e143]
+                    - generic [ref=e144]:
+                      - paragraph [ref=e145]: 250 мл · классика
+                      - heading "Капучино «Альта-Кофе»" [level=3] [ref=e146]
+                  - paragraph [ref=e147]: Сладкая бархатная пенка и ровный эспрессо с нотами шоколада — классика для спокойного утра.
+                  - generic [ref=e148]:
+                    - paragraph [ref=e149]: 250 ₽
+                    - button "Забрать с собой" [ref=e150] [cursor=pointer]
+              - listitem [ref=e151]:
+                - article [ref=e152]:
+                  - generic [ref=e153]:
+                    - img "Стакан американо «Альта-Кофе»" [ref=e154]
+                    - generic [ref=e155]:
+                      - paragraph [ref=e156]: 250 мл · чистый вкус
+                      - heading "Американо" [level=3] [ref=e157]
+                  - paragraph [ref=e158]: "Свежий двойной эспрессо с мягкой горячей водой: чистый сбалансированный вкус без пережарки и горечи."
+                  - generic [ref=e159]:
+                    - paragraph [ref=e160]: 210 ₽
+                    - button "Забрать с собой" [ref=e161] [cursor=pointer]
+              - listitem [ref=e162]:
+                - article [ref=e163]:
+                  - generic [ref=e164]:
+                    - img "Стакан ванильного латте «Альта-Кофе»" [ref=e165]
+                    - generic [ref=e166]:
+                      - paragraph [ref=e167]: 350 мл · нежный
+                      - heading "Ванильный латте" [level=3] [ref=e168]
+                  - paragraph [ref=e169]: Мягкий сливочный напиток с натуральной бурбонской ванилью — готовим на обычном или овсяном молоке.
+                  - generic [ref=e170]:
+                    - paragraph [ref=e171]: 290 ₽
+                    - button "Забрать с собой" [ref=e172] [cursor=pointer]
+            - button "Показать все напитки" [ref=e174] [cursor=pointer]
+    - region "Любимый кофе начинается с правильного помола" [ref=e175]:
+      - generic [ref=e177]:
+        - heading "Любимый кофе начинается с правильного помола" [level=2] [ref=e178]
+        - paragraph [ref=e179]: Расскажи, какой кофе любишь и в чём готовишь дома. Бариста поможет выбрать зерно, смелет его под твою кофеварку и подскажет пропорции.
+        - list "Доступные способы помола" [ref=e180]:
+          - listitem [ref=e181]: Турка
+          - listitem [ref=e182]: Гейзерка
+          - listitem [ref=e183]: Френч-пресс
+          - listitem [ref=e184]: Фильтр
+          - listitem [ref=e185]: Эспрессо
+          - listitem [ref=e186]: В зерне
+        - link "Получить скидку 20%" [ref=e188] [cursor=pointer]:
+          - /url: "#first-cup"
+    - region "Отвечаем на вопросы" [ref=e191]:
+      - generic [ref=e192]:
+        - generic [ref=e193]:
+          - heading "Отвечаем на вопросы" [level=2] [ref=e194]
+          - paragraph [ref=e195]: Отвечаем честно и простыми словами — чтобы выбрать кофе было легко.
+        - generic [ref=e196]:
+          - group [ref=e197]:
+            - generic "Спешелти — это обязательно кисло? Я просто люблю мягкий кофе −" [ref=e198] [cursor=pointer]
+            - paragraph [ref=e200]: Совсем нет. Кислинка бывает только в отдельных светлых ягодных лотах. В «Альта-Кофе» всегда в наличии сбалансированные сорта вроде Бразилии Можиана — с понятными нотами шоколада, ореха и карамели, без резкой кислотности и горечи.
+          - group [ref=e201]:
+            - generic "Не разбираюсь в помоле — поможете подобрать пачку для дома? +" [ref=e202] [cursor=pointer]
+          - group [ref=e203]:
+            - generic "Есть ли альтернативное молоко и напитки без кофеина? +" [ref=e204] [cursor=pointer]
+          - group [ref=e205]:
+            - generic "Термос «Альта-Кофе» точно не протечёт в рюкзаке? +" [ref=e206] [cursor=pointer]
+          - group [ref=e207]:
+            - generic "Как работает скидка на первый кофе? +" [ref=e208] [cursor=pointer]
+    - region "За что к нам возвращаются" [ref=e209]:
+      - generic [ref=e210]:
+        - list [ref=e212]:
+          - listitem [ref=e213]:
+            - article [ref=e214]:
+              - img "Алина Смирнова со стаканчиком кофе" [ref=e216]
+              - 'figure "Алина Смирнова Оценка: 5 из 5" [ref=e217]':
+                - generic [ref=e218]:
+                  - generic [ref=e219]: Алина Смирнова
+                  - generic [ref=e231]: "Оценка: 5 из 5"
+                - blockquote [ref=e232]:
+                  - paragraph [ref=e233]: «Забегаю перед работой уже полгода — карамельный флэт всегда ровный, мягкий и без горечи. Не нужно гадать, повезёт ли сегодня со сменой.»
+          - listitem [ref=e234]:
+            - article [ref=e235]:
+              - img "Мария Ковалёва с кофе с собой" [ref=e237]
+              - 'figure "Мария Ковалёва Оценка: 5 из 5" [ref=e238]':
+                - generic [ref=e239]:
+                  - generic [ref=e240]: Мария Ковалёва
+                  - generic [ref=e252]: "Оценка: 5 из 5"
+                - blockquote [ref=e253]:
+                  - paragraph [ref=e254]: «Боялась брать зерно домой, думала, будет кисло. Бариста за минуту подобрал Бразилию и смолол под гейзерку — теперь варю дома как в кофейне.»
+          - listitem [ref=e255]:
+            - article [ref=e256]:
+              - img "Екатерина Волкова с кофе «Альта-Кофе»" [ref=e258]
+              - 'figure "Екатерина Волкова Оценка: 5 из 5" [ref=e259]':
+                - generic [ref=e260]:
+                  - generic [ref=e261]: Екатерина Волкова
+                  - generic [ref=e273]: "Оценка: 5 из 5"
+                - blockquote [ref=e274]:
+                  - paragraph [ref=e275]: «Взяла фирменный термос на 350 мл — ношу в рюкзаке с ноутбуком, ни разу не протёк, а кофе горячий даже через четыре часа.»
+        - generic [ref=e276]:
+          - heading "За что к нам возвращаются" [level=2] [ref=e277]
+          - generic [ref=e278]:
+            - paragraph [ref=e279]: "4.9"
+            - paragraph [ref=e292]: на основе 420+ отзывов
+          - generic [ref=e293]:
+            - button "Предыдущий отзыв" [ref=e294] [cursor=pointer]
+            - button "Следующий отзыв" [ref=e297] [cursor=pointer]
+  - contentinfo [ref=e300]:
+    - generic [ref=e301]:
+      - generic [ref=e302]:
+        - generic [ref=e303]:
+          - link "Кофейня «Альта-Кофе» — наверх" [ref=e304] [cursor=pointer]:
+            - /url: "#top"
+            - generic [aria-hidden] [ref=e305]: A
+            - generic [ref=e306]:
+              - generic [ref=e307]: Альта-Кофе
+              - generic [ref=e308]: specialty coffee
+          - paragraph [ref=e309]: "Альта-Кофе — место, где помогут найти кофе по вкусу: для чашки здесь, по дороге или дома."
+        - generic [ref=e310]:
+          - heading "Напиши или позвони" [level=2] [ref=e311]
+          - generic [ref=e312]:
+            - link "hello@altacoffee.ru" [ref=e313] [cursor=pointer]:
+              - /url: mailto:hello@altacoffee.ru
+            - link "+7 (495) 012-34-56" [ref=e319] [cursor=pointer]:
+              - /url: tel:+74950123456
+          - list "Мы в соцсетях" [ref=e324]:
+            - listitem [ref=e325]:
+              - link "Telegram кофейни «Альта-Кофе» (откроется в новой вкладке)" [ref=e326] [cursor=pointer]:
+                - /url: https://t.me/
+            - listitem [ref=e329]:
+              - link "ВКонтакте кофейни «Альта-Кофе» (откроется в новой вкладке)" [ref=e330] [cursor=pointer]:
+                - /url: https://vk.com/
+        - generic [ref=e333]:
+          - heading "Встретимся на Покровке" [level=2] [ref=e334]
+          - paragraph [ref=e335]:
+            - strong [ref=e336]: ул. Покровка, 24
+            - text: — 4 минуты пешком от метро. Ждём тебя ежедневно с
+            - time [ref=e337]: 08:00
+            - text: до
+            - time [ref=e338]: 21:00
+            - text: .
+          - button "Спросить, как нас найти" [ref=e339] [cursor=pointer]
+        - generic [ref=e342]:
+          - heading "Попробуй первый кофе со скидкой 20%" [level=2] [ref=e343]
+          - paragraph [ref=e344]: Оставь почту — пришлём промокод на первую чашку в кофейне. Без спама.
+          - generic [ref=e345]:
+            - generic [ref=e346]:
+              - generic [ref=e347]: Электронная почта
+              - textbox "Электронная почта" [ref=e348]:
+                - /placeholder: Твоя почта
+              - paragraph
+            - button "Забрать скидку" [ref=e349] [cursor=pointer]
+      - generic [ref=e350]:
+        - paragraph [ref=e351]: © 2026 Кофейня «Альта-Кофе». Демо-лендинг.
+        - navigation "Правовая информация" [ref=e352]:
+          - link "Наверх" [ref=e353] [cursor=pointer]:
+            - /url: "#top"
+          - link "Отвечаем на вопросы" [ref=e354] [cursor=pointer]:
+            - /url: "#faq"
