@@ -16,6 +16,7 @@ export function initForms() {
     forms.forEach((form) => {
         form.addEventListener('submit', handleSubmit);
         form.addEventListener('input', handleFieldInput);
+        form.addEventListener('change', handleFieldInput);
     });
 }
 
@@ -24,6 +25,12 @@ async function handleSubmit(event) {
     const form = event.currentTarget;
 
     clearFormErrors(form);
+
+    const beforeValidateEvent = new CustomEvent('form:before-validate', { cancelable: true });
+    if (!form.dispatchEvent(beforeValidateEvent)) {
+        return;
+    }
+
     const errors = validateForm(form);
 
     if (Object.keys(errors).length > 0) {
@@ -31,12 +38,11 @@ async function handleSubmit(event) {
         return;
     }
 
+    const message = buildSuccessMessage(form);
     setFormLoading(form, true);
 
     try {
         await delay(DEMO_SUBMIT_DELAY);
-        const kind = form.dataset.formKind || 'question';
-        const message = SUCCESS_MESSAGES[kind] || SUCCESS_MESSAGES.question;
 
         form.reset();
         form.closest('dialog')?.close();
@@ -51,7 +57,16 @@ async function handleSubmit(event) {
 
 function handleFieldInput(event) {
     const field = event.target;
-    if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) return;
+    if (
+        !(field instanceof HTMLInputElement
+        || field instanceof HTMLTextAreaElement
+        || field instanceof HTMLSelectElement)
+    ) {
+        return;
+    }
+
+    field.setCustomValidity('');
+
     if (field.getAttribute('aria-invalid') !== 'true') return;
 
     clearFieldError(field);
@@ -59,9 +74,21 @@ function handleFieldInput(event) {
 
 function validateForm(form) {
     const errors = {};
-    const fields = form.querySelectorAll('input[required], textarea[required]');
+    const fields = form.querySelectorAll('input[required], textarea[required], select[required]');
 
     fields.forEach((field) => {
+        if (field.disabled) return;
+
+        if (field.validity.customError) {
+            errors[field.name] = field.validationMessage;
+            return;
+        }
+
+        if (field.validity.badInput) {
+            errors[field.name] = getRangeErrorMessage(field);
+            return;
+        }
+
         const value = field.value.trim();
 
         if (!value) {
@@ -76,10 +103,76 @@ function validateForm(form) {
 
         if (field.type === 'tel' && value.replace(/\D/g, '').length < 10) {
             errors[field.name] = 'Укажи номер телефона (минимум 10 цифр).';
+            return;
+        }
+
+        if (
+            field.validity.rangeUnderflow
+            || field.validity.rangeOverflow
+            || field.validity.stepMismatch
+        ) {
+            errors[field.name] = getRangeErrorMessage(field);
         }
     });
 
     return errors;
+}
+
+function getRangeErrorMessage(field) {
+    if (field.dataset.errorRange) {
+        return field.dataset.errorRange;
+    }
+
+    if (field.validity.stepMismatch) {
+        return 'Выбери значение с допустимым шагом.';
+    }
+
+    if (field.validity.rangeUnderflow || field.validity.rangeOverflow) {
+        return 'Выбери значение в допустимом диапазоне.';
+    }
+
+    return 'Проверь правильность заполнения поля.';
+}
+
+function buildSuccessMessage(form) {
+    const kind = form.dataset.formKind || 'question';
+
+    if (kind === 'order') {
+        const formData = new FormData(form);
+        const pickupDate = String(formData.get('pickup_date') ?? '');
+        const pickupTime = String(formData.get('pickup_time') ?? '');
+
+        if (pickupDate && pickupTime) {
+            const dateLabel = formatPickupDateLabel(pickupDate);
+            return `Заявка принята! Соберём заказ ${dateLabel} к ${pickupTime} на ул. Покровка, 24.`;
+        }
+    }
+
+    return SUCCESS_MESSAGES[kind] || SUCCESS_MESSAGES.question;
+}
+
+function formatPickupDateLabel(dateValue) {
+    const now = new Date();
+    const todayValue = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, '0'),
+        String(now.getDate()).padStart(2, '0'),
+    ].join('-');
+
+    if (dateValue === todayValue) {
+        return 'сегодня';
+    }
+
+    const [year, month, day] = dateValue.split('-').map(Number);
+    if (!year || !month || !day) {
+        return dateValue;
+    }
+
+    const date = new Date(year, month - 1, day);
+    return new Intl.DateTimeFormat('ru-RU', {
+        day: 'numeric',
+        month: 'long',
+    }).format(date);
 }
 
 function setFormLoading(form, isLoading) {

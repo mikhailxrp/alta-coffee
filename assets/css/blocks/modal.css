@@ -11,6 +11,39 @@
     overflow: auto;
 }
 
+/* Полоса прокрутки на широких экранах: тонкая, без фона, в отступах от скруглений.
+   Стандартные свойства — Chrome 121+, Firefox; ::-webkit-scrollbar — Safari. */
+@media (min-width: 64em) {
+    @supports (scrollbar-color: auto) {
+        .modal {
+            scrollbar-width: thin;
+            scrollbar-color: var(--modal-scrollbar-thumb-color) var(--modal-scrollbar-track-color);
+        }
+    }
+
+    @supports not (scrollbar-color: auto) {
+        .modal::-webkit-scrollbar {
+            width: 0.75rem;
+        }
+
+        .modal::-webkit-scrollbar-track {
+            margin-block: var(--radius-lg);
+            background-color: var(--modal-scrollbar-track-color);
+        }
+
+        .modal::-webkit-scrollbar-thumb {
+            border: 0.25rem solid transparent;
+            border-radius: var(--radius-pill);
+            background-color: var(--modal-scrollbar-thumb-color);
+            background-clip: padding-box;
+        }
+
+        .modal::-webkit-scrollbar-thumb:hover {
+            background-color: var(--modal-scrollbar-thumb-hover-color);
+        }
+    }
+}
+
 .modal::backdrop {
     background-color: var(--color-bg-backdrop);
     backdrop-filter: blur(4px);

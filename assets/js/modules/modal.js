@@ -22,6 +22,18 @@ function openModal(trigger) {
         }
     }
 
+    const categoryValue = trigger.dataset.orderCategory;
+    if (categoryValue) {
+        const categoryInput = modal.querySelector('[data-order-category-input]');
+        if (categoryInput instanceof HTMLInputElement) {
+            categoryInput.value = categoryValue;
+        }
+    }
+
+    modal.dispatchEvent(new CustomEvent('modal:open', {
+        detail: { trigger },
+    }));
+
     modal.showModal();
 }
 

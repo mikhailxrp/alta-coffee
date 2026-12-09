@@ -224,6 +224,7 @@
 
 | Документ | Что описывает |
 |----------|---------------|
+| [order-pickup.md](docs/modules/order-pickup.md) | Выбор даты и времени получения заказа в модалке `#order-modal` |
 | [show-more.md](docs/modules/show-more.md) | Раскрытие и сворачивание списка товаров |
 
 ### Интеграции (`docs/integrations/`)
