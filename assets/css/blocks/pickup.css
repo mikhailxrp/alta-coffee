@@ -1,0 +1,137 @@
+.pickup {
+    gap: var(--space-4);
+}
+
+.pickup__group {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.pickup__group[hidden] {
+    display: none;
+}
+
+.pickup__legend {
+    padding: 0;
+    margin-bottom: var(--space-2);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    color: var(--pickup-legend-color);
+}
+
+.pickup__options {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.pickup__options--days,
+.pickup__options--minutes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pickup__options--hours {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (min-width: 36em) {
+    .pickup__options--hours {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+}
+
+.pickup__option {
+    position: relative;
+    display: block;
+}
+
+.pickup__radio {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.pickup__radio:disabled {
+    cursor: not-allowed;
+}
+
+.pickup__chip {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.125rem;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-1);
+    border: 1px solid var(--pickup-option-border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--pickup-option-bg);
+    color: var(--pickup-option-color);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    text-align: center;
+    transition:
+        border-color var(--transition-fast),
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.pickup__options--days .pickup__chip {
+    min-height: 3.5rem;
+}
+
+.pickup__caption {
+    font-size: var(--font-size-xs);
+    font-weight: 400;
+    color: var(--pickup-option-caption-color);
+    transition: color var(--transition-fast);
+}
+
+.pickup__options--days .pickup__value {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+}
+
+.pickup__radio:hover:not(:disabled):not(:checked) + .pickup__chip {
+    border-color: var(--pickup-option-hover-border-color);
+    background-color: var(--pickup-option-hover-bg);
+}
+
+.pickup__radio:focus-visible + .pickup__chip {
+    box-shadow: var(--shadow-focus);
+}
+
+.pickup__radio:checked + .pickup__chip {
+    border-color: var(--pickup-option-checked-border-color);
+    background-color: var(--pickup-option-checked-bg);
+    color: var(--pickup-option-checked-color);
+}
+
+.pickup__radio:checked + .pickup__chip .pickup__caption {
+    color: var(--pickup-option-checked-caption-color);
+}
+
+.pickup__radio:disabled + .pickup__chip {
+    border-color: transparent;
+    background-color: var(--pickup-option-disabled-bg);
+    color: var(--pickup-option-disabled-color);
+}
+
+.pickup__summary {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    background-color: var(--pickup-summary-bg);
+    color: var(--pickup-summary-color);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+}
+
+.pickup__summary[hidden] {
+    display: none;
+}

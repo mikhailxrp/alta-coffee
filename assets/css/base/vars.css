@@ -214,16 +214,41 @@
 -------------------------------------------------------------------------- */
 :root {
     --form-label-color:         var(--color-text-primary);
+    --form-legend-color:        var(--color-text-primary);
     --form-input-bg:            var(--color-bg-surface);
     --form-input-color:         var(--color-text-primary);
     --form-input-border-color:  var(--color-border);
     --form-input-hover-border-color: var(--color-border-strong);
     --form-input-focus-border-color: var(--color-focus-ring);
+    --form-input-disabled-bg:   var(--color-bg-surface-subtle);
+    --form-input-disabled-color: var(--color-text-secondary);
+    --form-input-disabled-border-color: var(--color-border);
     --form-input-shadow:        var(--shadow-sm);
     --form-hint-color:          var(--color-text-secondary);
     --form-error-color:         var(--color-danger);
     --form-error-border-color:  var(--color-danger);
     --form-error-bg:            var(--color-danger-soft);
+}
+
+/* --------------------------------------------------------------------------
+   pickup
+-------------------------------------------------------------------------- */
+:root {
+    --pickup-legend-color:                var(--color-text-secondary);
+    --pickup-option-color:                var(--color-text-primary);
+    --pickup-option-bg:                   var(--color-bg-surface);
+    --pickup-option-border-color:         var(--color-border);
+    --pickup-option-caption-color:        var(--color-text-secondary);
+    --pickup-option-hover-bg:             var(--color-bg-surface-subtle);
+    --pickup-option-hover-border-color:   var(--color-border-strong);
+    --pickup-option-checked-color:        var(--color-text-inverse);
+    --pickup-option-checked-bg:           var(--color-accent);
+    --pickup-option-checked-border-color: var(--color-accent);
+    --pickup-option-checked-caption-color: var(--color-text-inverse);
+    --pickup-option-disabled-color:       var(--color-border-strong);
+    --pickup-option-disabled-bg:          var(--color-bg-surface-subtle);
+    --pickup-summary-color:               var(--color-text-primary);
+    --pickup-summary-bg:                  var(--color-bg-surface-subtle);
 }
 
 /* --------------------------------------------------------------------------
@@ -235,6 +260,9 @@
     --modal-desc-color:         var(--color-text-secondary);
     --modal-border-color:       var(--color-border);
     --modal-shadow:             var(--shadow-lg);
+    --modal-scrollbar-thumb-color:       var(--color-border-strong);
+    --modal-scrollbar-thumb-hover-color: var(--color-text-secondary);
+    --modal-scrollbar-track-color:       transparent;
 }
 
 /* --------------------------------------------------------------------------
