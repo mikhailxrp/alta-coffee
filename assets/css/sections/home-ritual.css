@@ -37,11 +37,11 @@
 
 .home-ritual__method {
     padding: var(--space-2) var(--space-4);
-    border: 1px solid var(--color-border);
+    border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-pill);
     background-color: var(--color-bg-surface);
     font-size: var(--font-size-sm);
-    font-weight: 500;
+    font-weight: var(--font-weight-ui);
     color: var(--color-text-primary);
     box-shadow: var(--shadow-sm);
 }

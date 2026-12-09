@@ -16,7 +16,7 @@
     padding: 0;
     margin-bottom: var(--space-2);
     font-size: var(--font-size-xs);
-    font-weight: 500;
+    font-weight: var(--font-weight-ui);
     color: var(--pickup-legend-color);
 }
 
@@ -66,12 +66,12 @@
     gap: 0.125rem;
     min-height: 2.75rem;
     padding: var(--space-2) var(--space-1);
-    border: 1px solid var(--pickup-option-border-color);
+    border: var(--border-width) solid var(--pickup-option-border-color);
     border-radius: var(--radius-sm);
     background-color: var(--pickup-option-bg);
     color: var(--pickup-option-color);
     font-size: var(--font-size-sm);
-    font-weight: 500;
+    font-weight: var(--font-weight-ui);
     font-variant-numeric: tabular-nums;
     line-height: 1.1;
     text-align: center;
@@ -88,14 +88,14 @@
 
 .pickup__caption {
     font-size: var(--font-size-xs);
-    font-weight: 400;
+    font-weight: var(--font-weight-body);
     color: var(--pickup-option-caption-color);
     transition: color var(--transition-fast);
 }
 
 .pickup__options--days .pickup__value {
     font-size: var(--font-size-md);
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
 }
 
 .pickup__radio:hover:not(:disabled):not(:checked) + .pickup__chip {
@@ -129,7 +129,7 @@
     background-color: var(--pickup-summary-bg);
     color: var(--pickup-summary-color);
     font-size: var(--font-size-sm);
-    font-weight: 500;
+    font-weight: var(--font-weight-ui);
 }
 
 .pickup__summary[hidden] {

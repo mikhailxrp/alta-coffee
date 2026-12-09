@@ -3,7 +3,7 @@
     top: 0;
     z-index: var(--z-header);
     background-color: var(--site-header-bg);
-    border-bottom: 1px solid var(--site-header-border-color);
+    border-bottom: var(--border-width) solid var(--site-header-border-color);
     transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
@@ -40,7 +40,7 @@
     display: inline-block;
     padding-block: var(--space-1);
     font-size: var(--font-size-md);
-    font-weight: 500;
+    font-weight: var(--font-weight-ui);
     color: var(--site-nav-color);
     transition: color var(--transition-fast);
 }

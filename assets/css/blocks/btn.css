@@ -5,12 +5,12 @@
     gap: var(--space-2);
     min-height: 2.875rem;
     padding: 0.75rem 1.75rem;
-    border: 1px solid transparent;
-    border-radius: var(--radius-pill);
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-btn);
     font-size: var(--font-size-xs);
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    font-weight: var(--font-weight-ui);
+    letter-spacing: var(--letter-spacing-caps);
+    text-transform: var(--text-transform-caps);
     line-height: 1.2;
     text-align: center;
     transition:

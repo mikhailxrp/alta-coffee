@@ -11,13 +11,13 @@
 
 .notify {
     padding: var(--space-4) var(--space-5);
-    border: 1px solid var(--notify-border-color);
+    border: var(--border-width) solid var(--notify-border-color);
     border-radius: var(--radius-md);
     background-color: var(--notify-bg);
     color: var(--notify-color);
     box-shadow: var(--notify-shadow);
     font-size: var(--font-size-sm);
-    font-weight: 500;
+    font-weight: var(--font-weight-ui);
     line-height: 1.45;
     pointer-events: auto;
 }

@@ -6,6 +6,7 @@ import { initModal } from './modules/modal.js';
 import { initOrderPickup } from './modules/order-pickup.js';
 import { initReviewsSlider } from './modules/reviews-slider.js';
 import { initForms } from './modules/form.js';
+import { initTweaker } from './modules/tweaker.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     initNotify();
@@ -16,4 +17,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initOrderPickup();
     initReviewsSlider();
     initForms();
+    initTweaker();
 });

@@ -16,7 +16,7 @@
     padding: 0;
     margin-bottom: var(--space-2);
     font-size: var(--font-size-sm);
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
     color: var(--form-legend-color);
 }
 
@@ -31,7 +31,7 @@
 
 .form__label {
     font-size: var(--font-size-sm);
-    font-weight: 500;
+    font-weight: var(--font-weight-ui);
     color: var(--form-label-color);
 }
 
@@ -40,7 +40,7 @@
     width: 100%;
     min-width: 0;
     padding: 0.875rem 1.25rem;
-    border: 1px solid var(--form-input-border-color);
+    border: var(--border-width) solid var(--form-input-border-color);
     border-radius: var(--radius-sm);
     background-color: var(--form-input-bg);
     color: var(--form-input-color);
