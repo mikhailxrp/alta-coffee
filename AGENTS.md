@@ -98,6 +98,7 @@
 | [docs/specs/css-component-vars.md](docs/specs/css-component-vars.md) | Цвета и состояния компонентов, контекстное переопределение |
 | [docs/specs/theming.md](docs/specs/theming.md) | Единая светлая цветовая схема |
 | [docs/specs/js.md](docs/specs/js.md) | Любой JS, модули, формы, fetch, уведомления, сборка `main.js` |
+| [docs/specs/deploy.md](docs/specs/deploy.md) | Подготовка к публикации на хостинге, сборка `dist/`, `.htaccess`, кеш и графика |
 
 ## Смыслы, структура и тексты лендинга — [docs/product/specs.md](docs/product/specs.md)
 
@@ -195,12 +196,15 @@
 - Ограничения сборщика на синтаксис `import`/`export` — см. раздел «Сборка» в js.md
   (нельзя `export default`, `import * as`, `import()` с переменной и др.).
 
-## Сборка ассетов
+## Сборка ассетов и подготовка к публикации
 
 - `bin/build-assets.php` собирает `assets/css/main.css` и `assets/js/main.js` в `assets/build/`.
+- `bin/build-dist.php` формирует готовый дистрибутив в папке `dist/` по правилам
+  [docs/specs/deploy.md](docs/specs/deploy.md): бандлы CSS/JS с версионированием `?v=`,
+  `.htaccess` без долгого кеширования статики и только используемая на сайте графика.
 - `asset('assets/css/main.css')` / `asset('assets/js/main.js')` отдают билд с хэшем `?v=`.
-- `assets/build/` руками **никогда** не правится. Билд хранится в git: перед коммитом
-  запусти `php bin/build-assets.php` и закоммить билд вместе с изменением.
+- `assets/build/` и `dist/` руками **никогда** не правятся. Билд `assets/build/` хранится в git:
+  перед коммитом запусти `php bin/build-assets.php` и закоммить билд вместе с изменением.
 
 ## Definition of Done
 
@@ -224,6 +228,7 @@
 
 | Документ | Что описывает |
 |----------|---------------|
+| [assets-build.md](docs/modules/assets-build.md) | Сборка CSS/JS бандлов (`bin/build-assets.php`) и дистрибутива `dist/` (`bin/build-dist.php`) |
 | [order-pickup.md](docs/modules/order-pickup.md) | Выбор даты и времени получения заказа в модалке `#order-modal` |
 | [show-more.md](docs/modules/show-more.md) | Раскрытие и сворачивание списка товаров |
 | [tweaker.md](docs/modules/tweaker.md) | Панель разработчика для живого подбора дизайн-токенов |
@@ -243,7 +248,6 @@
 Создавай их, когда появится соответствующая часть проекта. Не считай их отсутствие ошибкой шаблона.
 
 - `docs/app/database-schema.md` — схема БД
-- `docs/modules/assets-build.md` — сборка ассетов
 - `docs/modules/images.md` — обработка изображений и `responsive-image.tpl`
 - `config/images.php` — настройки генерации версий изображений
 

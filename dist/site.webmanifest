@@ -1,0 +1,22 @@
+{
+    "name": "Альта-Кофе",
+    "short_name": "Альта-Кофе",
+    "description": "Спешелти-кофейня «Альта-Кофе»: напитки с собой, свежеобжаренное зерно с помолом и фирменный мерч.",
+    "lang": "ru",
+    "start_url": "/",
+    "display": "browser",
+    "background_color": "#f8f8fa",
+    "theme_color": "#eeeff1",
+    "icons": [
+        {
+            "src": "assets/img/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/img/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
