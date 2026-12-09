@@ -67,6 +67,7 @@
 
     /* Typography */
     --font-family-base:         'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-family-heading:      var(--font-family-base);
     --font-size-xs:             0.8125rem;
     --font-size-sm:             0.9375rem;
     --font-size-base:           1rem;
@@ -75,9 +76,19 @@
     --font-size-h3:             clamp(1.375rem, 2.2vw, 1.875rem);
     --font-size-h2:             clamp(2rem, 4.2vw, 3.5rem);
     --font-size-h1:             clamp(2.5rem, 5.2vw, 4.75rem);
+    --font-weight-body:         400;
+    --font-weight-ui:           500;
+    --font-weight-strong:       600;
+    --font-weight-title:        700;
+    --font-weight-heading:      800;
     --line-height-tight:        1.08;
     --line-height-snug:         1.2;
     --line-height-base:         1.6;
+    --letter-spacing-heading:   -0.02em;
+    --letter-spacing-display:   -0.025em;
+    --letter-spacing-title:     -0.01em;
+    --letter-spacing-caps:      0.05em;
+    --text-transform-caps:      uppercase;
 
     /* Spacing */
     --space-1:                  0.25rem;
@@ -98,11 +109,15 @@
     --container-xl:             1200px;
     --container-2xl:            1320px;
 
+    /* Borders */
+    --border-width:             1px;
+
     /* Radii */
     --radius-sm:                0.75rem;
     --radius-md:                1.25rem;
     --radius-lg:                1.5rem;
     --radius-pill:              9999px;
+    --radius-btn:               var(--radius-pill);
 
     /* Shadows */
     --shadow-sm:                0 8px 24px rgba(27, 27, 29, 0.06);
@@ -121,6 +136,7 @@
     --z-header:                 50;
     --z-drawer:                 80;
     --z-notify:                 120;
+    --z-tweaker:                200;
 }
 
 /* --------------------------------------------------------------------------

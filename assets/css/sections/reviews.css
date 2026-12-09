@@ -33,7 +33,7 @@
 
 .reviews__score {
     font-size: 2.75rem;
-    font-weight: 800;
+    font-weight: var(--font-weight-heading);
     line-height: 1;
     font-variant-numeric: tabular-nums;
 }

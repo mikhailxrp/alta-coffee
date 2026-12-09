@@ -41,7 +41,7 @@
 
 .story__fact strong {
     color: var(--color-text-primary);
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
 }
 
 .story__fact::before {

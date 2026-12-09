@@ -1,11 +1,18 @@
 body {
     font-family: var(--font-family-base);
     font-size: var(--font-size-base);
+    font-weight: var(--font-weight-body);
     line-height: var(--line-height-base);
     color: var(--color-text-primary);
     background-color: var(--color-bg-page);
     overflow-x: clip;
     transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-family-heading);
 }
 
 :focus-visible {
@@ -22,7 +29,7 @@ body {
     border-radius: var(--radius-pill);
     background-color: var(--color-accent);
     color: var(--color-text-inverse);
-    font-weight: 500;
+    font-weight: var(--font-weight-ui);
 }
 
 .skip-link:focus-visible {
@@ -79,9 +86,9 @@ body {
 
 .section-heading__title {
     font-size: var(--font-size-h2);
-    font-weight: 800;
+    font-weight: var(--font-weight-heading);
     line-height: var(--line-height-snug);
-    letter-spacing: -0.02em;
+    letter-spacing: var(--letter-spacing-heading);
     color: var(--color-text-primary);
 }
 
