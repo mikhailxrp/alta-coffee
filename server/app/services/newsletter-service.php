@@ -213,3 +213,184 @@ function sendNewsletterTestEmail(array $content): array
         ];
     }
 }
+
+function sendCampaignBatch(int $campaignId): array
+{
+    $campaign = findCampaignById($campaignId);
+    if ($campaign === null) {
+        return [
+            'http_status' => 404,
+            'success' => false,
+            'data' => null,
+            'error' => 'Рассылка не найдена.',
+        ];
+    }
+
+    if ((string) $campaign['status'] !== 'sending') {
+        return [
+            'http_status' => 409,
+            'success' => false,
+            'data' => null,
+            'error' => 'Рассылка не находится в процессе отправки.',
+        ];
+    }
+
+    if (!acquireCampaignBatchLock($campaignId, 120)) {
+        return [
+            'http_status' => 409,
+            'success' => false,
+            'data' => null,
+            'error' => 'Отправка уже идёт в другой вкладке.',
+        ];
+    }
+
+    try {
+        $batchSize = max(1, (int) (APP_CONFIG['campaign_batch_size'] ?? 20));
+        $recipients = getPendingCampaignRecipients($campaignId, $batchSize);
+        if ($recipients === []) {
+            $stats = refreshCampaignStats($campaignId);
+
+            return [
+                'http_status' => 200,
+                'success' => true,
+                'data' => $stats,
+                'error' => '',
+            ];
+        }
+
+        $toSend = [];
+        foreach ($recipients as $recipient) {
+            $token = (string) ($recipient['unsubscribe_token'] ?? '');
+            $isUnsubscribed = $recipient['unsubscribed_at'] !== null;
+            if ($isUnsubscribed || $token === '') {
+                markCampaignRecipientStatus((int) $recipient['id'], 'skipped', '', null);
+                continue;
+            }
+            $toSend[] = $recipient;
+        }
+
+        if ($toSend === []) {
+            $stats = refreshCampaignStats($campaignId);
+
+            return [
+                'http_status' => 200,
+                'success' => true,
+                'data' => $stats,
+                'error' => '',
+            ];
+        }
+
+        $settings = getMailSettings();
+        $config = prepareMailDeliveryConfig($settings, false);
+        if (!$config['ok']) {
+            error_log('Campaign batch #' . $campaignId . ' stopped: ' . $config['error']);
+
+            return [
+                'http_status' => 503,
+                'success' => false,
+                'data' => null,
+                'error' => $config['error'],
+            ];
+        }
+
+        $mailer = createMailer($settings, $config['password']);
+        $mailer->SMTPKeepAlive = true;
+        $siteUrl = rtrim((string) APP_CONFIG['site_url'], '/');
+        $username = (string) ($settings['username'] ?? '');
+
+        try {
+            if (!$mailer->smtpConnect()) {
+                $safeError = sanitizeMailError(
+                    $mailer->ErrorInfo !== '' ? $mailer->ErrorInfo : 'Не удалось подключиться к SMTP-серверу.',
+                    $config['password'],
+                    $username
+                );
+                error_log('Campaign batch #' . $campaignId . ' SMTP connect failed: ' . $safeError);
+
+                return [
+                    'http_status' => 503,
+                    'success' => false,
+                    'data' => null,
+                    'error' => 'SMTP-сервер недоступен: ' . $safeError,
+                ];
+            }
+
+            $sentAny = false;
+            foreach ($toSend as $recipient) {
+                $recipientId = (int) $recipient['id'];
+                $email = (string) $recipient['email'];
+                $unsubscribeUrl = $siteUrl . '/unsubscribe/' . (string) $recipient['unsubscribe_token'];
+                $rendered = renderNewsletterEmail($campaign, $unsubscribeUrl);
+
+                try {
+                    $mailer->clearAddresses();
+                    $mailer->clearCustomHeaders();
+                    $mailer->addAddress($email);
+                    $mailer->addCustomHeader('List-Unsubscribe', '<' . $unsubscribeUrl . '>');
+                    $mailer->addCustomHeader('List-Unsubscribe-Post', 'List-Unsubscribe=One-Click');
+                    $mailer->isHTML(true);
+                    $mailer->Subject = $rendered['subject'];
+                    $mailer->Body = $rendered['html'];
+                    $mailer->AltBody = $rendered['text'];
+                    $mailer->send();
+
+                    $sentAt = (new DateTimeImmutable('now'))->format('Y-m-d H:i:s');
+                    markCampaignRecipientStatus($recipientId, 'sent', '', $sentAt);
+                    $sentAny = true;
+                } catch (Throwable $exception) {
+                    $safeError = sanitizeMailError($exception->getMessage(), $config['password'], $username);
+                    $isConnected = $mailer->getSMTPInstance()->connected();
+
+                    if (!$sentAny && !$isConnected) {
+                        error_log('Campaign batch #' . $campaignId . ' aborted on first message: ' . $safeError);
+
+                        return [
+                            'http_status' => 503,
+                            'success' => false,
+                            'data' => null,
+                            'error' => 'SMTP-сервер недоступен: ' . $safeError,
+                        ];
+                    }
+
+                    markCampaignRecipientStatus($recipientId, 'failed', $safeError, null);
+                    error_log(sprintf('Campaign #%d recipient #%d failed: %s', $campaignId, $recipientId, $safeError));
+
+                    if ($isConnected) {
+                        try {
+                            $mailer->getSMTPInstance()->reset();
+                        } catch (Throwable) {
+                            // Соединение переоткроется при следующей отправке.
+                        }
+                    }
+                }
+            }
+        } catch (Throwable $exception) {
+            $safeError = sanitizeMailError($exception->getMessage(), $config['password'], $username);
+            error_log('Campaign batch #' . $campaignId . ' SMTP error: ' . $safeError);
+
+            return [
+                'http_status' => 503,
+                'success' => false,
+                'data' => null,
+                'error' => 'SMTP-сервер недоступен: ' . $safeError,
+            ];
+        } finally {
+            try {
+                $mailer->smtpClose();
+            } catch (Throwable) {
+                // Игнорируем ошибку закрытия уже разорванного соединения.
+            }
+        }
+
+        $stats = refreshCampaignStats($campaignId);
+
+        return [
+            'http_status' => 200,
+            'success' => true,
+            'data' => $stats,
+            'error' => '',
+        ];
+    } finally {
+        releaseCampaignBatchLock($campaignId);
+    }
+}

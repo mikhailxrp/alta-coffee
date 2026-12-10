@@ -1,3 +1,4 @@
+import { initAdminCampaignSend } from './modules/admin-campaign-send.js';
 import { initAdminConfirm } from './modules/admin-confirm.js';
 import { initAdminLiveDashboard } from './modules/admin-live-dashboard.js';
 import { initAdminLiveOrders } from './modules/admin-live-orders.js';
@@ -8,4 +9,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initAdminSort();
     initAdminLiveDashboard();
     initAdminLiveOrders();
+    initAdminCampaignSend();
 });

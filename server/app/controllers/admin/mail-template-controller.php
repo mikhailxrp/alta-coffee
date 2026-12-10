@@ -19,7 +19,7 @@ function showAdminMailTemplates(): void
         'templates' => $templates,
         'styleLabels' => $styleLabels,
         'csrfToken' => getCsrfToken(),
-    ], 'Шаблоны писем — Админка Альта-Кофе', 'mail-templates');
+    ], 'Шаблоны писем — Админка Альта-Кофе', 'campaigns');
 }
 
 function showAdminMailTemplateCreateForm(): void
@@ -67,7 +67,7 @@ function showAdminMailTemplateCreateForm(): void
         'styleLabels' => $styleLabels,
         'placeholders' => getAllowedEmailPlaceholders(),
         'csrfToken' => getCsrfToken(),
-    ], 'Новый шаблон письма — Админка Альта-Кофе', 'mail-templates');
+    ], 'Новый шаблон письма — Админка Альта-Кофе', 'campaigns');
 }
 
 function createAdminMailTemplate(): void
@@ -87,7 +87,7 @@ function createAdminMailTemplate(): void
             'styleLabels' => getMailTemplateStyleLabels(),
             'placeholders' => getAllowedEmailPlaceholders(),
             'csrfToken' => getCsrfToken(),
-        ], 'Новый шаблон письма — Админка Альта-Кофе', 'mail-templates', 422);
+        ], 'Новый шаблон письма — Админка Альта-Кофе', 'campaigns', 422);
         return;
     }
 
@@ -125,7 +125,7 @@ function showAdminMailTemplateEditForm(int $id): void
         'styleLabels' => getMailTemplateStyleLabels(),
         'placeholders' => getAllowedEmailPlaceholders(),
         'csrfToken' => getCsrfToken(),
-    ], 'Редактирование шаблона — Админка Альта-Кофе', 'mail-templates');
+    ], 'Редактирование шаблона — Админка Альта-Кофе', 'campaigns');
 }
 
 function updateAdminMailTemplate(int $id): void
@@ -152,7 +152,7 @@ function updateAdminMailTemplate(int $id): void
             'styleLabels' => getMailTemplateStyleLabels(),
             'placeholders' => getAllowedEmailPlaceholders(),
             'csrfToken' => getCsrfToken(),
-        ], 'Редактирование шаблона — Админка Альта-Кофе', 'mail-templates', 422);
+        ], 'Редактирование шаблона — Админка Альта-Кофе', 'campaigns', 422);
         return;
     }
 

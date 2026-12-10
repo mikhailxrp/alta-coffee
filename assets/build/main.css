@@ -361,6 +361,16 @@
 }
 
 :root {
+    --admin-campaign-color:              var(--color-text-primary);
+    --admin-campaign-muted-color:        var(--color-text-secondary);
+    --admin-campaign-error-color:        var(--color-danger);
+    --admin-campaign-progress-track-bg:  var(--color-bg-surface-subtle);
+    --admin-campaign-progress-fill-bg:   var(--color-accent);
+    --admin-campaign-stat-bg:            var(--color-bg-surface-subtle);
+    --admin-campaign-stat-border-color:  var(--color-border);
+}
+
+:root {
     --content-editor-outline-color:          var(--color-info);
     --content-editor-hover-outline-color:    var(--color-info);
     --content-editor-active-outline-color:   var(--color-accent);

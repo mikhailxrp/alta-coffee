@@ -9,6 +9,8 @@
 		</div>
 	</div>
 
+	<?= renderTemplate('components/admin-newsletter-tabs', ['activeTab' => 'mail-templates']) ?>
+
 	<div class="admin-toolbar__tabs">
 		<ul class="admin-toolbar__tab-list">
 <?php foreach ($styleLabels as $styleKey => $styleLabel): ?>

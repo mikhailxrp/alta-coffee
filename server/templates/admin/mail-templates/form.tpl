@@ -19,6 +19,8 @@
 		</div>
 	</div>
 
+	<?= renderTemplate('components/admin-newsletter-tabs', ['activeTab' => 'mail-templates']) ?>
+
 <?php if ($errors !== []): ?>
 	<p class="notify notify--error" role="alert">Проверь выделенные поля и сохрани форму ещё раз.</p>
 <?php endif; ?>

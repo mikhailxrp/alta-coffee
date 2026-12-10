@@ -32,6 +32,8 @@ return [
         'lockout_minutes' => 15,
     ],
     'admin_live_poll_seconds' => 15,
+    'campaign_batch_size' => 20,
+    'campaign_batch_pause_ms' => 1000,
     'asset_bundles' => [
         'assets/css/main.css' => 'assets/build/main.css',
         'assets/js/main.js' => 'assets/build/main.js',
