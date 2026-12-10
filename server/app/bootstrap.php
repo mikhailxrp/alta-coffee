@@ -37,8 +37,14 @@ set_exception_handler(static function (Throwable $exception): void {
     ]);
 });
 
+require_once __DIR__ . '/core/database.php';
 require_once __DIR__ . '/core/session.php';
 require_once __DIR__ . '/helpers/csrf.php';
 require_once __DIR__ . '/core/router.php';
+require_once __DIR__ . '/models/settings-model.php';
+require_once __DIR__ . '/models/product-model.php';
+require_once __DIR__ . '/models/faq-model.php';
+require_once __DIR__ . '/models/review-model.php';
+require_once __DIR__ . '/services/landing-data-service.php';
 require_once __DIR__ . '/controllers/landing-controller.php';
 require_once __DIR__ . '/core/app.php';

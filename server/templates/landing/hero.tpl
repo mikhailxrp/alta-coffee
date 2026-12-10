@@ -3,7 +3,7 @@
 				<div class="container hero__grid">
 					<div class="hero__content">
 						<p class="hero__eyebrow">
-							Альта-Кофе · кофейня на Покровке
+							Альта-Кофе · кофейня <?= e($settings['address_area']) ?>
 						</p>
 						<h1 class="hero__title" id="hero-title">
 							Кофе, к которому
@@ -22,8 +22,8 @@
 							</a>
 						</div>
 						<ul class="hero__meta" aria-label="Главные факты о кофейне">
-							<li class="hero__meta-item">ул. Покровка, 24</li>
-							<li class="hero__meta-item">Ежедневно 08:00–21:00</li>
+							<li class="hero__meta-item"><?= e($settings['address_street']) ?></li>
+							<li class="hero__meta-item">Ежедневно <?= e($settings['opens_at']) ?>–<?= e($settings['closes_at']) ?></li>
 							<li class="hero__meta-item">Свежая обжарка каждую неделю</li>
 						</ul>
 					</div>

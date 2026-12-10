@@ -36,7 +36,7 @@
 						</ul>
 						<div class="home-ritual__actions">
 							<a class="btn btn--primary" href="#first-cup">
-								Получить скидку 20%
+								Получить скидку <?= e((string) $settings['subscribe_discount_percent']) ?>%
 							</a>
 						</div>
 					</div>

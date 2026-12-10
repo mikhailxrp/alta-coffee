@@ -138,7 +138,7 @@
 					</button>
 				</div>
 				<p class="modal__desc" data-order-desc>
-					Соберём заказ на ул. Покровка, 24 — выбери удобное время получения.
+					Соберём заказ на <?= e($settings['address_street']) ?> — выбери удобное время получения.
 				</p>
 
 				<form
@@ -147,6 +147,9 @@
 					data-form
 					data-form-kind="order"
 					data-order-pickup
+					data-opens-at="<?= e($settings['opens_at']) ?>"
+					data-closes-at="<?= e($settings['closes_at']) ?>"
+					data-address="<?= e($settings['address_street']) ?>"
 				>
 					<input
 						type="hidden"

@@ -316,3 +316,11 @@
     --site-footer-muted-color:  var(--color-text-secondary);
     --site-footer-border-color: var(--color-border);
 }
+
+/* --------------------------------------------------------------------------
+   stars
+-------------------------------------------------------------------------- */
+:root {
+    --stars-color:              var(--color-brand-star);
+    --stars-empty-color:        var(--color-border-strong);
+}

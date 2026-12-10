@@ -25,7 +25,7 @@
 						<address class="site-footer__contacts">
 							<a
 								class="site-footer__contact-link"
-								href="mailto:hello@altacoffee.ru"
+								href="mailto:<?= e($settings['email']) ?>"
 							>
 								<span
 									class="btn btn--circle site-footer__icon-wrap"
@@ -46,9 +46,9 @@
 										<path d="m3 7 9 6 9-6"></path>
 									</svg>
 								</span>
-								<span>hello@altacoffee.ru</span>
+								<span><?= e($settings['email']) ?></span>
 							</a>
-							<a class="site-footer__contact-link" href="tel:+74950123456">
+							<a class="site-footer__contact-link" href="<?= e($phoneHref) ?>">
 								<span
 									class="btn btn--circle site-footer__icon-wrap"
 									aria-hidden="true"
@@ -69,14 +69,14 @@
 										></path>
 									</svg>
 								</span>
-								<span>+7 (495) 012-34-56</span>
+								<span><?= e($settings['phone']) ?></span>
 							</a>
 						</address>
 						<ul class="site-footer__socials" aria-label="Мы в соцсетях">
 							<li>
 								<a
 									class="btn btn--circle"
-									href="https://t.me/"
+									href="<?= e($settings['telegram_url']) ?>"
 									target="_blank"
 									rel="noopener noreferrer"
 									aria-label="Telegram кофейни «Альта-Кофе» (откроется в новой вкладке)"
@@ -102,7 +102,7 @@
 							<li>
 								<a
 									class="btn btn--circle"
-									href="https://vk.com/"
+									href="<?= e($settings['vk_url']) ?>"
 									target="_blank"
 									rel="noopener noreferrer"
 									aria-label="ВКонтакте кофейни «Альта-Кофе» (откроется в новой вкладке)"
@@ -129,15 +129,15 @@
 					</div>
 
 					<div class="site-footer__location">
-						<h2 class="site-footer__heading">Встретимся на Покровке</h2>
+						<h2 class="site-footer__heading">Встретимся <?= e($settings['address_area']) ?></h2>
 						<p class="site-footer__address">
-							<strong>ул. Покровка, 24</strong>
-							— 4 минуты пешком от метро.
+							<strong><?= e($settings['address_street']) ?></strong>
+							— <?= e($addressNote) ?>.
 							<br />
 							Ждём тебя ежедневно с
-							<time datetime="08:00">08:00</time>
+							<time datetime="<?= e($settings['opens_at']) ?>"><?= e($settings['opens_at']) ?></time>
 							до
-							<time datetime="21:00">21:00</time>
+							<time datetime="<?= e($settings['closes_at']) ?>"><?= e($settings['closes_at']) ?></time>
 							.
 						</p>
 						<button
@@ -164,7 +164,7 @@
 					</div>
 
 					<div class="site-footer__subscribe" id="first-cup">
-						<h2 class="site-footer__heading">Попробуй первый кофе со скидкой 20%</h2>
+						<h2 class="site-footer__heading">Попробуй первый кофе со скидкой <?= e((string) $settings['subscribe_discount_percent']) ?>%</h2>
 						<p class="site-footer__subscribe-note">
 							Оставь почту — пришлём промокод на первую чашку в кофейне. Без
 							спама.

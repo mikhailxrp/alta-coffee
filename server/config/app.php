@@ -6,7 +6,25 @@ return [
     'timezone' => 'Europe/Moscow',
     'root_path' => dirname(__DIR__, 2),
     'templates_path' => dirname(__DIR__) . '/templates',
+    'database_path' => dirname(__DIR__) . '/storage/database.sqlite',
+    'schema_path' => dirname(__DIR__) . '/database/schema.sql',
     'log_path' => dirname(__DIR__) . '/storage/logs/app.log',
+    'site_url' => 'https://landing.nakode.online',
+    'drinks_visible_limit' => 6,
+    'pickup' => [
+        'step_minutes' => 15,
+        'prep_minutes' => [
+            'drinks' => 15,
+            'beans' => 30,
+            'merch' => 30,
+        ],
+        'max_days_ahead' => 7,
+    ],
+    'product_button_labels' => [
+        'drinks' => 'Забрать с собой',
+        'beans' => 'Отложить пачку',
+        'merch' => 'Отложить',
+    ],
     'asset_bundles' => [
         'assets/css/main.css' => 'assets/build/main.css',
         'assets/js/main.js' => 'assets/build/main.js',

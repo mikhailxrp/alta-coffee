@@ -26,3 +26,8 @@ function asset(string $sourcePath): string
 
     return '/' . $buildPath . '?v=' . substr($hash, 0, 10);
 }
+
+function formatPrice(int $price): string
+{
+    return number_format($price, 0, '', ' ') . ' ₽';
+}

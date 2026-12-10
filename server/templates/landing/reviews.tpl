@@ -13,167 +13,11 @@
 				<div class="container reviews__grid">
 					<div class="reviews__track-wrap">
 						<ul class="reviews__list" data-slider-track>
+<?php foreach ($reviews as $review): ?>
 							<li class="reviews__item">
-								<article class="card card--review">
-									<img
-										class="card__review-photo"
-										src="/assets/img/reviews-img-1.webp"
-										alt="Алина Смирнова со стаканчиком кофе"
-										width="468"
-										height="324"
-										loading="lazy"
-										decoding="async"
-									/>
-									<figure class="card__review-body">
-										<figcaption class="card__review-head">
-											<span class="card__review-author">Алина Смирнова</span>
-											<span class="stars" aria-hidden="true">
-												<svg class="stars__icon" viewBox="0 0 20 20">
-													<path
-														d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-													></path>
-												</svg>
-												<svg class="stars__icon" viewBox="0 0 20 20">
-													<path
-														d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-													></path>
-												</svg>
-												<svg class="stars__icon" viewBox="0 0 20 20">
-													<path
-														d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-													></path>
-												</svg>
-												<svg class="stars__icon" viewBox="0 0 20 20">
-													<path
-														d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-													></path>
-												</svg>
-												<svg class="stars__icon" viewBox="0 0 20 20">
-													<path
-														d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-													></path>
-												</svg>
-											</span>
-											<span class="sr-only">Оценка: 5 из 5</span>
-										</figcaption>
-										<blockquote class="card__review-quote">
-											<p>
-												«Забегаю перед работой уже полгода — карамельный флэт
-												всегда ровный, мягкий и без горечи. Не нужно гадать,
-												повезёт ли сегодня со сменой.»
-											</p>
-										</blockquote>
-									</figure>
-								</article>
+								<?= renderTemplate('components/review-card', ['review' => $review]) ?>
 							</li>
-
-							<li class="reviews__item">
-								<article class="card card--review">
-									<img
-										class="card__review-photo"
-										src="/assets/img/reviews-img-2.webp"
-										alt="Мария Ковалёва с кофе с собой"
-										width="283"
-										height="324"
-										loading="lazy"
-										decoding="async"
-									/>
-									<figure class="card__review-body">
-										<figcaption class="card__review-head">
-											<span class="card__review-author">Мария Ковалёва</span>
-											<span class="stars" aria-hidden="true">
-												<svg class="stars__icon" viewBox="0 0 20 20">
-													<path
-														d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-													></path>
-												</svg>
-												<svg class="stars__icon" viewBox="0 0 20 20">
-													<path
-														d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-													></path>
-												</svg>
-												<svg class="stars__icon" viewBox="0 0 20 20">
-													<path
-														d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-													></path>
-												</svg>
-												<svg class="stars__icon" viewBox="0 0 20 20">
-													<path
-														d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-													></path>
-												</svg>
-												<svg class="stars__icon" viewBox="0 0 20 20">
-													<path
-														d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-													></path>
-												</svg>
-											</span>
-											<span class="sr-only">Оценка: 5 из 5</span>
-										</figcaption>
-										<blockquote class="card__review-quote">
-											<p>
-												«Боялась брать зерно домой, думала, будет кисло. Бариста
-												за минуту подобрал Бразилию и смолол под гейзерку —
-												теперь варю дома как в кофейне.»
-											</p>
-										</blockquote>
-									</figure>
-								</article>
-							</li>
-
-							<li class="reviews__item">
-								<article class="card card--review">
-									<img
-										class="card__review-photo"
-										src="/assets/img/reviews-img-1.webp"
-										alt="Екатерина Волкова с кофе «Альта-Кофе»"
-										width="468"
-										height="324"
-										loading="lazy"
-										decoding="async"
-									/>
-									<figure class="card__review-body">
-										<figcaption class="card__review-head">
-											<span class="card__review-author">Екатерина Волкова</span>
-											<span class="stars" aria-hidden="true">
-												<svg class="stars__icon" viewBox="0 0 20 20">
-													<path
-														d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-													></path>
-												</svg>
-												<svg class="stars__icon" viewBox="0 0 20 20">
-													<path
-														d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-													></path>
-												</svg>
-												<svg class="stars__icon" viewBox="0 0 20 20">
-													<path
-														d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-													></path>
-												</svg>
-												<svg class="stars__icon" viewBox="0 0 20 20">
-													<path
-														d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-													></path>
-												</svg>
-												<svg class="stars__icon" viewBox="0 0 20 20">
-													<path
-														d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-													></path>
-												</svg>
-											</span>
-											<span class="sr-only">Оценка: 5 из 5</span>
-										</figcaption>
-										<blockquote class="card__review-quote">
-											<p>
-												«Взяла фирменный термос на 350 мл — ношу в рюкзаке с
-												ноутбуком, ни разу не протёк, а кофе горячий даже через
-												четыре часа.»
-											</p>
-										</blockquote>
-									</figure>
-								</article>
-							</li>
+<?php endforeach; ?>
 						</ul>
 					</div>
 
@@ -183,36 +27,13 @@
 						</h2>
 
 						<div class="reviews__rating">
-							<p class="reviews__score">4.9</p>
+							<p class="reviews__score"><?= e($ratingFormatted) ?></p>
 							<div class="reviews__rating-info">
-								<span class="stars" aria-hidden="true">
-									<svg class="stars__icon" viewBox="0 0 20 20">
-										<path
-											d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-										></path>
-									</svg>
-									<svg class="stars__icon" viewBox="0 0 20 20">
-										<path
-											d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-										></path>
-									</svg>
-									<svg class="stars__icon" viewBox="0 0 20 20">
-										<path
-											d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-										></path>
-									</svg>
-									<svg class="stars__icon" viewBox="0 0 20 20">
-										<path
-											d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-										></path>
-									</svg>
-									<svg class="stars__icon" viewBox="0 0 20 20">
-										<path
-											d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L10 1.5Z"
-										></path>
-									</svg>
-								</span>
-								<p class="reviews__count">на основе 420+ отзывов</p>
+								<?= renderTemplate('components/stars', [
+									'rating' => $ratingStars,
+									'srLabel' => '',
+								]) ?>
+								<p class="reviews__count">на основе <?= e($ratingCountLabel) ?> отзывов</p>
 							</div>
 						</div>
 

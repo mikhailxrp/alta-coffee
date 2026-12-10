@@ -21,8 +21,10 @@
   стили в `assets/css/`, ES-модули в `assets/js/`, сборка бандлов `bin/build-assets.php`.
   Формы проверяются только в браузере и никуда не отправляются.
 - **В работе (фаза 2):** серверная часть на PHP + SQLite и админ-панель лендинга.
-  Готов каркас этапа 1: `index.php`, `server/app/`, `server/templates/`, `server/config/`;
-  лендинг и 404 собираются из `.tpl`, данные пока статичны, БД и админки ещё нет.
+  Готовы этапы 1–2: `index.php`, `server/app/`, `server/templates/`, `server/config/`,
+  `server/database/` (`schema.sql`, `seed.php`), `server/bin/init-db.php`; лендинг и JSON-LD
+  собираются из `.tpl` и SQLite, часы работы и адрес передаются в модалку заказа. Админки
+  и приёма форм на сервере ещё нет.
   План — [current-task.md](current-task.md), правила PHP — [docs/specs/php.md](docs/specs/php.md).
   Требования к заявкам и бэклог админки —
   в [docs/product/logic/order-pickup.md](docs/product/logic/order-pickup.md).
@@ -234,7 +236,7 @@
 | Документ | Что описывает |
 |----------|---------------|
 | [assets-build.md](docs/modules/assets-build.md) | Сборка CSS/JS бандлов (`bin/build-assets.php`) |
-| [server.md](docs/modules/server.md) | Каркас PHP, роутинг, шаблоны, сессии и проверки этапа 1 |
+| [server.md](docs/modules/server.md) | Каркас PHP, БД SQLite, шаблоны, роутинг, сессии и проверки этапов 1–2 |
 | [order-pickup.md](docs/modules/order-pickup.md) | Выбор даты и времени получения заказа в модалке `#order-modal` |
 | [show-more.md](docs/modules/show-more.md) | Раскрытие и сворачивание списка товаров |
 
@@ -246,13 +248,12 @@
 
 ### Схема БД
 
-Изменения схемы фиксируются в `docs/app/database-schema.md` (создаётся вместе с первой таблицей).
+Изменения схемы фиксируются в [docs/app/database-schema.md](docs/app/database-schema.md).
 
 ## Документы, на которые ссылается документация, но которых пока нет
 
 Создавай их, когда появится соответствующая часть проекта. Не считай их отсутствие ошибкой.
 
-- `docs/app/database-schema.md` — схема БД
 - `docs/modules/images.md` — обработка изображений и `responsive-image.tpl`
 - `config/images.php` — настройки генерации версий изображений
 
