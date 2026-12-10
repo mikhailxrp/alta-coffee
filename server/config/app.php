@@ -8,6 +8,7 @@ return [
     'templates_path' => dirname(__DIR__) . '/templates',
     'database_path' => dirname(__DIR__) . '/storage/database.sqlite',
     'schema_path' => dirname(__DIR__) . '/database/schema.sql',
+    'migrations_path' => dirname(__DIR__) . '/database/migrations',
     'log_path' => dirname(__DIR__) . '/storage/logs/app.log',
     'site_url' => 'https://landing.nakode.online',
     'drinks_visible_limit' => 6,
