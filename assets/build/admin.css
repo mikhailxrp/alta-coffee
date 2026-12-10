@@ -296,6 +296,7 @@
     --admin-card-muted-color:          var(--color-text-secondary);
     --admin-card-border-color:         var(--color-border);
     --admin-card-shadow:               var(--shadow-sm);
+    --admin-card-preview-bg:           var(--color-bg-surface-subtle);
 }
 
 :root {
@@ -303,8 +304,17 @@
     --admin-table-head-bg:             var(--color-bg-surface-subtle);
     --admin-table-head-color:          var(--color-text-secondary);
     --admin-table-color:               var(--color-text-primary);
+    --admin-table-muted-color:         var(--color-text-secondary);
     --admin-table-border-color:        var(--color-border);
     --admin-table-row-hover-bg:        var(--color-bg-surface-subtle);
+    --admin-table-thumb-bg:            var(--color-bg-surface-subtle);
+    --admin-table-badge-published-bg:    var(--color-success-soft);
+    --admin-table-badge-published-color: var(--color-success);
+    --admin-table-badge-hidden-bg:       var(--color-bg-surface-subtle);
+    --admin-table-badge-hidden-color:    var(--color-text-secondary);
+    --admin-table-danger-color:          var(--color-danger);
+    --admin-table-danger-border-color:   var(--color-danger);
+    --admin-table-danger-hover-bg:       var(--color-danger-soft);
 }
 
 :root {
@@ -724,7 +734,8 @@ h3 {
 }
 
 .form__input,
-.form__textarea {
+.form__textarea,
+.form__select {
     width: 100%;
     min-width: 0;
     padding: 0.875rem 1.25rem;
@@ -740,7 +751,8 @@ h3 {
         background-color var(--transition-fast);
 }
 
-.form__input {
+.form__input,
+.form__select {
     min-height: 3.5rem;
 }
 
@@ -756,19 +768,22 @@ h3 {
 }
 
 .form__input:hover:not(:disabled),
-.form__textarea:hover:not(:disabled) {
+.form__textarea:hover:not(:disabled),
+.form__select:hover:not(:disabled) {
     border-color: var(--form-input-hover-border-color);
 }
 
 .form__input:focus-visible,
-.form__textarea:focus-visible {
+.form__textarea:focus-visible,
+.form__select:focus-visible {
     outline: none;
     border-color: var(--form-input-focus-border-color);
     box-shadow: var(--shadow-focus);
 }
 
 .form__input:disabled,
-.form__textarea:disabled {
+.form__textarea:disabled,
+.form__select:disabled {
     background-color: var(--form-input-disabled-bg);
     color: var(--form-input-disabled-color);
     border-color: var(--form-input-disabled-border-color);
@@ -781,7 +796,8 @@ h3 {
 }
 
 .form__input[aria-invalid="true"],
-.form__textarea[aria-invalid="true"] {
+.form__textarea[aria-invalid="true"],
+.form__select[aria-invalid="true"] {
     border-color: var(--form-error-border-color);
     background-color: var(--form-error-bg);
 }
@@ -1015,6 +1031,10 @@ h3 {
     gap: var(--space-5);
 }
 
+.admin-section {
+    min-width: 0;
+}
+
 .admin-layout__flashes {
     display: grid;
     gap: var(--space-3);
@@ -1158,6 +1178,43 @@ h3 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: start;
     }
+
+    .admin-card__field--full {
+        grid-column: 1 / -1;
+    }
+}
+
+.admin-card__checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-ui);
+    cursor: pointer;
+}
+
+.admin-card__checkbox-input {
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: var(--color-accent);
+}
+
+.admin-card__preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.admin-card__preview-img {
+    display: block;
+    width: 5.5rem;
+    height: 5.5rem;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    border: var(--border-width) solid var(--admin-card-border-color);
+    background-color: var(--admin-card-preview-bg);
+    padding: var(--space-2);
 }
 
 .admin-table__wrap {
@@ -1210,6 +1267,79 @@ h3 {
     border-bottom: 0;
 }
 
+.admin-table__cell--nowrap {
+    white-space: nowrap;
+}
+
+.admin-table__thumb {
+    display: block;
+    width: 3rem;
+    height: 3rem;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    background-color: var(--admin-table-thumb-bg);
+    padding: var(--space-1);
+}
+
+.admin-table__primary {
+    display: block;
+    font-weight: var(--font-weight-strong);
+}
+
+.admin-table__meta {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-body);
+    color: var(--admin-table-muted-color);
+}
+
+.admin-table__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-strong);
+}
+
+.admin-table__badge--published {
+    background-color: var(--admin-table-badge-published-bg);
+    color: var(--admin-table-badge-published-color);
+}
+
+.admin-table__badge--hidden {
+    background-color: var(--admin-table-badge-hidden-bg);
+    color: var(--admin-table-badge-hidden-color);
+}
+
+.admin-table__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.admin-table__inline-form {
+    display: inline-flex;
+}
+
+.admin-table__btn {
+    min-height: 2.25rem;
+    padding: 0.4rem 0.8rem;
+}
+
+.admin-table__btn--danger {
+    color: var(--admin-table-danger-color);
+    border-color: var(--admin-table-danger-border-color);
+}
+
+.admin-table__btn--danger:hover:not(:disabled) {
+    background-color: var(--admin-table-danger-hover-bg);
+    color: var(--admin-table-danger-color);
+    border-color: var(--admin-table-danger-border-color);
+}
+
 .admin-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -1239,6 +1369,16 @@ h3 {
     align-items: center;
     justify-content: flex-end;
     gap: var(--space-3);
+}
+
+.admin-toolbar__tabs {
+    margin-bottom: var(--space-4);
+}
+
+.admin-toolbar__tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
 }
 
 .sr-only {

@@ -77,6 +77,10 @@
     gap: var(--space-5);
 }
 
+.admin-section {
+    min-width: 0;
+}
+
 .admin-layout__flashes {
     display: grid;
     gap: var(--space-3);

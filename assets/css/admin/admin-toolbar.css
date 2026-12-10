@@ -28,3 +28,13 @@
     justify-content: flex-end;
     gap: var(--space-3);
 }
+
+.admin-toolbar__tabs {
+    margin-bottom: var(--space-4);
+}
+
+.admin-toolbar__tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}

@@ -359,6 +359,7 @@
     --admin-card-muted-color:          var(--color-text-secondary);
     --admin-card-border-color:         var(--color-border);
     --admin-card-shadow:               var(--shadow-sm);
+    --admin-card-preview-bg:           var(--color-bg-surface-subtle);
 }
 
 /* --------------------------------------------------------------------------
@@ -369,8 +370,17 @@
     --admin-table-head-bg:             var(--color-bg-surface-subtle);
     --admin-table-head-color:          var(--color-text-secondary);
     --admin-table-color:               var(--color-text-primary);
+    --admin-table-muted-color:         var(--color-text-secondary);
     --admin-table-border-color:        var(--color-border);
     --admin-table-row-hover-bg:        var(--color-bg-surface-subtle);
+    --admin-table-thumb-bg:            var(--color-bg-surface-subtle);
+    --admin-table-badge-published-bg:    var(--color-success-soft);
+    --admin-table-badge-published-color: var(--color-success);
+    --admin-table-badge-hidden-bg:       var(--color-bg-surface-subtle);
+    --admin-table-badge-hidden-color:    var(--color-text-secondary);
+    --admin-table-danger-color:          var(--color-danger);
+    --admin-table-danger-border-color:   var(--color-danger);
+    --admin-table-danger-hover-bg:       var(--color-danger-soft);
 }
 
 /* --------------------------------------------------------------------------

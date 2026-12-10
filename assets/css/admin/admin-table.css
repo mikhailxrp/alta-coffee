@@ -47,3 +47,76 @@
 .admin-table__row:last-child .admin-table__cell {
     border-bottom: 0;
 }
+
+.admin-table__cell--nowrap {
+    white-space: nowrap;
+}
+
+.admin-table__thumb {
+    display: block;
+    width: 3rem;
+    height: 3rem;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    background-color: var(--admin-table-thumb-bg);
+    padding: var(--space-1);
+}
+
+.admin-table__primary {
+    display: block;
+    font-weight: var(--font-weight-strong);
+}
+
+.admin-table__meta {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-body);
+    color: var(--admin-table-muted-color);
+}
+
+.admin-table__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-strong);
+}
+
+.admin-table__badge--published {
+    background-color: var(--admin-table-badge-published-bg);
+    color: var(--admin-table-badge-published-color);
+}
+
+.admin-table__badge--hidden {
+    background-color: var(--admin-table-badge-hidden-bg);
+    color: var(--admin-table-badge-hidden-color);
+}
+
+.admin-table__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.admin-table__inline-form {
+    display: inline-flex;
+}
+
+.admin-table__btn {
+    min-height: 2.25rem;
+    padding: 0.4rem 0.8rem;
+}
+
+.admin-table__btn--danger {
+    color: var(--admin-table-danger-color);
+    border-color: var(--admin-table-danger-border-color);
+}
+
+.admin-table__btn--danger:hover:not(:disabled) {
+    background-color: var(--admin-table-danger-hover-bg);
+    color: var(--admin-table-danger-color);
+    border-color: var(--admin-table-danger-border-color);
+}

@@ -21,12 +21,13 @@
   стили в `assets/css/`, ES-модули в `assets/js/`, сборка бандлов `bin/build-assets.php`.
   Формы проверяются только в браузере и никуда не отправляются.
 - **В работе (фаза 2):** серверная часть на PHP + SQLite и админ-панель лендинга.
-  Готовы этапы 1–4: `index.php`, `server/app/`, `server/templates/`, `server/config/`,
+  Готовы этапы 1–5: `index.php`, `server/app/`, `server/templates/`, `server/config/`,
   `server/database/` (`schema.sql`, `seed.php`), `server/bin/` (`init-db.php`, `create-admin.php`);
   лендинг и JSON-LD собираются из `.tpl` и SQLite; реализованы вход в админку (`/admin/login`,
   `/admin/logout`), защита `/admin/*`, ограничение попыток входа, сводка `/admin`, редактирование
-  настроек `/admin/settings`, бандлы `admin.css` и `admin.js`. Разделов товаров, FAQ, отзывов,
-  заявок и приёма форм ещё нет.
+  настроек `/admin/settings`, CRUD товаров `/admin/products` с вкладками, сортировкой, скрытием
+  и загрузкой фото в WebP (`image-service.php`, `server/config/images.php`), бандлы `admin.css`
+  и `admin.js`. Разделов FAQ, отзывов, заявок и приёма форм ещё нет.
   План — [current-task.md](current-task.md), правила PHP — [docs/specs/php.md](docs/specs/php.md).
   Требования к заявкам и бэклог админки —
   в [docs/product/logic/order-pickup.md](docs/product/logic/order-pickup.md).
@@ -238,7 +239,8 @@
 | Документ | Что описывает |
 |----------|---------------|
 | [assets-build.md](docs/modules/assets-build.md) | Сборка CSS/JS бандлов (`bin/build-assets.php`) |
-| [server.md](docs/modules/server.md) | Каркас PHP, БД SQLite, авторизация, сводка и настройки админки, проверки этапов 1–4 |
+| [images.md](docs/modules/images.md) | Загрузка, проверка `finfo`, ресайз и сохранение фото в WebP через GD |
+| [server.md](docs/modules/server.md) | Каркас PHP, БД SQLite, авторизация, сводка, настройки и товары админки (этапы 1–5) |
 | [order-pickup.md](docs/modules/order-pickup.md) | Выбор даты и времени получения заказа в модалке `#order-modal` |
 | [show-more.md](docs/modules/show-more.md) | Раскрытие и сворачивание списка товаров |
 
@@ -256,8 +258,7 @@
 
 Создавай их, когда появится соответствующая часть проекта. Не считай их отсутствие ошибкой.
 
-- `docs/modules/images.md` — обработка изображений и `responsive-image.tpl`
-- `config/images.php` — настройки генерации версий изображений
+- `server/templates/components/responsive-image.tpl` — адаптивный вывод загруженных изображений (при появлении нескольких размеров)
 
 ## Если документация противоречит сама себе
 

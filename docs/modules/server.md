@@ -1,13 +1,14 @@
-# Серверная часть — этапы 1–4
+# Серверная часть — этапы 1–5
 
 ## Состояние
 
 Лендинг и страница 404 работают на PHP и шаблонах `server/templates/` с данными и JSON-LD
 из SQLite (`server/storage/database.sqlite`). В админ-панели реализованы авторизация
 (`/admin/login`, `/admin/logout`), защита всех `/admin/*`, консольный скрипт
-`server/bin/create-admin.php`, layout с навигацией, сводка `/admin` и раздел настроек
-`/admin/settings`, а также сборка бандлов `admin.css` и `admin.js`. Разделы товаров, FAQ,
-отзывов, заявок и приём форм лендинга относятся к этапам 5–8.
+`server/bin/create-admin.php`, layout с навигацией, сводка `/admin`, раздел настроек
+`/admin/settings`, раздел товаров `/admin/products` (вкладки, CRUD, сортировка, скрытие,
+загрузка и конвертация фото в WebP), а также сборка бандлов `admin.css` и `admin.js`.
+Разделы FAQ, отзывов, заявок и приём форм лендинга относятся к этапам 6–8.
 
 Этап 0 пропущен по указанию пользователя начать с этапа 1. Исходный коммит перед
 переносом: `831a8e940eebcd74b0c252ae657241ced5450182`. Для сравнения и будущего сида:
@@ -46,6 +47,39 @@
 - Внутренняя ошибка возвращает общую HTML-страницу 500 без деталей и зависимости
   от наличия сборки ассетов. Страницы ошибок 405/500 используют `pages/error.tpl`.
 - `server/storage/*` и `uploads/*` исключены из Git, кроме корневых `.gitkeep`.
+
+## Товары и загрузка изображений (этап 5)
+
+- Маршруты: `GET /admin/products` (`?category=drinks|beans|merch`), `GET /admin/products/new`,
+  `POST /admin/products`, `GET /admin/products/{id}/edit`, `POST /admin/products/{id}`,
+  `POST /admin/products/{id}/delete`, `POST /admin/products/{id}/move`,
+  `POST /admin/products/{id}/toggle` (`server/app/controllers/admin/product-controller.php`).
+- Валидация (`server/app/validators/product-validator.php`): категория `drinks|beans|merch`,
+  название 1–80, бейдж 0–40, вариант 0–30, описание 1–300 (`postText`), цена 1–100000,
+  `image_alt` 1–150, фото обязательно при создании и необязательно при правке, флаг `is_published`.
+- Загрузка и обработка фото (`server/app/services/image-service.php`, `server/config/images.php`):
+  до 5 МБ, проверка расширения и содержимого через `finfo` (`image/jpeg`, `image/png`, `image/webp`),
+  ресайз через GD без увеличения до ширины 640 px, сохранение в `uploads/products/<random>.webp`
+  (качество 82, с сохранением прозрачности). При замене или удалении удаляются только файлы из
+  `uploads/`, файлы сида в `assets/img/` не удаляются никогда. Подробнее — [images.md](images.md).
+- Новый товар и товар при смене категории попадают в конец категории (`MAX(sort_order) + 1`).
+  Сдвиг вверх/вниз и смена категории выполняются в транзакциях. Удаление подтверждается
+  через нативный `<dialog>` (`admin-confirm.js`).
+
+## Проверки этапа 5
+
+- PHP lint всех 66 файлов `.php` и `.tpl` и сборка `bin/build-assets.php` — без ошибок.
+- Live HTTPS (`https://alta-coffee.local/admin/products`):
+  - Проверка всех 3 вкладок (`drinks`, `beans`, `merch`), отказ поддельному `.jpg` через `finfo` (`422`).
+  - Создание напитка с PNG 1000×800 → WebP 640×512 в `uploads/products/`, появление на `/` и в JSON-LD.
+  - Редактирование с заменой фото (JPG 400×300 → WebP 400×300 без увеличения, старый файл удалён)
+    и сменой категории на `merch` → перенос в конец `merch`, обновление `/` и JSON-LD.
+  - Сдвиг вверх (`direction=up`), скрытие (`toggle` → пропадает с `/` и из JSON-LD),
+    удаление (`delete` → строка и загруженный файл удалены).
+  - Удаление товара со ссылкой на `assets/img/menu-11.webp` не удаляет файл из сида.
+- Chromium (320 px): на `/admin/products` таблица прокручивается внутри `.admin-table__wrap`
+  без переполнения страницы, кнопка «Удалить» открывает `<dialog>` подтверждения;
+  `/admin/products/new?category=beans` без переполнения и ошибок консоли.
 
 ## Настройки лендинга (этап 4)
 
@@ -162,4 +196,4 @@
 5. В DevTools проверить отсутствие ошибок при обычной загрузке, запросы ассетов
    из `/assets/build/` с `?v=`, cookie `alta_session` с тремя флагами.
 
-Следующий этап — раздел «Товары» (`/admin/products`, вкладки категорий, сортировка, скрытие и загрузка изображений) (этап 5).
+Следующий этап — разделы FAQ и отзывов (`/admin/faq`, `/admin/reviews`) (этап 6).
