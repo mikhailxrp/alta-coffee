@@ -57,6 +57,7 @@
 
     --font-family-base:         'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-family-heading:      var(--font-family-base);
+    --font-size-2xs:            0.75rem;
     --font-size-xs:             0.8125rem;
     --font-size-sm:             0.9375rem;
     --font-size-base:           1rem;
@@ -108,10 +109,18 @@
     --shadow-md:                0 20px 45px rgba(27, 27, 29, 0.07);
     --shadow-lg:                0 28px 64px rgba(27, 27, 29, 0.12);
     --shadow-focus:             0 0 0 3px rgba(27, 27, 29, 0.14);
+    --size-touch-target:        2.75rem;
+    --size-table-title-min:     14rem;
     --drop-shadow-product:      drop-shadow(0 16px 24px rgba(27, 27, 29, 0.14));
 
     --transition-fast:          160ms ease;
     --transition-base:          240ms ease;
+    --transition-modal:         320ms cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-disclosure:    320ms ease-in-out;
+    --duration-expandable:      480ms;
+    --easing-expandable:        cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-sort:            220ms;
+    --easing-sort:              cubic-bezier(0.22, 1, 0.36, 1);
 
     --z-decor:                  0;
     --z-base:                   1;
@@ -315,6 +324,10 @@
     --admin-table-danger-color:          var(--color-danger);
     --admin-table-danger-border-color:   var(--color-danger);
     --admin-table-danger-hover-bg:       var(--color-danger-soft);
+    --admin-table-sort-handle-color:     var(--color-text-secondary);
+    --admin-table-sort-handle-hover-bg:  var(--color-bg-surface-hover);
+    --admin-table-drag-bg:               var(--color-bg-surface);
+    --admin-table-drag-shadow:           var(--shadow-md);
 }
 
 :root {
@@ -882,6 +895,43 @@ h3 {
     backdrop-filter: blur(4px);
 }
 
+.modal[open] {
+    animation: modal-appear var(--transition-modal) both;
+}
+
+.modal[open]::backdrop {
+    animation: modal-backdrop-appear var(--transition-modal) both;
+}
+
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-4)) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes modal-backdrop-appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal[open],
+    .modal[open]::backdrop {
+        animation: none;
+    }
+}
+
 .modal__box {
     display: grid;
     gap: var(--space-5);
@@ -1329,6 +1379,125 @@ h3 {
 .admin-table__btn {
     min-height: 2.25rem;
     padding: 0.4rem 0.8rem;
+}
+
+.admin-table__btn--compact {
+    min-width: var(--space-5);
+    min-height: var(--space-6);
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--font-size-2xs);
+}
+
+.admin-table__cell--title {
+    width: 100%;
+    min-width: var(--size-table-title-min);
+    overflow-wrap: anywhere;
+}
+
+.admin-table__cell--fit,
+.admin-table__cell--sort,
+.admin-table__cell--actions {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.admin-table__cell--actions {
+    text-align: right;
+}
+
+.admin-table__actions--end {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+}
+
+.admin-table__inline-form,
+.admin-table__btn--compact {
+    flex-shrink: 0;
+}
+
+.admin-table__sort {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.admin-table__sort-controls {
+    display: flex;
+    gap: var(--space-1);
+}
+
+.admin-table__sort-button {
+    width: var(--size-touch-target);
+    min-width: var(--size-touch-target);
+    height: var(--size-touch-target);
+    min-height: var(--size-touch-target);
+    padding: 0;
+    flex-shrink: 0;
+    font-size: var(--font-size-base);
+    letter-spacing: normal;
+}
+
+.admin-table__drag-handle {
+    display: grid;
+    place-items: center;
+    width: var(--space-6);
+    min-height: var(--space-6);
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    color: var(--admin-table-sort-handle-color);
+    cursor: grab;
+    transition: background-color var(--transition-fast);
+}
+
+.admin-table__drag-handle[hidden] {
+    display: none;
+}
+
+.admin-table__drag-handle:hover {
+    background-color: var(--admin-table-sort-handle-hover-bg);
+}
+
+.admin-table__drag-handle:active {
+    cursor: grabbing;
+}
+
+.admin-table.is-sortable .admin-table__sort-controls {
+    display: none;
+}
+
+.admin-table__row.is-sort-controls-open .admin-table__sort-controls {
+    display: flex;
+}
+
+.admin-table__row.is-dragging {
+    position: relative;
+    z-index: var(--z-header);
+    box-shadow: var(--admin-table-drag-shadow);
+    pointer-events: none;
+}
+
+.admin-table.is-sortable {
+    overflow-anchor: none;
+}
+
+.admin-table.is-dragging {
+    user-select: none;
+    cursor: grabbing;
+}
+
+.admin-table__row.is-dragging .admin-table__cell {
+    background-color: var(--admin-table-drag-bg);
+}
+
+.admin-table.is-saving {
+    cursor: progress;
+    pointer-events: none;
+}
+
+.admin-table__sort-help {
+    margin-block: var(--space-3);
+    color: var(--admin-table-muted-color);
+    font-size: var(--font-size-xs);
 }
 
 .admin-table__btn--danger {

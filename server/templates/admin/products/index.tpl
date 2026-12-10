@@ -35,23 +35,34 @@ $activeLabel = $categoryLabels[$activeCategory] ?? 'Товары';
 		<p class="admin-card__label">В категории «<?= e($activeLabel) ?>» пока нет товаров.</p>
 	</div>
 <?php else: ?>
+	<?= renderTemplate('components/admin-sort-form', ['csrfToken' => $csrfToken]) ?>
 	<div class="admin-table__wrap">
-		<table class="admin-table">
+		<table class="admin-table" data-sort-table>
 			<caption class="admin-table__caption">
 				Категория «<?= e($activeLabel) ?>» — всего <?= e((string) count($products)) ?>
 			</caption>
 			<thead class="admin-table__head">
 				<tr>
-					<th class="admin-table__cell admin-table__cell--head" scope="col">Фото</th>
-					<th class="admin-table__cell admin-table__cell--head" scope="col">Название</th>
-					<th class="admin-table__cell admin-table__cell--head" scope="col">Цена</th>
-					<th class="admin-table__cell admin-table__cell--head" scope="col">Статус</th>
-					<th class="admin-table__cell admin-table__cell--head" scope="col">Действия</th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--sort" scope="col"><span class="sr-only">Порядок</span></th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--fit" scope="col">Фото</th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--title" scope="col">Название</th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--fit" scope="col">Цена</th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--fit" scope="col">Статус</th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--actions" scope="col">Действия</th>
 				</tr>
 			</thead>
 			<tbody>
 <?php foreach ($products as $index => $product): ?>
-				<tr class="admin-table__row">
+				<tr class="admin-table__row" data-sort-row data-sort-id="<?= e((string) $product['id']) ?>" data-sort-url="/admin/products/<?= e((string) $product['id']) ?>/move">
+					<td class="admin-table__cell admin-table__cell--sort">
+						<?= renderTemplate('components/admin-sort-control', [
+							'label' => (string) $product['title'],
+							'moveUrl' => '/admin/products/' . $product['id'] . '/move',
+							'csrfToken' => $csrfToken,
+							'index' => $index,
+							'lastIndex' => $lastIndex,
+						]) ?>
+					</td>
 					<td class="admin-table__cell">
 						<img
 							class="admin-table__thumb"
@@ -63,7 +74,7 @@ $activeLabel = $categoryLabels[$activeCategory] ?? 'Товары';
 							decoding="async"
 						/>
 					</td>
-					<th class="admin-table__cell" scope="row">
+					<th class="admin-table__cell admin-table__cell--title" scope="row">
 						<span class="admin-table__primary"><?= e((string) $product['title']) ?></span>
 <?php if ((string) $product['badge'] !== '' || (string) $product['variant'] !== ''): ?>
 						<span class="admin-table__meta">
@@ -81,42 +92,18 @@ $activeLabel = $categoryLabels[$activeCategory] ?? 'Товары';
 						<span class="admin-table__badge admin-table__badge--hidden">Скрыт</span>
 <?php endif; ?>
 					</td>
-					<td class="admin-table__cell">
-						<div class="admin-table__actions">
+					<td class="admin-table__cell admin-table__cell--actions">
+						<div class="admin-table__actions admin-table__actions--end">
 							<a
-								class="btn btn--secondary admin-table__btn"
+								class="btn btn--secondary admin-table__btn admin-table__btn--compact"
 								href="/admin/products/<?= e((string) $product['id']) ?>/edit"
 							>
 								Изменить
 							</a>
 
-							<form class="admin-table__inline-form" action="/admin/products/<?= e((string) $product['id']) ?>/move" method="post">
-								<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
-								<input type="hidden" name="direction" value="up" />
-								<button
-									class="btn btn--secondary admin-table__btn"
-									type="submit"
-									aria-label="Поднять «<?= e((string) $product['title']) ?>» выше"<?= $index === 0 ? ' disabled' : '' ?>
-								>
-									↑
-								</button>
-							</form>
-
-							<form class="admin-table__inline-form" action="/admin/products/<?= e((string) $product['id']) ?>/move" method="post">
-								<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
-								<input type="hidden" name="direction" value="down" />
-								<button
-									class="btn btn--secondary admin-table__btn"
-									type="submit"
-									aria-label="Опустить «<?= e((string) $product['title']) ?>» ниже"<?= $index === $lastIndex ? ' disabled' : '' ?>
-								>
-									↓
-								</button>
-							</form>
-
 							<form class="admin-table__inline-form" action="/admin/products/<?= e((string) $product['id']) ?>/toggle" method="post">
 								<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
-								<button class="btn btn--secondary admin-table__btn" type="submit">
+								<button class="btn btn--secondary admin-table__btn admin-table__btn--compact" type="submit">
 									<?= (int) $product['is_published'] === 1 ? 'Скрыть' : 'Показать' ?>
 								</button>
 							</form>
@@ -128,7 +115,7 @@ $activeLabel = $categoryLabels[$activeCategory] ?? 'Товары';
 								data-confirm-message="Удалить товар «<?= e((string) $product['title']) ?>»? Это действие нельзя отменить."
 							>
 								<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
-								<button class="btn btn--secondary admin-table__btn admin-table__btn--danger" type="submit">
+								<button class="btn btn--secondary admin-table__btn admin-table__btn--compact admin-table__btn--danger" type="submit">
 									Удалить
 								</button>
 							</form>

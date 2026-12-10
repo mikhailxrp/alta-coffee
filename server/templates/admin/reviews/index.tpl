@@ -17,23 +17,34 @@ $lastIndex = count($reviews) - 1;
 		<p class="admin-card__label">Отзывов пока нет.</p>
 	</div>
 <?php else: ?>
+	<?= renderTemplate('components/admin-sort-form', ['csrfToken' => $csrfToken]) ?>
 	<div class="admin-table__wrap">
-		<table class="admin-table">
+		<table class="admin-table" data-sort-table>
 			<caption class="admin-table__caption">
 				Список отзывов — всего <?= e((string) count($reviews)) ?>
 			</caption>
 			<thead class="admin-table__head">
 				<tr>
-					<th class="admin-table__cell admin-table__cell--head" scope="col">Фото</th>
-					<th class="admin-table__cell admin-table__cell--head" scope="col">Автор</th>
-					<th class="admin-table__cell admin-table__cell--head" scope="col">Оценка</th>
-					<th class="admin-table__cell admin-table__cell--head" scope="col">Статус</th>
-					<th class="admin-table__cell admin-table__cell--head" scope="col">Действия</th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--sort" scope="col"><span class="sr-only">Порядок</span></th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--fit" scope="col">Фото</th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--title" scope="col">Автор</th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--fit" scope="col">Оценка</th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--fit" scope="col">Статус</th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--actions" scope="col">Действия</th>
 				</tr>
 			</thead>
 			<tbody>
 <?php foreach ($reviews as $index => $review): ?>
-				<tr class="admin-table__row">
+				<tr class="admin-table__row" data-sort-row data-sort-id="<?= e((string) $review['id']) ?>" data-sort-url="/admin/reviews/<?= e((string) $review['id']) ?>/move">
+					<td class="admin-table__cell admin-table__cell--sort">
+						<?= renderTemplate('components/admin-sort-control', [
+							'label' => (string) $review['author_name'],
+							'moveUrl' => '/admin/reviews/' . $review['id'] . '/move',
+							'csrfToken' => $csrfToken,
+							'index' => $index,
+							'lastIndex' => $lastIndex,
+						]) ?>
+					</td>
 					<td class="admin-table__cell">
 						<img
 							class="admin-table__thumb"
@@ -45,7 +56,7 @@ $lastIndex = count($reviews) - 1;
 							decoding="async"
 						/>
 					</td>
-					<th class="admin-table__cell" scope="row">
+					<th class="admin-table__cell admin-table__cell--title" scope="row">
 						<span class="admin-table__primary"><?= e((string) $review['author_name']) ?></span>
 						<span class="admin-table__meta"><?= e((string) $review['text']) ?></span>
 					</th>
@@ -59,42 +70,18 @@ $lastIndex = count($reviews) - 1;
 						<span class="admin-table__badge admin-table__badge--hidden">Скрыт</span>
 <?php endif; ?>
 					</td>
-					<td class="admin-table__cell">
-						<div class="admin-table__actions">
+					<td class="admin-table__cell admin-table__cell--actions">
+						<div class="admin-table__actions admin-table__actions--end">
 							<a
-								class="btn btn--secondary admin-table__btn"
+								class="btn btn--secondary admin-table__btn admin-table__btn--compact"
 								href="/admin/reviews/<?= e((string) $review['id']) ?>/edit"
 							>
 								Изменить
 							</a>
 
-							<form class="admin-table__inline-form" action="/admin/reviews/<?= e((string) $review['id']) ?>/move" method="post">
-								<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
-								<input type="hidden" name="direction" value="up" />
-								<button
-									class="btn btn--secondary admin-table__btn"
-									type="submit"
-									aria-label="Поднять отзыв «<?= e((string) $review['author_name']) ?>» выше"<?= $index === 0 ? ' disabled' : '' ?>
-								>
-									↑
-								</button>
-							</form>
-
-							<form class="admin-table__inline-form" action="/admin/reviews/<?= e((string) $review['id']) ?>/move" method="post">
-								<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
-								<input type="hidden" name="direction" value="down" />
-								<button
-									class="btn btn--secondary admin-table__btn"
-									type="submit"
-									aria-label="Опустить отзыв «<?= e((string) $review['author_name']) ?>» ниже"<?= $index === $lastIndex ? ' disabled' : '' ?>
-								>
-									↓
-								</button>
-							</form>
-
 							<form class="admin-table__inline-form" action="/admin/reviews/<?= e((string) $review['id']) ?>/toggle" method="post">
 								<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
-								<button class="btn btn--secondary admin-table__btn" type="submit">
+								<button class="btn btn--secondary admin-table__btn admin-table__btn--compact" type="submit">
 									<?= (int) $review['is_published'] === 1 ? 'Скрыть' : 'Показать' ?>
 								</button>
 							</form>
@@ -106,7 +93,7 @@ $lastIndex = count($reviews) - 1;
 								data-confirm-message="Удалить отзыв от «<?= e((string) $review['author_name']) ?>»? Это действие нельзя отменить."
 							>
 								<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
-								<button class="btn btn--secondary admin-table__btn admin-table__btn--danger" type="submit">
+								<button class="btn btn--secondary admin-table__btn admin-table__btn--compact admin-table__btn--danger" type="submit">
 									Удалить
 								</button>
 							</form>

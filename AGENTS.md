@@ -235,6 +235,7 @@
 | Документ | Что описывает |
 |----------|---------------|
 | [order-pickup.md](docs/product/logic/order-pickup.md) | Время получения заказа по категориям; бэклог сервера и админки заказов |
+| [admin-sorting.md](docs/product/logic/admin-sorting.md) | Сортировка товаров, FAQ и отзывов: перетаскивание, кнопки и ограничения |
 
 ### Модули (`docs/modules/`)
 
@@ -245,6 +246,7 @@
 | [server.md](docs/modules/server.md) | Каркас PHP, БД SQLite, приём форм и полная админка (этапы 1–8) |
 | [order-pickup.md](docs/modules/order-pickup.md) | Выбор даты и времени получения заказа в модалке `#order-modal` |
 | [show-more.md](docs/modules/show-more.md) | Раскрытие и сворачивание списка товаров |
+| [admin-sort.md](docs/modules/admin-sort.md) | Перетаскивание строк админки, мобильные кнопки и сохранение порядка |
 
 ### Интеграции (`docs/integrations/`)
 

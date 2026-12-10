@@ -1,0 +1,10 @@
+.error-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.error-page__main {
+    display: grid;
+    flex: 1;
+}

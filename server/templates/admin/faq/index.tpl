@@ -17,22 +17,33 @@ $lastIndex = count($items) - 1;
 		<p class="admin-card__label">Вопросов пока нет.</p>
 	</div>
 <?php else: ?>
+	<?= renderTemplate('components/admin-sort-form', ['csrfToken' => $csrfToken]) ?>
 	<div class="admin-table__wrap">
-		<table class="admin-table">
+		<table class="admin-table" data-sort-table>
 			<caption class="admin-table__caption">
 				Список вопросов FAQ — всего <?= e((string) count($items)) ?>
 			</caption>
 			<thead class="admin-table__head">
 				<tr>
-					<th class="admin-table__cell admin-table__cell--head" scope="col">Вопрос</th>
-					<th class="admin-table__cell admin-table__cell--head" scope="col">Статус</th>
-					<th class="admin-table__cell admin-table__cell--head" scope="col">Действия</th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--sort" scope="col"><span class="sr-only">Порядок</span></th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--title" scope="col">Вопрос</th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--fit" scope="col">Статус</th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--actions" scope="col">Действия</th>
 				</tr>
 			</thead>
 			<tbody>
 <?php foreach ($items as $index => $item): ?>
-				<tr class="admin-table__row">
-					<th class="admin-table__cell" scope="row">
+				<tr class="admin-table__row" data-sort-row data-sort-id="<?= e((string) $item['id']) ?>" data-sort-url="/admin/faq/<?= e((string) $item['id']) ?>/move">
+					<td class="admin-table__cell admin-table__cell--sort">
+						<?= renderTemplate('components/admin-sort-control', [
+							'label' => (string) $item['question'],
+							'moveUrl' => '/admin/faq/' . $item['id'] . '/move',
+							'csrfToken' => $csrfToken,
+							'index' => $index,
+							'lastIndex' => $lastIndex,
+						]) ?>
+					</td>
+					<th class="admin-table__cell admin-table__cell--title" scope="row">
 						<span class="admin-table__primary"><?= e((string) $item['question']) ?></span>
 					</th>
 					<td class="admin-table__cell admin-table__cell--nowrap">
@@ -42,42 +53,18 @@ $lastIndex = count($items) - 1;
 						<span class="admin-table__badge admin-table__badge--hidden">Скрыт</span>
 <?php endif; ?>
 					</td>
-					<td class="admin-table__cell">
-						<div class="admin-table__actions">
+					<td class="admin-table__cell admin-table__cell--actions">
+						<div class="admin-table__actions admin-table__actions--end">
 							<a
-								class="btn btn--secondary admin-table__btn"
+								class="btn btn--secondary admin-table__btn admin-table__btn--compact"
 								href="/admin/faq/<?= e((string) $item['id']) ?>/edit"
 							>
 								Изменить
 							</a>
 
-							<form class="admin-table__inline-form" action="/admin/faq/<?= e((string) $item['id']) ?>/move" method="post">
-								<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
-								<input type="hidden" name="direction" value="up" />
-								<button
-									class="btn btn--secondary admin-table__btn"
-									type="submit"
-									aria-label="Поднять вопрос выше"<?= $index === 0 ? ' disabled' : '' ?>
-								>
-									↑
-								</button>
-							</form>
-
-							<form class="admin-table__inline-form" action="/admin/faq/<?= e((string) $item['id']) ?>/move" method="post">
-								<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
-								<input type="hidden" name="direction" value="down" />
-								<button
-									class="btn btn--secondary admin-table__btn"
-									type="submit"
-									aria-label="Опустить вопрос ниже"<?= $index === $lastIndex ? ' disabled' : '' ?>
-								>
-									↓
-								</button>
-							</form>
-
 							<form class="admin-table__inline-form" action="/admin/faq/<?= e((string) $item['id']) ?>/toggle" method="post">
 								<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
-								<button class="btn btn--secondary admin-table__btn" type="submit">
+								<button class="btn btn--secondary admin-table__btn admin-table__btn--compact" type="submit">
 									<?= (int) $item['is_published'] === 1 ? 'Скрыть' : 'Показать' ?>
 								</button>
 							</form>
@@ -89,7 +76,7 @@ $lastIndex = count($items) - 1;
 								data-confirm-message="Удалить вопрос «<?= e((string) $item['question']) ?>»? Это действие нельзя отменить."
 							>
 								<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
-								<button class="btn btn--secondary admin-table__btn admin-table__btn--danger" type="submit">
+								<button class="btn btn--secondary admin-table__btn admin-table__btn--compact admin-table__btn--danger" type="submit">
 									Удалить
 								</button>
 							</form>

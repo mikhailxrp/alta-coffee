@@ -15,7 +15,7 @@
 		<link rel="stylesheet" href="<?= e(asset('assets/css/main.css')) ?>" />
 		<script type="module" src="<?= e(asset('assets/js/main.js')) ?>"></script>
 	</head>
-	<body id="top">
+	<body class="error-page" id="top">
 		<a class="skip-link" href="#main">Перейти к основному содержимому</a>
 
 		<header class="site-header">
@@ -105,7 +105,7 @@
 			</div>
 		</header>
 
-		<main id="main">
+		<main class="error-page__main" id="main">
 			<section class="hero" aria-labelledby="error-title">
 				<div class="container">
 					<div class="hero__content">
