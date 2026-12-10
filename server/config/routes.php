@@ -14,6 +14,8 @@ return [
     ['method' => 'GET', 'path' => '/admin/live/dashboard', 'handler' => 'getAdminDashboardLiveData'],
     ['method' => 'GET', 'path' => '/admin/settings', 'handler' => 'showAdminSettings'],
     ['method' => 'POST', 'path' => '/admin/settings', 'handler' => 'updateAdminSettings'],
+    ['method' => 'GET', 'path' => '/admin/mail', 'handler' => 'showAdminMailSettings'],
+    ['method' => 'POST', 'path' => '/admin/mail', 'handler' => 'updateAdminMailSettings'],
     ['method' => 'GET', 'path' => '/admin/products', 'handler' => 'showAdminProducts'],
     ['method' => 'GET', 'path' => '/admin/products/new', 'handler' => 'showAdminProductCreateForm'],
     ['method' => 'POST', 'path' => '/admin/products', 'handler' => 'createAdminProduct'],

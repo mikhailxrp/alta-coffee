@@ -506,6 +506,11 @@ function seedDatabase(PDO $pdo): void
             ]);
         }
 
+        $mailSettingsStatement = $pdo->prepare(
+            'INSERT OR IGNORE INTO mail_settings (id, updated_at) VALUES (1, :updated_at)'
+        );
+        $mailSettingsStatement->execute([':updated_at' => $now]);
+
         $pdo->commit();
     } catch (Throwable $exception) {
         $pdo->rollBack();

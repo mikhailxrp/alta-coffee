@@ -37,6 +37,7 @@ function getAdminNavigationItems(): array
         ['key' => 'reviews', 'label' => 'Отзывы', 'href' => '/admin/reviews'],
         ['key' => 'editor', 'label' => 'Тексты сайта', 'href' => '/admin/editor'],
         ['key' => 'settings', 'label' => 'Настройки', 'href' => '/admin/settings'],
+        ['key' => 'mail', 'label' => 'Почта', 'href' => '/admin/mail'],
     ];
 }
 

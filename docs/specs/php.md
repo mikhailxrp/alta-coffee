@@ -13,6 +13,7 @@
 - Роутер
 - MVC
 - Шаблоны в `templates/` с расширением `.tpl`
+- Единственная внешняя библиотека — PHPMailer (`server/vendor/phpmailer/`, без Composer), только в `mailer-service.php`
 
 ## Основной подход
 
