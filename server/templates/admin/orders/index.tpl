@@ -17,16 +17,16 @@
 		</div>
 		<div class="admin-toolbar__actions">
 			<a
-				class="admin-nav__link<?= !$onlyUpcoming && $dateFilter === $todayYmd ? ' is-active' : '' ?>"
-				href="/admin/orders<?= $statusFilter !== '' ? '?status=' . e(urlencode($statusFilter)) : '' ?>"
-			>
-				Сегодня
-			</a>
-			<a
 				class="admin-nav__link<?= $onlyUpcoming ? ' is-active' : '' ?>"
-				href="/admin/orders?date=upcoming<?= $statusFilter !== '' ? '&status=' . e(urlencode($statusFilter)) : '' ?>"
+				href="/admin/orders<?= $statusFilter !== '' ? '?status=' . e(urlencode($statusFilter)) : '' ?>"<?= $onlyUpcoming ? ' aria-current="page"' : '' ?>
 			>
 				Все предстоящие
+			</a>
+			<a
+				class="admin-nav__link<?= !$onlyUpcoming && $dateFilter === $todayYmd ? ' is-active' : '' ?>"
+				href="/admin/orders?date=<?= e($todayYmd) ?><?= $statusFilter !== '' ? '&status=' . e(urlencode($statusFilter)) : '' ?>"<?= !$onlyUpcoming && $dateFilter === $todayYmd ? ' aria-current="page"' : '' ?>
+			>
+				Сегодня
 			</a>
 		</div>
 	</div>

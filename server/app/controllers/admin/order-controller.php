@@ -10,14 +10,9 @@ function getAdminOrdersViewData(array $query): array
     $categoryLabels = getProductCategoryLabels();
 
     $rawDate = is_string($query['date'] ?? null) ? trim($query['date']) : '';
-    $onlyUpcoming = $rawDate === 'upcoming';
-    $dateFilter = $todayYmd;
-
-    if ($onlyUpcoming) {
-        $dateFilter = '';
-    } elseif ($rawDate !== '' && isValidYmdDate($rawDate, $timezone)) {
-        $dateFilter = $rawDate;
-    }
+    $hasSpecificDate = $rawDate !== '' && isValidYmdDate($rawDate, $timezone);
+    $onlyUpcoming = !$hasSpecificDate;
+    $dateFilter = $hasSpecificDate ? $rawDate : '';
 
     $rawStatus = is_string($query['status'] ?? null) ? trim($query['status']) : '';
     $statusFilter = array_key_exists($rawStatus, $statusLabels) ? $rawStatus : '';
@@ -59,7 +54,7 @@ function getAdminOrdersViewData(array $query): array
         'onlyUpcoming' => $onlyUpcoming,
         'statusFilter' => $statusFilter,
         'statusLabels' => $statusLabels,
-        'returnDate' => $onlyUpcoming ? 'upcoming' : $dateFilter,
+        'returnDate' => $dateFilter,
     ];
 }
 
@@ -116,7 +111,7 @@ function buildOrdersReturnUrl(array $post): string
     $query = [];
 
     $returnDate = is_string($post['return_date'] ?? null) ? trim($post['return_date']) : '';
-    if ($returnDate === 'upcoming' || ($returnDate !== '' && isValidYmdDate($returnDate, $timezone))) {
+    if ($returnDate !== '' && isValidYmdDate($returnDate, $timezone)) {
         $query['date'] = $returnDate;
     }
 
