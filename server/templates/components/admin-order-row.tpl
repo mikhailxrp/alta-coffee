@@ -1,9 +1,12 @@
 <?php
 $orderId = (int) ($order['id'] ?? 0);
-$orderStatus = (string) ($order['status'] ?? 'new');
+$orderStatus = (string) ($order['status'] ?? '');
 $orderNote = (string) ($order['note'] ?? '');
+$statusRowClass = in_array($orderStatus, ['new', 'done', 'cancelled'], true)
+	? ' admin-table__row--status-' . $orderStatus
+	: '';
 ?>
-<tr class="admin-table__row" data-order-id="<?= e((string) $orderId) ?>">
+<tr class="admin-table__row<?= e($statusRowClass) ?>" data-order-id="<?= e((string) $orderId) ?>">
 	<th class="admin-table__cell admin-table__cell--nowrap" scope="row">
 		<span class="admin-table__primary" data-field="pickupTimeLabel"><?= e((string) ($order['pickupTimeLabel'] ?? '')) ?></span>
 		<span class="admin-table__meta" data-field="pickupDateLabel"><?= e((string) ($order['pickupDateLabel'] ?? '')) ?></span>

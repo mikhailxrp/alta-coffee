@@ -2,6 +2,7 @@ import { createLivePoller } from './admin-live-poll.js';
 
 const NEW_ROW_HIGHLIGHT_MS = 4000;
 const STATUS_ACTIVE_TEXT = 'Обновляется автоматически';
+const HIGHLIGHTED_STATUSES = ['new', 'done', 'cancelled'];
 const ORDER_TEXT_FIELDS = [
     'pickupTimeLabel',
     'pickupDateLabel',
@@ -111,7 +112,11 @@ function buildOrderRow(template, order) {
 
     const row = prototypeRow.cloneNode(true);
     const idText = String(order.id);
+    const statusValue = typeof order.status === 'string' ? order.status : 'new';
     row.dataset.orderId = idText;
+    HIGHLIGHTED_STATUSES.forEach((statusName) => {
+        row.classList.toggle(`admin-table__row--status-${statusName}`, statusValue === statusName);
+    });
 
     ORDER_TEXT_FIELDS.forEach((fieldName) => {
         const element = row.querySelector(`[data-field="${fieldName}"]`);
@@ -140,7 +145,6 @@ function buildOrderRow(template, order) {
 
     const select = row.querySelector('[data-order-status-select]');
     if (select instanceof HTMLSelectElement) {
-        const statusValue = typeof order.status === 'string' ? order.status : 'new';
         select.id = controlId;
         select.dataset.initialStatus = statusValue;
         select.value = statusValue;

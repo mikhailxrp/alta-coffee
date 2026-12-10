@@ -50,6 +50,8 @@
     --color-danger-soft:        #fdecec;
     --color-success:            #2f7d32;
     --color-success-soft:       #eaf5eb;
+    --color-info:               #2563eb;
+    --color-info-soft:          #edf4ff;
 
     --color-border:             #e5e6ea;
     --color-border-strong:      #c9cbd2;
@@ -330,6 +332,12 @@
     --admin-table-drag-bg:               var(--color-bg-surface);
     --admin-table-drag-shadow:           var(--shadow-md);
     --admin-table-row-new-bg:            var(--color-brand-green-soft);
+    --admin-table-row-status-new-bg:           var(--color-info-soft);
+    --admin-table-row-status-new-accent:       var(--color-info);
+    --admin-table-row-status-done-bg:          var(--color-success-soft);
+    --admin-table-row-status-done-accent:      var(--color-success);
+    --admin-table-row-status-cancelled-bg:     var(--color-danger-soft);
+    --admin-table-row-status-cancelled-accent: var(--color-danger);
 }
 
 :root {
@@ -1342,6 +1350,30 @@ h3 {
 
 .admin-table__row .admin-table__cell {
     transition: background-color var(--transition-base);
+}
+
+.admin-table__row--status-new .admin-table__cell {
+    background-color: var(--admin-table-row-status-new-bg);
+}
+
+.admin-table__row--status-new .admin-table__cell:first-child {
+    box-shadow: inset 4px 0 0 var(--admin-table-row-status-new-accent);
+}
+
+.admin-table__row--status-done .admin-table__cell {
+    background-color: var(--admin-table-row-status-done-bg);
+}
+
+.admin-table__row--status-done .admin-table__cell:first-child {
+    box-shadow: inset 4px 0 0 var(--admin-table-row-status-done-accent);
+}
+
+.admin-table__row--status-cancelled .admin-table__cell {
+    background-color: var(--admin-table-row-status-cancelled-bg);
+}
+
+.admin-table__row--status-cancelled .admin-table__cell:first-child {
+    box-shadow: inset 4px 0 0 var(--admin-table-row-status-cancelled-accent);
 }
 
 .admin-table__row.is-new .admin-table__cell {

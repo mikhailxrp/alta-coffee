@@ -53,6 +53,30 @@
     transition: background-color var(--transition-base);
 }
 
+.admin-table__row--status-new .admin-table__cell {
+    background-color: var(--admin-table-row-status-new-bg);
+}
+
+.admin-table__row--status-new .admin-table__cell:first-child {
+    box-shadow: inset 4px 0 0 var(--admin-table-row-status-new-accent);
+}
+
+.admin-table__row--status-done .admin-table__cell {
+    background-color: var(--admin-table-row-status-done-bg);
+}
+
+.admin-table__row--status-done .admin-table__cell:first-child {
+    box-shadow: inset 4px 0 0 var(--admin-table-row-status-done-accent);
+}
+
+.admin-table__row--status-cancelled .admin-table__cell {
+    background-color: var(--admin-table-row-status-cancelled-bg);
+}
+
+.admin-table__row--status-cancelled .admin-table__cell:first-child {
+    box-shadow: inset 4px 0 0 var(--admin-table-row-status-cancelled-accent);
+}
+
 .admin-table__row.is-new .admin-table__cell {
     background-color: var(--admin-table-row-new-bg);
 }

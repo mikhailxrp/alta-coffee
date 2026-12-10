@@ -59,6 +59,8 @@
     --color-danger-soft:        #fdecec;
     --color-success:            #2f7d32;
     --color-success-soft:       #eaf5eb;
+    --color-info:               #2563eb;
+    --color-info-soft:          #edf4ff;
 
     /* Palette — borders */
     --color-border:             #e5e6ea;
@@ -396,6 +398,12 @@
     --admin-table-drag-bg:               var(--color-bg-surface);
     --admin-table-drag-shadow:           var(--shadow-md);
     --admin-table-row-new-bg:            var(--color-brand-green-soft);
+    --admin-table-row-status-new-bg:           var(--color-info-soft);
+    --admin-table-row-status-new-accent:       var(--color-info);
+    --admin-table-row-status-done-bg:          var(--color-success-soft);
+    --admin-table-row-status-done-accent:      var(--color-success);
+    --admin-table-row-status-cancelled-bg:     var(--color-danger-soft);
+    --admin-table-row-status-cancelled-accent: var(--color-danger);
 }
 
 /* --------------------------------------------------------------------------

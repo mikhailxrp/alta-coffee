@@ -100,7 +100,7 @@
 		<?= renderTemplate('components/admin-order-row', [
 			'order' => [
 				'id' => 0,
-				'status' => 'new',
+				'status' => '',
 				'pickupTimeLabel' => '',
 				'pickupDateLabel' => '',
 				'itemTitle' => '',
