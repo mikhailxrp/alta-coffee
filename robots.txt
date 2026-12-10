@@ -4,8 +4,6 @@ Disallow: /app/
 Disallow: /config/
 Disallow: /templates/
 Disallow: /bin/
-Disallow: /*?tweaker*
-Clean-param: tweaker /
 
 User-agent: OAI-SearchBot
 Allow: /
