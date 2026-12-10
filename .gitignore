@@ -5,3 +5,5 @@ server/storage/*
 !server/storage/.gitkeep
 uploads/*
 !uploads/.gitkeep
+# Security audit reports (may contain sensitive findings)
+security-audit-*.md
