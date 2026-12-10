@@ -1,0 +1,49 @@
+.admin-table__wrap {
+    overflow-x: auto;
+    border: var(--border-width) solid var(--admin-table-border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--admin-table-bg);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--admin-table-color);
+    font-size: var(--font-size-sm);
+}
+
+.admin-table__caption {
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    font-size: var(--font-size-xs);
+    color: var(--admin-table-head-color);
+    border-bottom: var(--border-width) solid var(--admin-table-border-color);
+}
+
+.admin-table__head {
+    background-color: var(--admin-table-head-bg);
+}
+
+.admin-table__cell {
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: var(--border-width) solid var(--admin-table-border-color);
+}
+
+.admin-table__cell--head {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-strong);
+    color: var(--admin-table-head-color);
+    text-transform: var(--text-transform-caps);
+    letter-spacing: var(--letter-spacing-caps);
+    white-space: nowrap;
+}
+
+.admin-table__row:hover {
+    background-color: var(--admin-table-row-hover-bg);
+}
+
+.admin-table__row:last-child .admin-table__cell {
+    border-bottom: 0;
+}

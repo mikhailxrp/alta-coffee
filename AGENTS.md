@@ -21,10 +21,11 @@
   стили в `assets/css/`, ES-модули в `assets/js/`, сборка бандлов `bin/build-assets.php`.
   Формы проверяются только в браузере и никуда не отправляются.
 - **В работе (фаза 2):** серверная часть на PHP + SQLite и админ-панель лендинга.
-  Готовы этапы 1–2: `index.php`, `server/app/`, `server/templates/`, `server/config/`,
-  `server/database/` (`schema.sql`, `seed.php`), `server/bin/init-db.php`; лендинг и JSON-LD
-  собираются из `.tpl` и SQLite, часы работы и адрес передаются в модалку заказа. Админки
-  и приёма форм на сервере ещё нет.
+  Готовы этапы 1–3: `index.php`, `server/app/`, `server/templates/`, `server/config/`,
+  `server/database/` (`schema.sql`, `seed.php`), `server/bin/` (`init-db.php`, `create-admin.php`);
+  лендинг и JSON-LD собираются из `.tpl` и SQLite; реализован вход в админку (`/admin/login`,
+  `/admin/logout`), защита `/admin/*`, ограничение попыток входа, сводка `/admin`, бандлы
+  `admin.css` и `admin.js`. Разделов редактирования в админке и приёма форм ещё нет.
   План — [current-task.md](current-task.md), правила PHP — [docs/specs/php.md](docs/specs/php.md).
   Требования к заявкам и бэклог админки —
   в [docs/product/logic/order-pickup.md](docs/product/logic/order-pickup.md).
@@ -236,7 +237,7 @@
 | Документ | Что описывает |
 |----------|---------------|
 | [assets-build.md](docs/modules/assets-build.md) | Сборка CSS/JS бандлов (`bin/build-assets.php`) |
-| [server.md](docs/modules/server.md) | Каркас PHP, БД SQLite, шаблоны, роутинг, сессии и проверки этапов 1–2 |
+| [server.md](docs/modules/server.md) | Каркас PHP, БД SQLite, авторизация и сводка админки, проверки этапов 1–3 |
 | [order-pickup.md](docs/modules/order-pickup.md) | Выбор даты и времени получения заказа в модалке `#order-modal` |
 | [show-more.md](docs/modules/show-more.md) | Раскрытие и сворачивание списка товаров |
 

@@ -1,0 +1,37 @@
+.admin-nav {
+    background-color: var(--admin-nav-bg);
+    border-top: var(--border-width) solid var(--admin-nav-border-color);
+}
+
+.admin-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+}
+
+.admin-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.375rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--admin-nav-link-bg);
+    color: var(--admin-nav-link-color);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-ui);
+    line-height: 1.2;
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.admin-nav__link:hover {
+    background-color: var(--admin-nav-link-hover-bg);
+    color: var(--admin-nav-link-hover-color);
+}
+
+.admin-nav__link.is-active {
+    background-color: var(--admin-nav-link-active-bg);
+    color: var(--admin-nav-link-active-color);
+}

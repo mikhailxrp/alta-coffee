@@ -24,3 +24,45 @@ function renderTemplate(string $name, array $data = []): string
         throw $exception;
     }
 }
+
+function getAdminNavigationItems(): array
+{
+    return [
+        ['key' => 'dashboard', 'label' => 'Сводка', 'href' => '/admin'],
+        ['key' => 'orders', 'label' => 'Заказы', 'href' => '/admin/orders'],
+        ['key' => 'questions', 'label' => 'Вопросы', 'href' => '/admin/questions'],
+        ['key' => 'subscribers', 'label' => 'Подписчики', 'href' => '/admin/subscribers'],
+        ['key' => 'products', 'label' => 'Товары', 'href' => '/admin/products'],
+        ['key' => 'faq', 'label' => 'FAQ', 'href' => '/admin/faq'],
+        ['key' => 'reviews', 'label' => 'Отзывы', 'href' => '/admin/reviews'],
+        ['key' => 'settings', 'label' => 'Настройки', 'href' => '/admin/settings'],
+    ];
+}
+
+function renderAdminLayout(string $template, array $data, string $pageTitle, string $activeNav, int $status = 200): void
+{
+    http_response_code($status);
+    $content = renderTemplate($template, $data);
+
+    echo renderTemplate('layouts/admin', [
+        'pageTitle' => $pageTitle,
+        'activeNav' => $activeNav,
+        'navItems' => getAdminNavigationItems(),
+        'adminLogin' => getAuthenticatedAdminLogin(),
+        'csrfToken' => getCsrfToken(),
+        'flashHtml' => renderTemplate('components/flash', ['messages' => pullFlashMessages()]),
+        'content' => $content,
+    ]);
+}
+
+function renderAdminAuthLayout(string $template, array $data, string $pageTitle, int $status = 200): void
+{
+    http_response_code($status);
+    $content = renderTemplate($template, $data);
+
+    echo renderTemplate('layouts/admin-auth', [
+        'pageTitle' => $pageTitle,
+        'flashHtml' => renderTemplate('components/flash', ['messages' => pullFlashMessages()]),
+        'content' => $content,
+    ]);
+}

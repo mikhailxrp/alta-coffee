@@ -16,6 +16,7 @@ ini_set('error_log', APP_CONFIG['log_path']);
 
 require_once __DIR__ . '/core/view.php';
 require_once __DIR__ . '/helpers/html.php';
+require_once __DIR__ . '/helpers/request.php';
 require_once __DIR__ . '/helpers/response.php';
 
 set_error_handler(static function (int $severity, string $message, string $file, int $line): bool {
@@ -40,11 +41,21 @@ set_exception_handler(static function (Throwable $exception): void {
 require_once __DIR__ . '/core/database.php';
 require_once __DIR__ . '/core/session.php';
 require_once __DIR__ . '/helpers/csrf.php';
+require_once __DIR__ . '/helpers/flash.php';
+require_once __DIR__ . '/helpers/auth.php';
 require_once __DIR__ . '/core/router.php';
 require_once __DIR__ . '/models/settings-model.php';
 require_once __DIR__ . '/models/product-model.php';
 require_once __DIR__ . '/models/faq-model.php';
 require_once __DIR__ . '/models/review-model.php';
+require_once __DIR__ . '/models/admin-model.php';
+require_once __DIR__ . '/models/login-attempt-model.php';
+require_once __DIR__ . '/models/order-model.php';
+require_once __DIR__ . '/models/question-model.php';
+require_once __DIR__ . '/models/subscriber-model.php';
+require_once __DIR__ . '/validators/login-validator.php';
 require_once __DIR__ . '/services/landing-data-service.php';
 require_once __DIR__ . '/controllers/landing-controller.php';
+require_once __DIR__ . '/controllers/admin/auth-controller.php';
+require_once __DIR__ . '/controllers/admin/dashboard-controller.php';
 require_once __DIR__ . '/core/app.php';

@@ -1,0 +1,30 @@
+.admin-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+.admin-toolbar__title {
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-title);
+    line-height: var(--line-height-snug);
+    letter-spacing: var(--letter-spacing-title);
+    color: var(--admin-toolbar-color);
+}
+
+.admin-toolbar__subtitle {
+    margin-top: var(--space-1);
+    font-size: var(--font-size-sm);
+    color: var(--admin-toolbar-muted-color);
+}
+
+.admin-toolbar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-3);
+}
