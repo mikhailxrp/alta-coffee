@@ -17,12 +17,21 @@
 
 ### Текущее состояние
 
-- **Готово (фаза 1):** статический прототип лендинга — [index.html](index.html), [404.html](404.html),
+- **Готово (фаза 1):** прототип лендинга, перенесённый на PHP в фазе 2,
   стили в `assets/css/`, ES-модули в `assets/js/`, сборка бандлов `bin/build-assets.php`.
-  Формы проверяются только в браузере и никуда не отправляются.
 - **В работе (фаза 2):** серверная часть на PHP + SQLite и админ-панель лендинга.
-  Серверного кода (`index.php`, `app/`, `templates/`, `config/`) и БД пока нет — их создаём
-  по [docs/specs/php.md](docs/specs/php.md). Требования к заявкам и бэклог админки —
+  Готовы этапы 1–8: `index.php`, `server/app/`, `server/templates/`, `server/config/`,
+  `server/database/` (`schema.sql`, `seed.php`), `server/bin/` (`init-db.php`, `create-admin.php`);
+  лендинг и JSON-LD собираются из `.tpl` и SQLite; формы лендинга (`/forms/order`,
+  `/forms/question`, `/forms/subscribe`) принимаются на сервере с валидацией, CSRF, JSON и PRG;
+  в админке реализованы вход (`/admin/login`, `/admin/logout`), защита `/admin/*`, ограничение
+  попыток входа, сводка `/admin`, настройки `/admin/settings`, CRUD товаров `/admin/products`,
+  FAQ `/admin/faq`, отзывов `/admin/reviews` с загрузкой фото в WebP (`image-service.php`,
+  `server/config/images.php`), а также разделы заявок `/admin/orders`, `/admin/questions` и
+  `/admin/subscribers` (с экспортом CSV), бандлы `admin.css` и `admin.js`. Остался этап 9
+  (публикация: динамический `/llms.txt`, `robots.txt`, `deploy.md`, `README.md`).
+  План — [current-task.md](current-task.md), правила PHP — [docs/specs/php.md](docs/specs/php.md).
+  Требования к заявкам и бэклог админки —
   в [docs/product/logic/order-pickup.md](docs/product/logic/order-pickup.md).
 - Порядок выгрузки на хостинг пересматривается вместе с серверной частью
   ([docs/specs/deploy.md](docs/specs/deploy.md)).
@@ -203,7 +212,7 @@
 
 - `bin/build-assets.php` собирает `assets/css/main.css` и `assets/js/main.js` в `assets/build/`.
 - `asset('assets/css/main.css')` / `asset('assets/js/main.js')` отдают билд с хэшем `?v=`
-  (хелпер появится вместе с серверной частью; статический `index.html` пока подключает исходники).
+  через хелпер `server/app/helpers/html.php`; шаблоны подключают только собранные ассеты.
 - Правила публикации (`.htaccess`, кеш, графика, SEO-файлы) — [docs/specs/deploy.md](docs/specs/deploy.md).
   Сборщика дистрибутива и папки `dist/` больше нет.
 - `assets/build/` руками **никогда** не правится. Билд `assets/build/` хранится в git:
@@ -232,6 +241,8 @@
 | Документ | Что описывает |
 |----------|---------------|
 | [assets-build.md](docs/modules/assets-build.md) | Сборка CSS/JS бандлов (`bin/build-assets.php`) |
+| [images.md](docs/modules/images.md) | Загрузка, проверка `finfo`, ресайз и сохранение фото в WebP через GD |
+| [server.md](docs/modules/server.md) | Каркас PHP, БД SQLite, приём форм и полная админка (этапы 1–8) |
 | [order-pickup.md](docs/modules/order-pickup.md) | Выбор даты и времени получения заказа в модалке `#order-modal` |
 | [show-more.md](docs/modules/show-more.md) | Раскрытие и сворачивание списка товаров |
 
@@ -243,15 +254,13 @@
 
 ### Схема БД
 
-Изменения схемы фиксируются в `docs/app/database-schema.md` (создаётся вместе с первой таблицей).
+Изменения схемы фиксируются в [docs/app/database-schema.md](docs/app/database-schema.md).
 
 ## Документы, на которые ссылается документация, но которых пока нет
 
 Создавай их, когда появится соответствующая часть проекта. Не считай их отсутствие ошибкой.
 
-- `docs/app/database-schema.md` — схема БД
-- `docs/modules/images.md` — обработка изображений и `responsive-image.tpl`
-- `config/images.php` — настройки генерации версий изображений
+- `server/templates/components/responsive-image.tpl` — адаптивный вывод загруженных изображений (при появлении нескольких размеров)
 
 ## Если документация противоречит сама себе
 

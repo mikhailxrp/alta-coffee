@@ -17,9 +17,11 @@ function getDefaultAssetBundles(): array
     return [
         'css' => [
             'assets/css/main.css' => 'assets/build/main.css',
+            'assets/css/admin.css' => 'assets/build/admin.css',
         ],
         'js' => [
             'assets/js/main.js' => 'assets/build/main.js',
+            'assets/js/admin.js' => 'assets/build/admin.js',
         ],
     ];
 }

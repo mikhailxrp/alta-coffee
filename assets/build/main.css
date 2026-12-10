@@ -266,6 +266,62 @@
     --site-footer-border-color: var(--color-border);
 }
 
+:root {
+    --stars-color:              var(--color-brand-star);
+    --stars-empty-color:        var(--color-border-strong);
+}
+
+:root {
+    --admin-layout-bg:                 var(--color-bg-page);
+    --admin-layout-color:              var(--color-text-primary);
+    --admin-layout-muted-color:        var(--color-text-secondary);
+    --admin-layout-header-bg:          var(--color-bg-surface);
+    --admin-layout-border-color:       var(--color-border);
+}
+
+:root {
+    --admin-nav-bg:                    var(--color-bg-surface);
+    --admin-nav-border-color:          var(--color-border);
+    --admin-nav-link-color:            var(--color-text-secondary);
+    --admin-nav-link-bg:               transparent;
+    --admin-nav-link-hover-color:      var(--color-text-primary);
+    --admin-nav-link-hover-bg:         var(--color-bg-surface-subtle);
+    --admin-nav-link-active-color:     var(--color-text-inverse);
+    --admin-nav-link-active-bg:        var(--color-accent);
+}
+
+:root {
+    --admin-card-bg:                   var(--color-bg-surface);
+    --admin-card-color:                var(--color-text-primary);
+    --admin-card-muted-color:          var(--color-text-secondary);
+    --admin-card-border-color:         var(--color-border);
+    --admin-card-shadow:               var(--shadow-sm);
+    --admin-card-preview-bg:           var(--color-bg-surface-subtle);
+}
+
+:root {
+    --admin-table-bg:                  var(--color-bg-surface);
+    --admin-table-head-bg:             var(--color-bg-surface-subtle);
+    --admin-table-head-color:          var(--color-text-secondary);
+    --admin-table-color:               var(--color-text-primary);
+    --admin-table-muted-color:         var(--color-text-secondary);
+    --admin-table-border-color:        var(--color-border);
+    --admin-table-row-hover-bg:        var(--color-bg-surface-subtle);
+    --admin-table-thumb-bg:            var(--color-bg-surface-subtle);
+    --admin-table-badge-published-bg:    var(--color-success-soft);
+    --admin-table-badge-published-color: var(--color-success);
+    --admin-table-badge-hidden-bg:       var(--color-bg-surface-subtle);
+    --admin-table-badge-hidden-color:    var(--color-text-secondary);
+    --admin-table-danger-color:          var(--color-danger);
+    --admin-table-danger-border-color:   var(--color-danger);
+    --admin-table-danger-hover-bg:       var(--color-danger-soft);
+}
+
+:root {
+    --admin-toolbar-color:             var(--color-text-primary);
+    --admin-toolbar-muted-color:       var(--color-text-secondary);
+}
+
 *,
 *::before,
 *::after {
@@ -473,13 +529,17 @@ h3 {
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    color: var(--color-brand-star);
+    color: var(--stars-color);
 }
 
 .stars__icon {
     width: 1rem;
     height: 1rem;
     fill: currentColor;
+}
+
+.stars__icon--empty {
+    color: var(--stars-empty-color);
 }
 
 .logo {
@@ -913,7 +973,8 @@ h3 {
 }
 
 .form__input,
-.form__textarea {
+.form__textarea,
+.form__select {
     width: 100%;
     min-width: 0;
     padding: 0.875rem 1.25rem;
@@ -929,7 +990,8 @@ h3 {
         background-color var(--transition-fast);
 }
 
-.form__input {
+.form__input,
+.form__select {
     min-height: 3.5rem;
 }
 
@@ -945,19 +1007,22 @@ h3 {
 }
 
 .form__input:hover:not(:disabled),
-.form__textarea:hover:not(:disabled) {
+.form__textarea:hover:not(:disabled),
+.form__select:hover:not(:disabled) {
     border-color: var(--form-input-hover-border-color);
 }
 
 .form__input:focus-visible,
-.form__textarea:focus-visible {
+.form__textarea:focus-visible,
+.form__select:focus-visible {
     outline: none;
     border-color: var(--form-input-focus-border-color);
     box-shadow: var(--shadow-focus);
 }
 
 .form__input:disabled,
-.form__textarea:disabled {
+.form__textarea:disabled,
+.form__select:disabled {
     background-color: var(--form-input-disabled-bg);
     color: var(--form-input-disabled-color);
     border-color: var(--form-input-disabled-border-color);
@@ -970,7 +1035,8 @@ h3 {
 }
 
 .form__input[aria-invalid="true"],
-.form__textarea[aria-invalid="true"] {
+.form__textarea[aria-invalid="true"],
+.form__select[aria-invalid="true"] {
     border-color: var(--form-error-border-color);
     background-color: var(--form-error-bg);
 }

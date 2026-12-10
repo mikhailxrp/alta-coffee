@@ -115,11 +115,15 @@ h3 {
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    color: var(--color-brand-star);
+    color: var(--stars-color);
 }
 
 .stars__icon {
     width: 1rem;
     height: 1rem;
     fill: currentColor;
+}
+
+.stars__icon--empty {
+    color: var(--stars-empty-color);
 }

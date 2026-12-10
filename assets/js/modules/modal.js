@@ -14,6 +14,14 @@ function openModal(trigger) {
     const modal = document.getElementById(trigger.dataset.modalOpen);
     if (!(modal instanceof HTMLDialogElement)) return;
 
+    const productIdValue = trigger.dataset.orderProductId;
+    if (productIdValue) {
+        const productIdInput = modal.querySelector('[data-order-product-id-input]');
+        if (productIdInput instanceof HTMLInputElement) {
+            productIdInput.value = productIdValue;
+        }
+    }
+
     const itemValue = trigger.dataset.orderItem;
     if (itemValue) {
         const itemInput = modal.querySelector('[data-order-item-input]');

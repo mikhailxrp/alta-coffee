@@ -316,3 +316,77 @@
     --site-footer-muted-color:  var(--color-text-secondary);
     --site-footer-border-color: var(--color-border);
 }
+
+/* --------------------------------------------------------------------------
+   stars
+-------------------------------------------------------------------------- */
+:root {
+    --stars-color:              var(--color-brand-star);
+    --stars-empty-color:        var(--color-border-strong);
+}
+
+/* --------------------------------------------------------------------------
+   admin-layout
+-------------------------------------------------------------------------- */
+:root {
+    --admin-layout-bg:                 var(--color-bg-page);
+    --admin-layout-color:              var(--color-text-primary);
+    --admin-layout-muted-color:        var(--color-text-secondary);
+    --admin-layout-header-bg:          var(--color-bg-surface);
+    --admin-layout-border-color:       var(--color-border);
+}
+
+/* --------------------------------------------------------------------------
+   admin-nav
+-------------------------------------------------------------------------- */
+:root {
+    --admin-nav-bg:                    var(--color-bg-surface);
+    --admin-nav-border-color:          var(--color-border);
+    --admin-nav-link-color:            var(--color-text-secondary);
+    --admin-nav-link-bg:               transparent;
+    --admin-nav-link-hover-color:      var(--color-text-primary);
+    --admin-nav-link-hover-bg:         var(--color-bg-surface-subtle);
+    --admin-nav-link-active-color:     var(--color-text-inverse);
+    --admin-nav-link-active-bg:        var(--color-accent);
+}
+
+/* --------------------------------------------------------------------------
+   admin-card
+-------------------------------------------------------------------------- */
+:root {
+    --admin-card-bg:                   var(--color-bg-surface);
+    --admin-card-color:                var(--color-text-primary);
+    --admin-card-muted-color:          var(--color-text-secondary);
+    --admin-card-border-color:         var(--color-border);
+    --admin-card-shadow:               var(--shadow-sm);
+    --admin-card-preview-bg:           var(--color-bg-surface-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   admin-table
+-------------------------------------------------------------------------- */
+:root {
+    --admin-table-bg:                  var(--color-bg-surface);
+    --admin-table-head-bg:             var(--color-bg-surface-subtle);
+    --admin-table-head-color:          var(--color-text-secondary);
+    --admin-table-color:               var(--color-text-primary);
+    --admin-table-muted-color:         var(--color-text-secondary);
+    --admin-table-border-color:        var(--color-border);
+    --admin-table-row-hover-bg:        var(--color-bg-surface-subtle);
+    --admin-table-thumb-bg:            var(--color-bg-surface-subtle);
+    --admin-table-badge-published-bg:    var(--color-success-soft);
+    --admin-table-badge-published-color: var(--color-success);
+    --admin-table-badge-hidden-bg:       var(--color-bg-surface-subtle);
+    --admin-table-badge-hidden-color:    var(--color-text-secondary);
+    --admin-table-danger-color:          var(--color-danger);
+    --admin-table-danger-border-color:   var(--color-danger);
+    --admin-table-danger-hover-bg:       var(--color-danger-soft);
+}
+
+/* --------------------------------------------------------------------------
+   admin-toolbar
+-------------------------------------------------------------------------- */
+:root {
+    --admin-toolbar-color:             var(--color-text-primary);
+    --admin-toolbar-muted-color:       var(--color-text-secondary);
+}

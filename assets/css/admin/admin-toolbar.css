@@ -1,0 +1,65 @@
+.admin-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+.admin-toolbar__title {
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-title);
+    line-height: var(--line-height-snug);
+    letter-spacing: var(--letter-spacing-title);
+    color: var(--admin-toolbar-color);
+}
+
+.admin-toolbar__subtitle {
+    margin-top: var(--space-1);
+    font-size: var(--font-size-sm);
+    color: var(--admin-toolbar-muted-color);
+}
+
+.admin-toolbar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-3);
+}
+
+.admin-toolbar__tabs {
+    margin-bottom: var(--space-4);
+}
+
+.admin-toolbar__tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.admin-toolbar__filters {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+.admin-toolbar__input {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.9rem;
+}
+
+.admin-toolbar__filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+@media (min-width: 48em) {
+    .admin-toolbar__filters {
+        grid-template-columns: repeat(2, minmax(0, 14rem)) auto;
+        align-items: end;
+    }
+}

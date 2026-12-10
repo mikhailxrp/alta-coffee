@@ -1,26 +1,15 @@
-const OPEN_MINUTES = 8 * 60;
-const LAST_SLOT_MINUTES = 20 * 60 + 45;
+const DEFAULT_OPENS_AT = '08:00';
+const DEFAULT_CLOSES_AT = '21:00';
+const DEFAULT_ADDRESS = 'ул. Покровка, 24';
 const STEP_MINUTES = 15;
 const MAX_DAYS_AHEAD = 7;
 const MINUTE_OPTIONS = [0, 15, 30, 45];
+const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
 const PREP_MINUTES_BY_CATEGORY = {
     drinks: 15,
     beans: 30,
     merch: 30,
-};
-
-const MODAL_DESCRIPTIONS = {
-    drinks: 'Приготовим напиток к твоему приходу сегодня на ул. Покровка, 24 — без ожидания в очереди.',
-    beans: 'Отложим заказ на ул. Покровка, 24 и подготовим к твоему визиту в удобный день.',
-    merch: 'Отложим заказ на ул. Покровка, 24 и подготовим к твоему визиту в удобный день.',
-};
-
-const HINTS = {
-    drinks: 'Напиток готовим к приходу, поэтому только на сегодня.',
-    goods: 'Работаем ежедневно с 08:00 до 21:00. Можно выбрать день на неделю вперёд.',
-    drinksClosed: 'Сегодня уже не успеем: работаем до 21:00. Загляни завтра с 08:00.',
-    goodsClosed: 'Сегодня уже не успеем собрать заказ — ближайший день завтра, с 08:00.',
 };
 
 const WEEKDAY_FORMATTER = new Intl.DateTimeFormat('ru-RU', { weekday: 'short' });
@@ -59,6 +48,8 @@ export function initOrderPickup() {
     );
     if (!isComplete) return;
 
+    const config = buildPickupConfig(form);
+
     const state = {
         category: 'drinks',
         date: '',
@@ -72,19 +63,63 @@ export function initOrderPickup() {
         state.hour = null;
         state.minute = null;
         clearPickupError(elements);
-        renderPickup(elements, state, new Date());
+        renderPickup(elements, state, config, new Date());
     });
 
     form.addEventListener('change', (event) => {
-        handlePickupChange(elements, state, event);
+        handlePickupChange(elements, state, config, event);
     });
 
     form.addEventListener('form:before-validate', (event) => {
-        handleBeforeValidate(elements, state, event);
+        handleBeforeValidate(elements, state, config, event);
     });
 }
 
-function handlePickupChange(elements, state, event) {
+function buildPickupConfig(form) {
+    const opensAt = parseTimeString(form.dataset.opensAt, DEFAULT_OPENS_AT);
+    const closesAt = parseTimeString(form.dataset.closesAt, DEFAULT_CLOSES_AT);
+    const address = form.dataset.address?.trim() || DEFAULT_ADDRESS;
+
+    let openMinutes = parseTimeToMinutes(opensAt);
+    let closeMinutes = parseTimeToMinutes(closesAt);
+
+    if (closeMinutes - STEP_MINUTES < openMinutes) {
+        openMinutes = parseTimeToMinutes(DEFAULT_OPENS_AT);
+        closeMinutes = parseTimeToMinutes(DEFAULT_CLOSES_AT);
+    }
+
+    const lastSlotMinutes = closeMinutes - STEP_MINUTES;
+    const normalizedOpensAt = formatTime(openMinutes);
+    const normalizedClosesAt = formatTime(closeMinutes);
+
+    return {
+        openMinutes,
+        lastSlotMinutes,
+        modalDescriptions: {
+            drinks: `Приготовим напиток к твоему приходу сегодня на ${address} — без ожидания в очереди.`,
+            beans: `Отложим заказ на ${address} и подготовим к твоему визиту в удобный день.`,
+            merch: `Отложим заказ на ${address} и подготовим к твоему визиту в удобный день.`,
+        },
+        hints: {
+            drinks: 'Напиток готовим к приходу, поэтому только на сегодня.',
+            goods: `Работаем ежедневно с ${normalizedOpensAt} до ${normalizedClosesAt}. Можно выбрать день на неделю вперёд.`,
+            drinksClosed: `Сегодня уже не успеем: работаем до ${normalizedClosesAt}. Загляни завтра с ${normalizedOpensAt}.`,
+            goodsClosed: `Сегодня уже не успеем собрать заказ — ближайший день завтра, с ${normalizedOpensAt}.`,
+        },
+    };
+}
+
+function parseTimeString(value, fallback) {
+    const trimmed = typeof value === 'string' ? value.trim() : '';
+    return TIME_PATTERN.test(trimmed) ? trimmed : fallback;
+}
+
+function parseTimeToMinutes(timeString) {
+    const [hours, minutes] = timeString.split(':').map(Number);
+    return hours * 60 + minutes;
+}
+
+function handlePickupChange(elements, state, config, event) {
     const field = event.target;
     if (!(field instanceof HTMLInputElement) || field.type !== 'radio') return;
 
@@ -99,15 +134,15 @@ function handlePickupChange(elements, state, event) {
     }
 
     clearPickupError(elements);
-    renderPickup(elements, state, new Date());
+    renderPickup(elements, state, config, new Date());
 }
 
-function handleBeforeValidate(elements, state, event) {
+function handleBeforeValidate(elements, state, config, event) {
     const previousValue = elements.timeInput.value;
     const previousDate = state.date;
 
     clearPickupError(elements);
-    renderPickup(elements, state, new Date());
+    renderPickup(elements, state, config, new Date());
 
     if (!elements.timeInput.value) {
         event.preventDefault();
@@ -122,19 +157,19 @@ function handleBeforeValidate(elements, state, event) {
     elements.hoursList.querySelector('input:checked')?.focus();
 }
 
-function renderPickup(elements, state, now) {
+function renderPickup(elements, state, config, now) {
     const { category } = state;
-    const days = getAvailableDays(now, category);
+    const days = getAvailableDays(now, category, config);
     const isDrinks = category === 'drinks';
 
     if (elements.desc) {
-        elements.desc.textContent = MODAL_DESCRIPTIONS[category];
+        elements.desc.textContent = config.modalDescriptions[category];
     }
 
     elements.dateField.hidden = isDrinks;
 
     if (!days.length) {
-        renderClosedState(elements, now);
+        renderClosedState(elements, config, now);
         return;
     }
 
@@ -142,20 +177,20 @@ function renderPickup(elements, state, now) {
         state.date = days[0].value;
     }
 
-    const minMinutes = getMinMinutesForDate(state.date, now, category);
-    const availableHours = getAvailableHours(minMinutes);
+    const minMinutes = getMinMinutesForDate(state.date, now, category, config);
+    const availableHours = getAvailableHours(minMinutes, config);
 
     if (!availableHours.includes(state.hour)) {
         state.hour = availableHours[0];
     }
 
-    const availableMinutes = getAvailableMinutes(state.hour, minMinutes);
+    const availableMinutes = getAvailableMinutes(state.hour, minMinutes, config);
     if (!availableMinutes.includes(state.minute)) {
         state.minute = availableMinutes[0];
     }
 
     renderDays(elements.daysList, days, state.date, now);
-    renderHours(elements.hoursList, availableHours, state.hour);
+    renderHours(elements.hoursList, availableHours, state.hour, config);
     renderMinutes(elements.minutesList, availableMinutes, state.minute);
 
     elements.timeInput.value = formatTime(state.hour * 60 + state.minute);
@@ -165,21 +200,21 @@ function renderPickup(elements, state, now) {
 
     const isTodayAvailable = days[0].value === formatDateValue(now);
     if (isDrinks) {
-        elements.hint.textContent = HINTS.drinks;
+        elements.hint.textContent = config.hints.drinks;
     } else {
-        elements.hint.textContent = isTodayAvailable ? HINTS.goods : HINTS.goodsClosed;
+        elements.hint.textContent = isTodayAvailable ? config.hints.goods : config.hints.goodsClosed;
     }
 }
 
-function renderClosedState(elements, now) {
+function renderClosedState(elements, config, now) {
     renderDays(elements.daysList, [createDay(now)], formatDateValue(now), now);
-    renderHours(elements.hoursList, [], null);
+    renderHours(elements.hoursList, [], null, config);
     renderMinutes(elements.minutesList, [], null);
 
     elements.timeInput.value = '';
     elements.summary.hidden = true;
     elements.summary.textContent = '';
-    elements.hint.textContent = HINTS.drinksClosed;
+    elements.hint.textContent = config.hints.drinksClosed;
     elements.submitButton.disabled = true;
 }
 
@@ -205,10 +240,12 @@ function renderDays(list, days, selectedValue, now) {
     syncOptions(list, options);
 }
 
-function renderHours(list, availableHours, selectedHour) {
+function renderHours(list, availableHours, selectedHour, config) {
     const options = [];
+    const firstHour = Math.floor(config.openMinutes / 60);
+    const lastHour = Math.floor(config.lastSlotMinutes / 60);
 
-    for (let hour = OPEN_MINUTES / 60; hour <= Math.floor(LAST_SLOT_MINUTES / 60); hour += 1) {
+    for (let hour = firstHour; hour <= lastHour; hour += 1) {
         options.push({
             name: 'pickup_hour',
             value: String(hour),
@@ -287,8 +324,8 @@ function createOption({ name, value, label, caption = '', ariaLabel = '', checke
     return wrapper;
 }
 
-function getAvailableDays(now, category) {
-    const isTodayAvailable = getEarliestSlotToday(now, category) !== null;
+function getAvailableDays(now, category, config) {
+    const isTodayAvailable = getEarliestSlotToday(now, category, config) !== null;
 
     if (category === 'drinks') {
         return isTodayAvailable ? [createDay(now)] : [];
@@ -306,27 +343,27 @@ function createDay(date) {
     return { value: formatDateValue(date), date };
 }
 
-function getMinMinutesForDate(dateValue, now, category) {
-    if (dateValue !== formatDateValue(now)) return OPEN_MINUTES;
+function getMinMinutesForDate(dateValue, now, category, config) {
+    if (dateValue !== formatDateValue(now)) return config.openMinutes;
 
-    return getEarliestSlotToday(now, category) ?? OPEN_MINUTES;
+    return getEarliestSlotToday(now, category, config) ?? config.openMinutes;
 }
 
-function getEarliestSlotToday(now, category) {
+function getEarliestSlotToday(now, category, config) {
     const currentMinutes = now.getHours() * 60 + now.getMinutes();
     const targetMinutes = currentMinutes + PREP_MINUTES_BY_CATEGORY[category];
     const roundedMinutes = Math.ceil(targetMinutes / STEP_MINUTES) * STEP_MINUTES;
-    const slotMinutes = Math.max(OPEN_MINUTES, roundedMinutes);
+    const slotMinutes = Math.max(config.openMinutes, roundedMinutes);
 
-    return slotMinutes > LAST_SLOT_MINUTES ? null : slotMinutes;
+    return slotMinutes > config.lastSlotMinutes ? null : slotMinutes;
 }
 
-function getAvailableHours(minMinutes) {
+function getAvailableHours(minMinutes, config) {
     const hours = [];
-    const lastHour = Math.floor(LAST_SLOT_MINUTES / 60);
+    const lastHour = Math.floor(config.lastSlotMinutes / 60);
 
     for (let hour = Math.floor(minMinutes / 60); hour <= lastHour; hour += 1) {
-        if (getAvailableMinutes(hour, minMinutes).length) {
+        if (getAvailableMinutes(hour, minMinutes, config).length) {
             hours.push(hour);
         }
     }
@@ -334,10 +371,10 @@ function getAvailableHours(minMinutes) {
     return hours;
 }
 
-function getAvailableMinutes(hour, minMinutes) {
+function getAvailableMinutes(hour, minMinutes, config) {
     return MINUTE_OPTIONS.filter((minute) => {
         const total = hour * 60 + minute;
-        return total >= minMinutes && total <= LAST_SLOT_MINUTES;
+        return total >= minMinutes && total <= config.lastSlotMinutes;
     });
 }
 

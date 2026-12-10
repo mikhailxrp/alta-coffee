@@ -1,0 +1,109 @@
+CREATE TABLE admins (
+    id            INTEGER PRIMARY KEY,
+    login         TEXT    NOT NULL UNIQUE,
+    password_hash TEXT    NOT NULL,
+    created_at    TEXT    NOT NULL
+);
+
+CREATE TABLE login_attempts (
+    id           INTEGER PRIMARY KEY,
+    ip           TEXT NOT NULL,
+    attempted_at TEXT NOT NULL
+);
+CREATE INDEX idx_login_attempts_ip ON login_attempts (ip, attempted_at);
+
+CREATE TABLE site_settings (
+    id                         INTEGER PRIMARY KEY CHECK (id = 1),
+    address_street             TEXT    NOT NULL,
+    address_note               TEXT    NOT NULL,
+    address_area               TEXT    NOT NULL,
+    address_city               TEXT    NOT NULL,
+    opens_at                   TEXT    NOT NULL,
+    closes_at                  TEXT    NOT NULL,
+    phone                      TEXT    NOT NULL,
+    email                      TEXT    NOT NULL,
+    telegram_url               TEXT    NOT NULL,
+    vk_url                     TEXT    NOT NULL,
+    subscribe_discount_percent INTEGER NOT NULL,
+    promo_code                 TEXT    NOT NULL,
+    rating_value               REAL    NOT NULL,
+    rating_count               INTEGER NOT NULL,
+    updated_at                 TEXT    NOT NULL
+);
+
+CREATE TABLE products (
+    id           INTEGER PRIMARY KEY,
+    category     TEXT    NOT NULL CHECK (category IN ('drinks', 'beans', 'merch')),
+    title        TEXT    NOT NULL,
+    badge        TEXT    NOT NULL DEFAULT '',
+    variant      TEXT    NOT NULL DEFAULT '',
+    description  TEXT    NOT NULL,
+    price        INTEGER NOT NULL CHECK (price > 0),
+    image_path   TEXT    NOT NULL,
+    image_alt    TEXT    NOT NULL,
+    image_width  INTEGER NOT NULL,
+    image_height INTEGER NOT NULL,
+    sort_order   INTEGER NOT NULL,
+    is_published INTEGER NOT NULL DEFAULT 1 CHECK (is_published IN (0, 1)),
+    created_at   TEXT    NOT NULL,
+    updated_at   TEXT    NOT NULL
+);
+CREATE INDEX idx_products_category ON products (category, sort_order);
+
+CREATE TABLE faq_items (
+    id           INTEGER PRIMARY KEY,
+    question     TEXT    NOT NULL,
+    answer       TEXT    NOT NULL,
+    sort_order   INTEGER NOT NULL,
+    is_published INTEGER NOT NULL DEFAULT 1 CHECK (is_published IN (0, 1)),
+    created_at   TEXT    NOT NULL,
+    updated_at   TEXT    NOT NULL
+);
+
+CREATE TABLE reviews (
+    id           INTEGER PRIMARY KEY,
+    author_name  TEXT    NOT NULL,
+    text         TEXT    NOT NULL,
+    rating       INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    photo_path   TEXT    NOT NULL,
+    photo_alt    TEXT    NOT NULL,
+    photo_width  INTEGER NOT NULL,
+    photo_height INTEGER NOT NULL,
+    sort_order   INTEGER NOT NULL,
+    is_published INTEGER NOT NULL DEFAULT 1 CHECK (is_published IN (0, 1)),
+    created_at   TEXT    NOT NULL,
+    updated_at   TEXT    NOT NULL
+);
+
+CREATE TABLE orders (
+    id          INTEGER PRIMARY KEY,
+    product_id  INTEGER REFERENCES products (id) ON DELETE SET NULL,
+    item_title  TEXT    NOT NULL,
+    item_price  INTEGER NOT NULL,
+    category    TEXT    NOT NULL CHECK (category IN ('drinks', 'beans', 'merch')),
+    pickup_at   TEXT    NOT NULL,
+    note        TEXT    NOT NULL DEFAULT '',
+    name        TEXT    NOT NULL,
+    phone       TEXT    NOT NULL,
+    status      TEXT    NOT NULL DEFAULT 'new'
+                CHECK (status IN ('new', 'confirmed', 'done', 'cancelled')),
+    created_at  TEXT    NOT NULL,
+    updated_at  TEXT    NOT NULL
+);
+CREATE INDEX idx_orders_pickup ON orders (pickup_at);
+
+CREATE TABLE questions (
+    id         INTEGER PRIMARY KEY,
+    name       TEXT NOT NULL,
+    contact    TEXT NOT NULL,
+    message    TEXT NOT NULL,
+    status     TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'answered')),
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE subscribers (
+    id         INTEGER PRIMARY KEY,
+    email      TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    created_at TEXT NOT NULL
+);

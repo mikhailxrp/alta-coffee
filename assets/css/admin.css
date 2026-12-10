@@ -1,0 +1,21 @@
+/* Base */
+@import url('./base/vars.css');
+@import url('./base/reset.css');
+@import url('./base/base.css');
+
+/* Shared blocks */
+@import url('./blocks/logo.css');
+@import url('./blocks/btn.css');
+@import url('./blocks/form.css');
+@import url('./blocks/modal.css');
+@import url('./blocks/notify.css');
+
+/* Admin blocks */
+@import url('./admin/admin-layout.css');
+@import url('./admin/admin-nav.css');
+@import url('./admin/admin-card.css');
+@import url('./admin/admin-table.css');
+@import url('./admin/admin-toolbar.css');
+
+/* Utils */
+@import url('./utils/sr-only.css');
