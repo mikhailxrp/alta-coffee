@@ -171,10 +171,13 @@
 						</p>
 						<form
 							class="form form--subscribe"
+							action="/forms/subscribe"
+							method="post"
 							novalidate
 							data-form
 							data-form-kind="subscribe"
 						>
+							<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
 							<div class="form__field">
 								<label class="sr-only" for="subscribe-email">
 									Электронная почта

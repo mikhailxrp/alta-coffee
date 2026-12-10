@@ -16,5 +16,8 @@ function showLanding(): void
         $sections[$section] = renderTemplate('landing/' . $section, $data);
     }
 
-    echo renderTemplate('layouts/landing', ['sections' => $sections]);
+    echo renderTemplate('layouts/landing', [
+        'sections' => $sections,
+        'flashMessages' => pullFlashMessages(),
+    ]);
 }

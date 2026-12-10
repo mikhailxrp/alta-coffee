@@ -35,7 +35,15 @@
 					или уточним наличие мерча.
 				</p>
 
-				<form class="form" novalidate data-form data-form-kind="question">
+				<form
+					class="form"
+					action="/forms/question"
+					method="post"
+					novalidate
+					data-form
+					data-form-kind="question"
+				>
+					<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
 					<fieldset class="form__group">
 						<legend class="sr-only">Данные для связи с бариста</legend>
 
@@ -143,6 +151,8 @@
 
 				<form
 					class="form"
+					action="/forms/order"
+					method="post"
 					novalidate
 					data-form
 					data-form-kind="order"
@@ -151,6 +161,13 @@
 					data-closes-at="<?= e($settings['closes_at']) ?>"
 					data-address="<?= e($settings['address_street']) ?>"
 				>
+					<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
+					<input
+						type="hidden"
+						name="product_id"
+						value=""
+						data-order-product-id-input
+					/>
 					<input
 						type="hidden"
 						name="category"

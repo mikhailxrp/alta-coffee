@@ -23,6 +23,7 @@
 			class="btn btn--primary"
 			type="button"
 			data-modal-open="order-modal"
+			data-order-product-id="<?= e((string) $product['id']) ?>"
 			data-order-category="<?= e($product['category']) ?>"
 			data-order-item="<?= e($product['order_item']) ?>"
 		>

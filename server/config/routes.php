@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
     ['method' => 'GET', 'path' => '/', 'handler' => 'showLanding'],
+    ['method' => 'POST', 'path' => '/forms/order', 'handler' => 'handleOrderForm'],
+    ['method' => 'POST', 'path' => '/forms/question', 'handler' => 'handleQuestionForm'],
+    ['method' => 'POST', 'path' => '/forms/subscribe', 'handler' => 'handleSubscribeForm'],
     ['method' => 'GET', 'path' => '/admin/login', 'handler' => 'showAdminLogin'],
     ['method' => 'POST', 'path' => '/admin/login', 'handler' => 'handleAdminLogin'],
     ['method' => 'POST', 'path' => '/admin/logout', 'handler' => 'handleAdminLogout'],

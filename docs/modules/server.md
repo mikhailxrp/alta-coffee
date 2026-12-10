@@ -1,14 +1,12 @@
-# Серверная часть — этапы 1–6
+# Серверная часть — этапы 1–7
 
 ## Состояние
 
 Лендинг и страница 404 работают на PHP и шаблонах `server/templates/` с данными и JSON-LD
-из SQLite (`server/storage/database.sqlite`). В админ-панели реализованы авторизация
-(`/admin/login`, `/admin/logout`), защита всех `/admin/*`, консольный скрипт
-`server/bin/create-admin.php`, layout с навигацией, сводка `/admin`, разделы настроек
-`/admin/settings`, товаров `/admin/products`, FAQ `/admin/faq` и отзывов `/admin/reviews`
-(CRUD, сортировка, скрытие, загрузка и конвертация фото в WebP), а также бандлы
-`admin.css` и `admin.js`. Приём форм лендинга и разделы заявок в админке относятся к этапам 7–8.
+из SQLite (`server/storage/database.sqlite`). Формы лендинга (`/forms/order`, `/forms/question`,
+`/forms/subscribe`) принимаются на сервере, валидируются, защищены CSRF и сохраняются в SQLite
+(JSON для `fetch` и PRG без JS). В админ-панели работают авторизация, сводка, настройки,
+товары, FAQ и отзывы. Разделы заявок (заказы, вопросы, подписчики) в админке относятся к этапу 8.
 
 Этап 0 пропущен по указанию пользователя начать с этапа 1. Исходный коммит перед
 переносом: `831a8e940eebcd74b0c252ae657241ced5450182`. Для сравнения и будущего сида:
@@ -47,6 +45,37 @@
 - Внутренняя ошибка возвращает общую HTML-страницу 500 без деталей и зависимости
   от наличия сборки ассетов. Страницы ошибок 405/500 используют `pages/error.tpl`.
 - `server/storage/*` и `uploads/*` исключены из Git, кроме корневых `.gitkeep`.
+
+## Приём форм лендинга (этап 7)
+
+- Публичные маршруты: `POST /forms/order`, `POST /forms/question`, `POST /forms/subscribe`
+  (`server/app/controllers/form-controller.php`).
+- Проверка слотов заказа (`server/app/services/pickup-slot-service.php`): шаг 15 мин, запас
+  (`drinks` 15 мин, `beans`/`merch` 30 мин), горизонт 7 дней, часы работы из `site_settings`,
+  время сервера по Москве (`Europe/Moscow`), сохранение `pickup_at` в ISO 8601 с поясом.
+- Сервер игнорирует присланные `category` и `item` и берёт данные только опубликованного
+  товара по `product_id` (`findPublishedProductById()`), сохраняя снимок названия и цены в `orders`.
+- Валидаторы: `order-validator.php`, `question-validator.php`, `subscriber-validator.php`.
+  Повторный email в `/forms/subscribe` обрабатывается через `INSERT OR IGNORE` и возвращает успех.
+- Режимы ответа: JSON (`200`/`422`/`419`) при `Accept: application/json`; без JS — PRG
+  (`303 /#…`) с flash-сообщением в `.notify-list` при загрузке лендинга.
+- В `assets/js/modules/form.js` удалён демо-код, добавлен `fetch` с выводом ошибок у полей
+  и `errors.form` через `notify()`; `modal.js` заполняет скрытый `product_id`.
+
+## Проверки этапа 7
+
+- PHP lint всех файлов `.php` и `.tpl` и сборка `bin/build-assets.php` — без ошибок.
+- Live HTTPS (`https://alta-coffee.local/forms/*`):
+  - Без CSRF → `419` (JSON и HTML).
+  - `/forms/order`: прошедшее время, вне часов работы, напиток не на сегодня, зерно > 7 дней,
+    скрытый/несуществующий `product_id` → `422`; валидный заказ (при подмене `category`/`item`)
+    сохраняет снимок из БД (`orders`), возвращает `200` с текстом даты/времени/адреса.
+  - `/forms/question`: ошибки полей → `422`, валидный вопрос сохраняется в `questions`.
+  - `/forms/subscribe`: невалидный email → `422`, валидный сохраняется в `subscribers`,
+    повторный email (включая другой регистр) возвращает успех без дубля в БД.
+  - PRG без `Accept: application/json` → `303 /#first-cup` с отображением уведомления на `/`.
+- Chromium: отправка формы вопроса и подписки через UI (`fetch`), серверные ошибки и успешные
+  уведомления работают без ошибок консоли.
 
 ## FAQ и отзывы (этап 6)
 
@@ -220,4 +249,4 @@
 5. В DevTools проверить отсутствие ошибок при обычной загрузке, запросы ассетов
    из `/assets/build/` с `?v=`, cookie `alta_session` с тремя флагами.
 
-Следующий этап — приём форм лендинга (`/forms/order`, `/forms/question`, `/forms/subscribe`, серверная валидация слотов, PRG и перевод `form.js` на `fetch`) (этап 7).
+Следующий этап — разделы заявок в админке (`/admin/orders`, `/admin/questions`, `/admin/subscribers` + экспорт CSV) (этап 8).

@@ -1,13 +1,6 @@
 import { notify } from './notify.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const DEMO_SUBMIT_DELAY = 350;
-
-const SUCCESS_MESSAGES = {
-    subscribe: 'Готово! Твой промокод на скидку 20% на первый кофе: ALTA20. Назови его бариста у стойки.',
-    question: 'Спасибо! Вопрос принят — бариста ответит в течение 15 минут в рабочее время.',
-    order: 'Заявка принята! Соберём заказ к твоему приходу на ул. Покровка, 24.',
-};
 
 export function initForms() {
     const forms = document.querySelectorAll('[data-form]');
@@ -32,17 +25,35 @@ async function handleSubmit(event) {
     }
 
     const errors = validateForm(form);
-
     if (Object.keys(errors).length > 0) {
         showFormErrors(form, errors);
         return;
     }
 
-    const message = buildSuccessMessage(form);
     setFormLoading(form, true);
 
     try {
-        await delay(DEMO_SUBMIT_DELAY);
+        const response = await fetch(form.action, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: new FormData(form),
+        });
+
+        const isHandledStatus = response.ok || response.status === 422 || response.status === 419;
+        if (!isHandledStatus) {
+            throw new Error(`Server error: ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        if (!result.success) {
+            showFormErrors(form, result.errors || {});
+            return;
+        }
+
+        const message = typeof result.data?.message === 'string'
+            ? result.data.message
+            : 'Готово! Данные отправлены.';
 
         form.reset();
         form.closest('dialog')?.close();
@@ -134,47 +145,6 @@ function getRangeErrorMessage(field) {
     return 'Проверь правильность заполнения поля.';
 }
 
-function buildSuccessMessage(form) {
-    const kind = form.dataset.formKind || 'question';
-
-    if (kind === 'order') {
-        const formData = new FormData(form);
-        const pickupDate = String(formData.get('pickup_date') ?? '');
-        const pickupTime = String(formData.get('pickup_time') ?? '');
-
-        if (pickupDate && pickupTime) {
-            const dateLabel = formatPickupDateLabel(pickupDate);
-            return `Заявка принята! Соберём заказ ${dateLabel} к ${pickupTime} на ул. Покровка, 24.`;
-        }
-    }
-
-    return SUCCESS_MESSAGES[kind] || SUCCESS_MESSAGES.question;
-}
-
-function formatPickupDateLabel(dateValue) {
-    const now = new Date();
-    const todayValue = [
-        now.getFullYear(),
-        String(now.getMonth() + 1).padStart(2, '0'),
-        String(now.getDate()).padStart(2, '0'),
-    ].join('-');
-
-    if (dateValue === todayValue) {
-        return 'сегодня';
-    }
-
-    const [year, month, day] = dateValue.split('-').map(Number);
-    if (!year || !month || !day) {
-        return dateValue;
-    }
-
-    const date = new Date(year, month - 1, day);
-    return new Intl.DateTimeFormat('ru-RU', {
-        day: 'numeric',
-        month: 'long',
-    }).format(date);
-}
-
 function setFormLoading(form, isLoading) {
     const submitButton = form.querySelector('[type="submit"]');
     if (!submitButton) return;
@@ -185,22 +155,44 @@ function setFormLoading(form, isLoading) {
 }
 
 function showFormErrors(form, errors) {
-    let firstInvalidField = null;
+    let firstInvalidTarget = null;
+
+    if (typeof errors.form === 'string' && errors.form !== '') {
+        notify(errors.form, 'error');
+    }
 
     Object.entries(errors).forEach(([name, message]) => {
+        if (name === 'form' || typeof message !== 'string') return;
+
         const field = form.elements.namedItem(name);
         if (!(field instanceof HTMLElement)) return;
 
         showFieldError(field, message);
-        firstInvalidField ??= field;
+
+        if (!firstInvalidTarget) {
+            firstInvalidTarget = resolveFocusableTarget(field);
+        }
     });
 
-    firstInvalidField?.focus();
+    firstInvalidTarget?.focus();
+}
+
+function resolveFocusableTarget(field) {
+    if (field instanceof HTMLInputElement && field.type === 'hidden') {
+        return field.closest('fieldset')?.querySelector('input:not([type="hidden"]):not(:disabled)') ?? null;
+    }
+
+    return field;
 }
 
 function clearFormErrors(form) {
     const invalidFields = form.querySelectorAll('[aria-invalid="true"]');
     invalidFields.forEach((field) => clearFieldError(field));
+
+    const pickupError = form.querySelector('[data-pickup-error]');
+    if (pickupError instanceof HTMLElement) {
+        pickupError.textContent = '';
+    }
 }
 
 function showFieldError(field, message) {
@@ -219,8 +211,4 @@ function clearFieldError(field) {
     }
 
     field.removeAttribute('aria-invalid');
-}
-
-function delay(ms) {
-    return new Promise((resolve) => window.setTimeout(resolve, ms));
 }

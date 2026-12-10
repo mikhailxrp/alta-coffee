@@ -27,5 +27,14 @@
 		<?= $sections['footer'] ?>
 
 		<?= $sections['modals'] ?>
+<?php if (!empty($flashMessages)): ?>
+		<div class="notify-list" aria-live="polite" data-notify-list>
+<?php foreach ($flashMessages as $flash): ?>
+			<p class="notify notify--<?= e((string) ($flash['type'] ?? 'info')) ?>">
+				<?= e((string) ($flash['message'] ?? '')) ?>
+			</p>
+<?php endforeach; ?>
+		</div>
+<?php endif; ?>
 	</body>
 </html>

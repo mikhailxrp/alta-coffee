@@ -9,3 +9,16 @@ function countSubscribers(): int
 
     return (int) $statement->fetchColumn();
 }
+
+function createSubscriberIfNotExists(string $email): void
+{
+    $now = (new DateTimeImmutable('now'))->format('Y-m-d H:i:s');
+    $statement = getDatabaseConnection()->prepare(
+        'INSERT OR IGNORE INTO subscribers (email, created_at)
+        VALUES (:email, :created_at)'
+    );
+    $statement->execute([
+        ':email' => $email,
+        ':created_at' => $now,
+    ]);
+}

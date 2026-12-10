@@ -142,6 +142,28 @@ function findProductById(int $id): ?array
     return is_array($product) ? $product : null;
 }
 
+function findPublishedProductById(int $id): ?array
+{
+    $statement = getDatabaseConnection()->prepare(
+        'SELECT
+            id,
+            category,
+            title,
+            variant,
+            price
+        FROM products
+        WHERE id = :id AND is_published = :is_published
+        LIMIT 1'
+    );
+    $statement->execute([
+        ':id' => $id,
+        ':is_published' => 1,
+    ]);
+    $product = $statement->fetch();
+
+    return is_array($product) ? $product : null;
+}
+
 function getNextProductSortOrder(PDO $pdo, string $category): int
 {
     $statement = $pdo->prepare(
