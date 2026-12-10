@@ -9,20 +9,23 @@
 
 ## О проекте
 
-Это **шаблон** — заготовка для новых веб-проектов (сайты и лендинги с серверной частью на PHP).
-Кода пока нет: в репозитории только документация в `docs/`. Документация — источник правды
+**«Альта-Кофе»** — учебный лендинг локальной спешелти-кофейни. Бриф —
+[docs/product/product.md](docs/product/product.md), дизайн-направление —
+[docs/design/direction.md](docs/design/direction.md). Документация — источник правды
 о стеке, архитектуре и стиле кода. Если задача противоречит документации — остановись и спроси
 пользователя, а не «улучшай» правила молча.
 
-### Если проект только что создан из шаблона
+### Текущее состояние
 
-Прежде чем писать код, проверь, заполнены ли эти два файла. Если пусто — заполни их вместе
-с пользователем (сначала спека, потом код):
-
-1. [docs/product/product.md](docs/product/product.md) — название, идея, аудитория, проблема,
-   основной сценарий, части системы.
-2. [docs/design/direction.md](docs/design/direction.md) — впечатление, палитра, типографика,
-   геометрия, плотность, что не используем. Референсы — в [docs/design/refs/](docs/design/refs/).
+- **Готово (фаза 1):** статический прототип лендинга — [index.html](index.html), [404.html](404.html),
+  стили в `assets/css/`, ES-модули в `assets/js/`, сборка бандлов `bin/build-assets.php`.
+  Формы проверяются только в браузере и никуда не отправляются.
+- **В работе (фаза 2):** серверная часть на PHP + SQLite и админ-панель лендинга.
+  Серверного кода (`index.php`, `app/`, `templates/`, `config/`) и БД пока нет — их создаём
+  по [docs/specs/php.md](docs/specs/php.md). Требования к заявкам и бэклог админки —
+  в [docs/product/logic/order-pickup.md](docs/product/logic/order-pickup.md).
+- Порядок выгрузки на хостинг пересматривается вместе с серверной частью
+  ([docs/specs/deploy.md](docs/specs/deploy.md)).
 
 ## Стек (не менять без явного решения пользователя)
 
@@ -98,7 +101,7 @@
 | [docs/specs/css-component-vars.md](docs/specs/css-component-vars.md) | Цвета и состояния компонентов, контекстное переопределение |
 | [docs/specs/theming.md](docs/specs/theming.md) | Единая светлая цветовая схема |
 | [docs/specs/js.md](docs/specs/js.md) | Любой JS, модули, формы, fetch, уведомления, сборка `main.js` |
-| [docs/specs/deploy.md](docs/specs/deploy.md) | Подготовка к публикации на хостинге, сборка `dist/`, `.htaccess`, кеш и графика |
+| [docs/specs/deploy.md](docs/specs/deploy.md) | Подготовка к публикации на хостинге, `.htaccess`, кеш, графика и SEO-файлы |
 
 ## Смыслы, структура и тексты лендинга — [docs/product/specs.md](docs/product/specs.md)
 
@@ -199,11 +202,11 @@
 ## Сборка ассетов и подготовка к публикации
 
 - `bin/build-assets.php` собирает `assets/css/main.css` и `assets/js/main.js` в `assets/build/`.
-- `bin/build-dist.php` формирует готовый дистрибутив в папке `dist/` по правилам
-  [docs/specs/deploy.md](docs/specs/deploy.md): бандлы CSS/JS с версионированием `?v=`,
-  `.htaccess` без долгого кеширования статики и только используемая на сайте графика.
-- `asset('assets/css/main.css')` / `asset('assets/js/main.js')` отдают билд с хэшем `?v=`.
-- `assets/build/` и `dist/` руками **никогда** не правятся. Билд `assets/build/` хранится в git:
+- `asset('assets/css/main.css')` / `asset('assets/js/main.js')` отдают билд с хэшем `?v=`
+  (хелпер появится вместе с серверной частью; статический `index.html` пока подключает исходники).
+- Правила публикации (`.htaccess`, кеш, графика, SEO-файлы) — [docs/specs/deploy.md](docs/specs/deploy.md).
+  Сборщика дистрибутива и папки `dist/` больше нет.
+- `assets/build/` руками **никогда** не правится. Билд `assets/build/` хранится в git:
   перед коммитом запусти `php bin/build-assets.php` и закоммить билд вместе с изменением.
 
 ## Definition of Done
@@ -228,10 +231,9 @@
 
 | Документ | Что описывает |
 |----------|---------------|
-| [assets-build.md](docs/modules/assets-build.md) | Сборка CSS/JS бандлов (`bin/build-assets.php`) и дистрибутива `dist/` (`bin/build-dist.php`) |
+| [assets-build.md](docs/modules/assets-build.md) | Сборка CSS/JS бандлов (`bin/build-assets.php`) |
 | [order-pickup.md](docs/modules/order-pickup.md) | Выбор даты и времени получения заказа в модалке `#order-modal` |
 | [show-more.md](docs/modules/show-more.md) | Раскрытие и сворачивание списка товаров |
-| [tweaker.md](docs/modules/tweaker.md) | Панель разработчика для живого подбора дизайн-токенов |
 
 ### Интеграции (`docs/integrations/`)
 
@@ -245,7 +247,7 @@
 
 ## Документы, на которые ссылается документация, но которых пока нет
 
-Создавай их, когда появится соответствующая часть проекта. Не считай их отсутствие ошибкой шаблона.
+Создавай их, когда появится соответствующая часть проекта. Не считай их отсутствие ошибкой.
 
 - `docs/app/database-schema.md` — схема БД
 - `docs/modules/images.md` — обработка изображений и `responsive-image.tpl`

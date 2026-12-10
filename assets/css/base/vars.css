@@ -136,22 +136,6 @@
     --z-header:                 50;
     --z-drawer:                 80;
     --z-notify:                 120;
-    --z-tweaker:                200;
-
-    /* Tool (tweaker) — не редактируются твикером */
-    --color-tool-bg:            #ffffff;
-    --color-tool-surface:       #f3f4f6;
-    --color-tool-surface-hover: #e5e7eb;
-    --color-tool-text:          #1b1b1d;
-    --color-tool-muted:         #64646a;
-    --color-tool-border:        #d5d7dd;
-    --color-tool-accent:        #1b1b1d;
-    --color-tool-accent-text:   #ffffff;
-    --color-tool-danger:        #d64545;
-    --color-tool-danger-soft:   #fdecec;
-    --color-tool-success:       #2f7d32;
-    --color-tool-shadow:        0 12px 32px rgba(27, 27, 29, 0.16);
-    --font-family-tool:         system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 /* --------------------------------------------------------------------------
@@ -332,33 +316,3 @@
     --site-footer-muted-color:  var(--color-text-secondary);
     --site-footer-border-color: var(--color-border);
 }
-
-/* --------------------------------------------------------------------------
-   tweaker
--------------------------------------------------------------------------- */
-:root {
-    --tweaker-bg:                   var(--color-tool-bg);
-    --tweaker-color:                var(--color-tool-text);
-    --tweaker-muted-color:          var(--color-tool-muted);
-    --tweaker-border-color:         var(--color-tool-border);
-    --tweaker-surface-bg:           var(--color-tool-surface);
-    --tweaker-control-bg:           var(--color-tool-bg);
-    --tweaker-control-hover-bg:     var(--color-tool-surface-hover);
-    --tweaker-control-active-bg:    var(--color-tool-accent);
-    --tweaker-control-active-color: var(--color-tool-accent-text);
-    --tweaker-focus-border-color:   var(--color-tool-accent);
-    --tweaker-shadow:               var(--color-tool-shadow);
-    --tweaker-error-color:          var(--color-tool-danger);
-    --tweaker-error-bg:             var(--color-tool-danger-soft);
-    --tweaker-error-border-color:   var(--color-tool-danger);
-    --tweaker-contrast-pass-color:  var(--color-tool-success);
-    --tweaker-contrast-fail-color:  var(--color-tool-danger);
-    --tweaker-contrast-fail-bg:     var(--color-tool-danger-soft);
-    --tweaker-toggle-bg:            var(--color-tool-bg);
-    --tweaker-toggle-color:         var(--color-tool-text);
-    --tweaker-toggle-border-color:  var(--color-tool-border);
-    --tweaker-toggle-hover-bg:      var(--color-tool-accent);
-    --tweaker-toggle-hover-color:   var(--color-tool-accent-text);
-    --tweaker-toggle-shadow:        var(--color-tool-shadow);
-}
-

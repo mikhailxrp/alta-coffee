@@ -1,2 +1,3 @@
 # Playwright MCP: screenshots, snapshots and console logs
 .playwright-mcp/
+.osp

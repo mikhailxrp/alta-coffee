@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * Сборщик CSS и JS ассетов проекта в assets/build/.
- * Поддерживает запуск из CLI и подключение через require_once из bin/build-dist.php.
+ * Запускается из CLI: php bin/build-assets.php.
  */
 
 /**
