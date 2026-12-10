@@ -306,6 +306,8 @@
     --notify-error-bg:          var(--color-danger-soft);
     --notify-error-color:       var(--color-danger);
     --notify-error-border-color: var(--color-danger);
+    --notify-close-hover-bg:           var(--color-bg-surface);
+    --notify-close-hover-border-color: var(--color-border-strong);
 }
 
 /* --------------------------------------------------------------------------

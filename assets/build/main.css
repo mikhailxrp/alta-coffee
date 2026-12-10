@@ -261,6 +261,8 @@
     --notify-error-bg:          var(--color-danger-soft);
     --notify-error-color:       var(--color-danger);
     --notify-error-border-color: var(--color-danger);
+    --notify-close-hover-bg:           var(--color-bg-surface);
+    --notify-close-hover-border-color: var(--color-border-strong);
 }
 
 :root {
@@ -1432,6 +1434,51 @@ h3 {
     background-color: var(--notify-error-bg);
     color: var(--notify-error-color);
     border-color: var(--notify-error-border-color);
+}
+
+.notify--dismissible {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+    transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.notify--dismissible.is-closing {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+}
+
+.notify__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.notify__close {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    margin: -0.25rem -0.35rem -0.25rem 0;
+    padding: 0;
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+    color: currentColor;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.notify__close:hover {
+    background-color: var(--notify-close-hover-bg);
+    border-color: var(--notify-close-hover-border-color);
+}
+
+.notify__close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 
 .site-header {
