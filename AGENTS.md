@@ -17,12 +17,14 @@
 
 ### Текущее состояние
 
-- **Готово (фаза 1):** статический прототип лендинга — [index.html](index.html), [404.html](404.html),
+- **Готово (фаза 1):** прототип лендинга, перенесённый на PHP в фазе 2,
   стили в `assets/css/`, ES-модули в `assets/js/`, сборка бандлов `bin/build-assets.php`.
   Формы проверяются только в браузере и никуда не отправляются.
 - **В работе (фаза 2):** серверная часть на PHP + SQLite и админ-панель лендинга.
-  Серверного кода (`index.php`, `app/`, `templates/`, `config/`) и БД пока нет — их создаём
-  по [docs/specs/php.md](docs/specs/php.md). Требования к заявкам и бэклог админки —
+  Готов каркас этапа 1: `index.php`, `server/app/`, `server/templates/`, `server/config/`;
+  лендинг и 404 собираются из `.tpl`, данные пока статичны, БД и админки ещё нет.
+  План — [current-task.md](current-task.md), правила PHP — [docs/specs/php.md](docs/specs/php.md).
+  Требования к заявкам и бэклог админки —
   в [docs/product/logic/order-pickup.md](docs/product/logic/order-pickup.md).
 - Порядок выгрузки на хостинг пересматривается вместе с серверной частью
   ([docs/specs/deploy.md](docs/specs/deploy.md)).
@@ -203,7 +205,7 @@
 
 - `bin/build-assets.php` собирает `assets/css/main.css` и `assets/js/main.js` в `assets/build/`.
 - `asset('assets/css/main.css')` / `asset('assets/js/main.js')` отдают билд с хэшем `?v=`
-  (хелпер появится вместе с серверной частью; статический `index.html` пока подключает исходники).
+  через хелпер `server/app/helpers/html.php`; шаблоны подключают только собранные ассеты.
 - Правила публикации (`.htaccess`, кеш, графика, SEO-файлы) — [docs/specs/deploy.md](docs/specs/deploy.md).
   Сборщика дистрибутива и папки `dist/` больше нет.
 - `assets/build/` руками **никогда** не правится. Билд `assets/build/` хранится в git:
@@ -232,6 +234,7 @@
 | Документ | Что описывает |
 |----------|---------------|
 | [assets-build.md](docs/modules/assets-build.md) | Сборка CSS/JS бандлов (`bin/build-assets.php`) |
+| [server.md](docs/modules/server.md) | Каркас PHP, роутинг, шаблоны, сессии и проверки этапа 1 |
 | [order-pickup.md](docs/modules/order-pickup.md) | Выбор даты и времени получения заказа в модалке `#order-modal` |
 | [show-more.md](docs/modules/show-more.md) | Раскрытие и сворачивание списка товаров |
 

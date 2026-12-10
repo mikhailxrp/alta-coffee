@@ -1,0 +1,44 @@
+<?php
+
+declare(strict_types=1);
+
+define('APP_CONFIG', require dirname(__DIR__) . '/config/app.php');
+
+date_default_timezone_set(APP_CONFIG['timezone']);
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+
+$logDirectory = dirname(APP_CONFIG['log_path']);
+if (!is_dir($logDirectory)) {
+    mkdir($logDirectory, 0775, true);
+}
+ini_set('error_log', APP_CONFIG['log_path']);
+
+require_once __DIR__ . '/core/view.php';
+require_once __DIR__ . '/helpers/html.php';
+require_once __DIR__ . '/helpers/response.php';
+
+set_error_handler(static function (int $severity, string $message, string $file, int $line): bool {
+    if (!(error_reporting() & $severity)) {
+        return false;
+    }
+
+    throw new ErrorException($message, 0, $severity, $file, $line);
+});
+
+set_exception_handler(static function (Throwable $exception): void {
+    error_log((string) $exception);
+    http_response_code(500);
+    header('Content-Type: text/html; charset=utf-8');
+    echo renderTemplate('pages/error', [
+        'status' => 500,
+        'title' => 'Не удалось открыть страницу',
+        'message' => 'Попробуй обновить страницу позже.',
+    ]);
+});
+
+require_once __DIR__ . '/core/session.php';
+require_once __DIR__ . '/helpers/csrf.php';
+require_once __DIR__ . '/core/router.php';
+require_once __DIR__ . '/controllers/landing-controller.php';
+require_once __DIR__ . '/core/app.php';

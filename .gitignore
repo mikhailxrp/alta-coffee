@@ -1,3 +1,7 @@
 # Playwright MCP: screenshots, snapshots and console logs
 .playwright-mcp/
 .osp
+server/storage/*
+!server/storage/.gitkeep
+uploads/*
+!uploads/.gitkeep

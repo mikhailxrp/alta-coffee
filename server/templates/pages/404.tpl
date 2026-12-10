@@ -12,8 +12,8 @@
 		<title>Страница не найдена (404) — Альта-Кофе</title>
 		<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
-		<link rel="stylesheet" href="/assets/css/main.css" />
-		<script type="module" src="/assets/js/main.js"></script>
+		<link rel="stylesheet" href="<?= e(asset('assets/css/main.css')) ?>" />
+		<script type="module" src="<?= e(asset('assets/js/main.js')) ?>"></script>
 	</head>
 	<body id="top">
 		<a class="skip-link" href="#main">Перейти к основному содержимому</a>
