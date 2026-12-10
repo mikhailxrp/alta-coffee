@@ -356,6 +356,11 @@
 }
 
 :root {
+    --admin-mail-preview-bg:           var(--color-bg-page);
+    --admin-mail-preview-border-color: var(--color-border);
+}
+
+:root {
     --content-editor-outline-color:          var(--color-info);
     --content-editor-hover-outline-color:    var(--color-info);
     --content-editor-active-outline-color:   var(--color-accent);
@@ -1712,6 +1717,21 @@ h3 {
 .admin-live-status--error {
     color: var(--admin-live-status-error-color);
     font-weight: var(--font-weight-ui);
+}
+
+.admin-mail-preview {
+    align-items: center;
+}
+
+.admin-mail-preview__frame {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    min-height: 34rem;
+    margin-inline: auto;
+    border: var(--border-width) solid var(--admin-mail-preview-border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--admin-mail-preview-bg);
 }
 
 .sr-only {

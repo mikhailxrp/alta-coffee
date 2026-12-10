@@ -1,0 +1,14 @@
+.admin-mail-preview {
+    align-items: center;
+}
+
+.admin-mail-preview__frame {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    min-height: 34rem;
+    margin-inline: auto;
+    border: var(--border-width) solid var(--admin-mail-preview-border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--admin-mail-preview-bg);
+}

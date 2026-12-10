@@ -32,6 +32,7 @@ function getAdminNavigationItems(): array
         ['key' => 'orders', 'label' => 'Заказы', 'href' => '/admin/orders'],
         ['key' => 'questions', 'label' => 'Вопросы', 'href' => '/admin/questions'],
         ['key' => 'subscribers', 'label' => 'Подписчики', 'href' => '/admin/subscribers'],
+        ['key' => 'mail-templates', 'label' => 'Шаблоны писем', 'href' => '/admin/mail-templates'],
         ['key' => 'products', 'label' => 'Товары', 'href' => '/admin/products'],
         ['key' => 'faq', 'label' => 'FAQ', 'href' => '/admin/faq'],
         ['key' => 'reviews', 'label' => 'Отзывы', 'href' => '/admin/reviews'],

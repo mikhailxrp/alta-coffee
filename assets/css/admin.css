@@ -17,6 +17,7 @@
 @import url('./admin/admin-table.css');
 @import url('./admin/admin-toolbar.css');
 @import url('./admin/admin-live-status.css');
+@import url('./admin/admin-mail-preview.css');
 
 /* Utils */
 @import url('./utils/sr-only.css');
