@@ -306,6 +306,7 @@
     --admin-card-border-color:         var(--color-border);
     --admin-card-shadow:               var(--shadow-sm);
     --admin-card-preview-bg:           var(--color-bg-surface-subtle);
+    --admin-card-metric-updated-bg:    var(--color-brand-green-soft);
 }
 
 :root {
@@ -328,11 +329,17 @@
     --admin-table-sort-handle-hover-bg:  var(--color-bg-surface-hover);
     --admin-table-drag-bg:               var(--color-bg-surface);
     --admin-table-drag-shadow:           var(--shadow-md);
+    --admin-table-row-new-bg:            var(--color-brand-green-soft);
 }
 
 :root {
     --admin-toolbar-color:             var(--color-text-primary);
     --admin-toolbar-muted-color:       var(--color-text-secondary);
+}
+
+:root {
+    --admin-live-status-color:         var(--color-text-secondary);
+    --admin-live-status-error-color:   var(--color-danger);
 }
 
 *,
@@ -1150,6 +1157,10 @@ h3 {
     box-shadow: var(--admin-card-shadow);
 }
 
+.admin-card[hidden] {
+    display: none;
+}
+
 @media (min-width: 36em) {
     .admin-card {
         padding: var(--space-6);
@@ -1196,10 +1207,20 @@ h3 {
 }
 
 .admin-card__metric {
+    display: inline-block;
+    width: fit-content;
+    padding-inline: var(--space-1);
+    margin-inline: calc(var(--space-1) * -1);
+    border-radius: var(--radius-sm);
     font-size: var(--font-size-h2);
     font-weight: var(--font-weight-heading);
     line-height: var(--line-height-tight);
     letter-spacing: var(--letter-spacing-heading);
+    transition: background-color var(--transition-base);
+}
+
+.admin-card__metric.is-updated {
+    background-color: var(--admin-card-metric-updated-bg);
 }
 
 .admin-card--fieldset {
@@ -1276,6 +1297,10 @@ h3 {
     background-color: var(--admin-table-bg);
 }
 
+.admin-table__wrap[hidden] {
+    display: none;
+}
+
 .admin-table {
     width: 100%;
     border-collapse: collapse;
@@ -1313,6 +1338,14 @@ h3 {
 
 .admin-table__row:hover {
     background-color: var(--admin-table-row-hover-bg);
+}
+
+.admin-table__row .admin-table__cell {
+    transition: background-color var(--transition-base);
+}
+
+.admin-table__row.is-new .admin-table__cell {
+    background-color: var(--admin-table-row-new-bg);
 }
 
 .admin-table__row:last-child .admin-table__cell {
@@ -1601,6 +1634,17 @@ h3 {
         grid-template-columns: repeat(2, minmax(0, 14rem)) auto;
         align-items: end;
     }
+}
+
+.admin-live-status {
+    margin-top: var(--space-1);
+    font-size: var(--font-size-xs);
+    color: var(--admin-live-status-color);
+}
+
+.admin-live-status--error {
+    color: var(--admin-live-status-error-color);
+    font-weight: var(--font-weight-ui);
 }
 
 .sr-only {

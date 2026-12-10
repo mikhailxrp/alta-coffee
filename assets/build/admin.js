@@ -67,6 +67,405 @@ __modules['modules/admin-confirm.js'] = (() => {
     return __exports;
 })();
 
+// Module: assets/js/modules/admin-live-poll.js
+
+__modules['modules/admin-live-poll.js'] = (() => {
+    const __exports = Object.create(null);
+    const MAX_BACKOFF_MS = 60000;
+    const UNAUTHORIZED_FALLBACK_MESSAGE = 'Сессия истекла. Обнови страницу и войди снова.';
+
+    function createLivePoller({ url, interval, onData, onError }) {
+        let currentDelay = interval;
+        let timerId = null;
+        let controller = null;
+        let inFlight = false;
+        let stopped = false;
+
+        const cancelPending = () => {
+            if (timerId !== null) {
+                window.clearTimeout(timerId);
+                timerId = null;
+            }
+            if (controller !== null) {
+                controller.abort();
+                controller = null;
+            }
+        };
+
+        const scheduleNext = (delay) => {
+            if (stopped || document.visibilityState !== 'visible') return;
+            if (timerId !== null) {
+                window.clearTimeout(timerId);
+            }
+            timerId = window.setTimeout(() => {
+                timerId = null;
+                poll();
+            }, delay);
+        };
+
+        const stop = () => {
+            stopped = true;
+            cancelPending();
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
+            window.removeEventListener('pagehide', handlePageHide);
+        };
+
+        async function poll() {
+            if (stopped || document.visibilityState !== 'visible' || inFlight) return;
+
+            cancelPending();
+            const requestController = new AbortController();
+            controller = requestController;
+            inFlight = true;
+
+            try {
+                const response = await fetch(url + window.location.search, {
+                    headers: { Accept: 'application/json' },
+                    signal: requestController.signal,
+                });
+
+                if (response.status === 401) {
+                    const message = await extractErrorMessage(response);
+                    stop();
+                    onError({ unauthorized: true, message });
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(`Live request failed with status ${response.status}`);
+                }
+
+                const contentType = response.headers.get('content-type') || '';
+                if (!contentType.includes('application/json')) {
+                    throw new Error('Unexpected live response content type');
+                }
+
+                const result = await response.json();
+                if (!result || result.success !== true || typeof result.data !== 'object' || result.data === null) {
+                    throw new Error('Invalid live response payload');
+                }
+
+                currentDelay = interval;
+                onData(result.data);
+            } catch (error) {
+                if (error?.name === 'AbortError') return;
+
+                console.error('Admin live poll failed:', error);
+                currentDelay = Math.min(currentDelay * 2, MAX_BACKOFF_MS);
+                onError({
+                    unauthorized: false,
+                    retrySeconds: Math.round(currentDelay / 1000),
+                });
+            } finally {
+                inFlight = false;
+                if (controller === requestController) {
+                    controller = null;
+                }
+                if (!stopped && document.visibilityState === 'visible') {
+                    scheduleNext(currentDelay);
+                }
+            }
+        }
+
+        function handleVisibilityChange() {
+            if (stopped) return;
+
+            if (document.visibilityState === 'hidden') {
+                cancelPending();
+                return;
+            }
+
+            if (document.visibilityState === 'visible') {
+                cancelPending();
+                poll();
+            }
+        }
+
+        function handlePageHide() {
+            cancelPending();
+        }
+
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+        window.addEventListener('pagehide', handlePageHide);
+
+        if (document.visibilityState === 'visible') {
+            scheduleNext(currentDelay);
+        }
+
+        return { stop };
+    }
+
+    async function extractErrorMessage(response) {
+        try {
+            const result = await response.json();
+            const formError = result?.errors?.form;
+            if (typeof formError === 'string' && formError.trim() !== '') {
+                return formError.trim();
+            }
+        } catch {
+            // Если тело ответа 401 не является JSON, используем запасное сообщение.
+        }
+
+        return UNAUTHORIZED_FALLBACK_MESSAGE;
+    }
+    __exports.createLivePoller = createLivePoller;
+    return __exports;
+})();
+
+// Module: assets/js/modules/admin-live-dashboard.js
+
+__modules['modules/admin-live-dashboard.js'] = (() => {
+    const __exports = Object.create(null);
+    const { createLivePoller } = __modules['modules/admin-live-poll.js'];
+
+    const METRIC_HIGHLIGHT_MS = 2000;
+    const STATUS_ACTIVE_TEXT = 'Обновляется автоматически';
+
+    function initAdminLiveDashboard() {
+        const section = document.querySelector('[data-live-dashboard]');
+        if (!(section instanceof HTMLElement)) return;
+
+        const url = section.dataset.liveUrl;
+        const interval = Number(section.dataset.liveInterval);
+        if (!url || !Number.isFinite(interval) || interval <= 0) return;
+
+        const statusElement = section.querySelector('[data-live-status]');
+        const todayElement = section.querySelector('[data-live-today]');
+        const metricElements = [...section.querySelectorAll('[data-live-metric]')];
+        const highlightTimers = new Map();
+
+        createLivePoller({
+            url,
+            interval,
+            onData: (data) => {
+                setStatusOk(statusElement);
+
+                if (todayElement instanceof HTMLElement && typeof data.todayLabel === 'string') {
+                    if (todayElement.textContent !== data.todayLabel) {
+                        todayElement.textContent = data.todayLabel;
+                    }
+                }
+
+                metricElements.forEach((element) => {
+                    const metricKey = element.dataset.liveMetric;
+                    if (!metricKey || !Object.hasOwn(data, metricKey)) return;
+
+                    const nextValue = String(data[metricKey]);
+                    if (element.textContent.trim() === nextValue) return;
+
+                    element.textContent = nextValue;
+                    highlightMetric(element, highlightTimers);
+                });
+            },
+            onError: (info) => {
+                setStatusError(statusElement, info);
+            },
+        });
+    }
+
+    function highlightMetric(element, timers) {
+        const previousTimer = timers.get(element);
+        if (previousTimer !== undefined) {
+            window.clearTimeout(previousTimer);
+        }
+
+        element.classList.add('is-updated');
+        const timerId = window.setTimeout(() => {
+            element.classList.remove('is-updated');
+            timers.delete(element);
+        }, METRIC_HIGHLIGHT_MS);
+        timers.set(element, timerId);
+    }
+
+    function setStatusOk(statusElement) {
+        if (!(statusElement instanceof HTMLElement)) return;
+        statusElement.textContent = STATUS_ACTIVE_TEXT;
+        statusElement.classList.remove('admin-live-status--error');
+    }
+
+    function setStatusError(statusElement, info) {
+        if (!(statusElement instanceof HTMLElement)) return;
+        statusElement.classList.add('admin-live-status--error');
+        statusElement.textContent = info.unauthorized
+            ? info.message
+            : `Нет связи с сервером. Повторим через ${info.retrySeconds} с`;
+    }
+    __exports.initAdminLiveDashboard = initAdminLiveDashboard;
+    return __exports;
+})();
+
+// Module: assets/js/modules/admin-live-orders.js
+
+__modules['modules/admin-live-orders.js'] = (() => {
+    const __exports = Object.create(null);
+    const { createLivePoller } = __modules['modules/admin-live-poll.js'];
+
+    const NEW_ROW_HIGHLIGHT_MS = 4000;
+    const STATUS_ACTIVE_TEXT = 'Обновляется автоматически';
+    const ORDER_TEXT_FIELDS = [
+        'pickupTimeLabel',
+        'pickupDateLabel',
+        'itemTitle',
+        'formattedPrice',
+        'categoryLabel',
+        'name',
+        'phone',
+        'note',
+    ];
+
+    function initAdminLiveOrders() {
+        const section = document.querySelector('[data-live-orders]');
+        if (!(section instanceof HTMLElement)) return;
+
+        const url = section.dataset.liveUrl;
+        const interval = Number(section.dataset.liveInterval);
+        if (!url || !Number.isFinite(interval) || interval <= 0) return;
+
+        const tbody = section.querySelector('[data-live-rows]');
+        const template = section.querySelector('[data-live-row-template]');
+        const tableWrap = section.querySelector('[data-live-table-wrap]');
+        const emptyCard = section.querySelector('[data-live-empty]');
+        const countElement = section.querySelector('[data-live-count]');
+        const statusElement = section.querySelector('[data-live-status]');
+        const announceElement = section.querySelector('[data-live-announce]');
+
+        if (
+            !(tbody instanceof HTMLTableSectionElement)
+            || !(template instanceof HTMLTemplateElement)
+            || !(tableWrap instanceof HTMLElement)
+            || !(emptyCard instanceof HTMLElement)
+        ) {
+            return;
+        }
+
+        createLivePoller({
+            url,
+            interval,
+            onData: (data) => {
+                setStatusOk(statusElement);
+
+                if (typeof data.signature !== 'string' || !Array.isArray(data.orders)) return;
+                if (data.signature === tbody.dataset.liveSignature) return;
+                if (isAdminEditingTable(tbody)) return;
+
+                const previousIds = new Set(
+                    [...tbody.querySelectorAll('tr[data-order-id]')].map((row) => row.dataset.orderId),
+                );
+
+                const rows = [];
+                const newRows = [];
+
+                data.orders.forEach((order) => {
+                    const row = buildOrderRow(template, order);
+                    if (!row) return;
+
+                    if (!previousIds.has(String(order.id))) {
+                        row.classList.add('is-new');
+                        newRows.push(row);
+                    }
+
+                    rows.push(row);
+                });
+
+                tbody.replaceChildren(...rows);
+                tbody.dataset.liveSignature = data.signature;
+
+                if (countElement instanceof HTMLElement) {
+                    countElement.textContent = String(data.count ?? rows.length);
+                }
+
+                const isEmpty = rows.length === 0;
+                emptyCard.hidden = !isEmpty;
+                tableWrap.hidden = isEmpty;
+
+                if (newRows.length > 0) {
+                    window.setTimeout(() => {
+                        newRows.forEach((row) => row.classList.remove('is-new'));
+                    }, NEW_ROW_HIGHLIGHT_MS);
+
+                    if (announceElement instanceof HTMLElement) {
+                        announceElement.textContent = `Новых заказов: ${newRows.length}`;
+                    }
+                }
+            },
+            onError: (info) => {
+                setStatusError(statusElement, info);
+            },
+        });
+    }
+
+    function isAdminEditingTable(tbody) {
+        if (document.activeElement instanceof Node && tbody.contains(document.activeElement)) {
+            return true;
+        }
+
+        const selects = tbody.querySelectorAll('[data-order-status-select]');
+        return [...selects].some(
+            (select) => select instanceof HTMLSelectElement && select.value !== select.dataset.initialStatus,
+        );
+    }
+
+    function buildOrderRow(template, order) {
+        const prototypeRow = template.content.firstElementChild;
+        if (!(prototypeRow instanceof HTMLTableRowElement)) return null;
+
+        const row = prototypeRow.cloneNode(true);
+        const idText = String(order.id);
+        row.dataset.orderId = idText;
+
+        ORDER_TEXT_FIELDS.forEach((fieldName) => {
+            const element = row.querySelector(`[data-field="${fieldName}"]`);
+            if (!(element instanceof HTMLElement)) return;
+
+            const rawValue = typeof order[fieldName] === 'string' ? order[fieldName] : '';
+            element.textContent = fieldName === 'note' ? (rawValue !== '' ? rawValue : '—') : rawValue;
+        });
+
+        const phoneLink = row.querySelector('[data-field-href="phoneHref"]');
+        if (phoneLink instanceof HTMLAnchorElement && typeof order.phoneHref === 'string') {
+            phoneLink.href = order.phoneHref;
+        }
+
+        const form = row.querySelector('[data-order-status-form]');
+        if (form instanceof HTMLFormElement) {
+            form.action = `/admin/orders/${idText}/status`;
+        }
+
+        const controlId = `order-status-${idText}`;
+        const label = row.querySelector('[data-order-status-label]');
+        if (label instanceof HTMLLabelElement) {
+            label.htmlFor = controlId;
+            label.textContent = `Статус заказа №${idText}`;
+        }
+
+        const select = row.querySelector('[data-order-status-select]');
+        if (select instanceof HTMLSelectElement) {
+            const statusValue = typeof order.status === 'string' ? order.status : 'new';
+            select.id = controlId;
+            select.dataset.initialStatus = statusValue;
+            select.value = statusValue;
+        }
+
+        return row;
+    }
+
+    function setStatusOk(statusElement) {
+        if (!(statusElement instanceof HTMLElement)) return;
+        statusElement.textContent = STATUS_ACTIVE_TEXT;
+        statusElement.classList.remove('admin-live-status--error');
+    }
+
+    function setStatusError(statusElement, info) {
+        if (!(statusElement instanceof HTMLElement)) return;
+        statusElement.classList.add('admin-live-status--error');
+        statusElement.textContent = info.unauthorized
+            ? info.message
+            : `Нет связи с сервером. Повторим через ${info.retrySeconds} с`;
+    }
+    __exports.initAdminLiveOrders = initAdminLiveOrders;
+    return __exports;
+})();
+
 // Module: assets/js/modules/admin-sort-drag.js
 
 __modules['modules/admin-sort-drag.js'] = (() => {
@@ -431,10 +830,14 @@ __modules['modules/admin-sort.js'] = (() => {
 
 (() => {
     const { initAdminConfirm } = __modules['modules/admin-confirm.js'];
+    const { initAdminLiveDashboard } = __modules['modules/admin-live-dashboard.js'];
+    const { initAdminLiveOrders } = __modules['modules/admin-live-orders.js'];
     const { initAdminSort } = __modules['modules/admin-sort.js'];
 
     document.addEventListener('DOMContentLoaded', () => {
         initAdminConfirm();
         initAdminSort();
+        initAdminLiveDashboard();
+        initAdminLiveOrders();
     });
 })();

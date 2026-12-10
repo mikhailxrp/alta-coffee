@@ -9,6 +9,10 @@
     box-shadow: var(--admin-card-shadow);
 }
 
+.admin-card[hidden] {
+    display: none;
+}
+
 @media (min-width: 36em) {
     .admin-card {
         padding: var(--space-6);
@@ -55,10 +59,20 @@
 }
 
 .admin-card__metric {
+    display: inline-block;
+    width: fit-content;
+    padding-inline: var(--space-1);
+    margin-inline: calc(var(--space-1) * -1);
+    border-radius: var(--radius-sm);
     font-size: var(--font-size-h2);
     font-weight: var(--font-weight-heading);
     line-height: var(--line-height-tight);
     letter-spacing: var(--letter-spacing-heading);
+    transition: background-color var(--transition-base);
+}
+
+.admin-card__metric.is-updated {
+    background-color: var(--admin-card-metric-updated-bg);
 }
 
 .admin-card--fieldset {

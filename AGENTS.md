@@ -247,6 +247,7 @@
 | [order-pickup.md](docs/modules/order-pickup.md) | Выбор даты и времени получения заказа в модалке `#order-modal` |
 | [show-more.md](docs/modules/show-more.md) | Раскрытие и сворачивание списка товаров |
 | [admin-sort.md](docs/modules/admin-sort.md) | Перетаскивание строк админки, мобильные кнопки и сохранение порядка |
+| [admin-live.md](docs/modules/admin-live.md) | Автообновление сводки и списка заказов в админке через опрос `fetch` |
 
 ### Интеграции (`docs/integrations/`)
 

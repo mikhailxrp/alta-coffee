@@ -17,7 +17,10 @@ function getAdminDashboardStats(): array
 
 function showAdminDashboard(): void
 {
-    renderAdminLayout('admin/dashboard', getAdminDashboardStats(), 'Сводка — Админка Альта-Кофе', 'dashboard');
+    $data = getAdminDashboardStats();
+    $data['liveIntervalMs'] = (int) APP_CONFIG['admin_live_poll_seconds'] * 1000;
+
+    renderAdminLayout('admin/dashboard', $data, 'Сводка — Админка Альта-Кофе', 'dashboard');
 }
 
 function getAdminDashboardLiveData(): void

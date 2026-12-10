@@ -369,6 +369,7 @@
     --admin-card-border-color:         var(--color-border);
     --admin-card-shadow:               var(--shadow-sm);
     --admin-card-preview-bg:           var(--color-bg-surface-subtle);
+    --admin-card-metric-updated-bg:    var(--color-brand-green-soft);
 }
 
 /* --------------------------------------------------------------------------
@@ -394,6 +395,7 @@
     --admin-table-sort-handle-hover-bg:  var(--color-bg-surface-hover);
     --admin-table-drag-bg:               var(--color-bg-surface);
     --admin-table-drag-shadow:           var(--shadow-md);
+    --admin-table-row-new-bg:            var(--color-brand-green-soft);
 }
 
 /* --------------------------------------------------------------------------
@@ -402,4 +404,12 @@
 :root {
     --admin-toolbar-color:             var(--color-text-primary);
     --admin-toolbar-muted-color:       var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   admin-live-status
+-------------------------------------------------------------------------- */
+:root {
+    --admin-live-status-color:         var(--color-text-secondary);
+    --admin-live-status-error-color:   var(--color-danger);
 }

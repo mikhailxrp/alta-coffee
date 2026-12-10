@@ -67,6 +67,7 @@ function showAdminOrders(): void
 {
     $viewData = getAdminOrdersViewData($_GET);
     $viewData['csrfToken'] = getCsrfToken();
+    $viewData['liveIntervalMs'] = (int) APP_CONFIG['admin_live_poll_seconds'] * 1000;
 
     renderAdminLayout('admin/orders/index', $viewData, 'Заказы — Админка Альта-Кофе', 'orders');
 }

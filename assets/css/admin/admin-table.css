@@ -6,6 +6,10 @@
     background-color: var(--admin-table-bg);
 }
 
+.admin-table__wrap[hidden] {
+    display: none;
+}
+
 .admin-table {
     width: 100%;
     border-collapse: collapse;
@@ -43,6 +47,14 @@
 
 .admin-table__row:hover {
     background-color: var(--admin-table-row-hover-bg);
+}
+
+.admin-table__row .admin-table__cell {
+    transition: background-color var(--transition-base);
+}
+
+.admin-table__row.is-new .admin-table__cell {
+    background-color: var(--admin-table-row-new-bg);
 }
 
 .admin-table__row:last-child .admin-table__cell {

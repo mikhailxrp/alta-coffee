@@ -1,9 +1,18 @@
-<section class="admin-section" aria-labelledby="orders-admin-title">
+<section
+	class="admin-section"
+	aria-labelledby="orders-admin-title"
+	data-live-orders
+	data-live-url="/admin/live/orders"
+	data-live-interval="<?= e((string) $liveIntervalMs) ?>"
+>
 	<div class="admin-toolbar">
 		<div>
 			<h1 class="admin-toolbar__title" id="orders-admin-title">Заказы</h1>
 			<p class="admin-toolbar__subtitle">
 				<?= $onlyUpcoming ? 'Все предстоящие заказы (сортировка по времени получения).' : 'Заказы на выбранную дату (сортировка по времени получения).' ?>
+			</p>
+			<p class="admin-live-status" data-live-status aria-live="polite">
+				Обновляется автоматически
 			</p>
 		</div>
 		<div class="admin-toolbar__actions">
@@ -52,15 +61,16 @@
 		</div>
 	</form>
 
-<?php if ($orders === []): ?>
-	<div class="admin-card">
+	<p class="sr-only" data-live-announce aria-live="polite"></p>
+
+	<div class="admin-card" data-live-empty<?= $orders !== [] ? ' hidden' : '' ?>>
 		<p class="admin-card__label">По выбранному фильтру заказов нет.</p>
 	</div>
-<?php else: ?>
-	<div class="admin-table__wrap">
+
+	<div class="admin-table__wrap" data-live-table-wrap<?= $orders === [] ? ' hidden' : '' ?>>
 		<table class="admin-table">
 			<caption class="admin-table__caption">
-				Найдено заказов: <?= e((string) count($orders)) ?>
+				Найдено заказов: <span data-live-count><?= e((string) $count) ?></span>
 			</caption>
 			<thead class="admin-table__head">
 				<tr>
@@ -72,7 +82,7 @@
 					<th class="admin-table__cell admin-table__cell--head" scope="col">Статус</th>
 				</tr>
 			</thead>
-			<tbody>
+			<tbody data-live-rows data-live-signature="<?= e($signature) ?>">
 <?php foreach ($orders as $order): ?>
 				<?= renderTemplate('components/admin-order-row', [
 					'order' => $order,
@@ -85,5 +95,26 @@
 			</tbody>
 		</table>
 	</div>
-<?php endif; ?>
+
+	<template data-live-row-template>
+		<?= renderTemplate('components/admin-order-row', [
+			'order' => [
+				'id' => 0,
+				'status' => 'new',
+				'pickupTimeLabel' => '',
+				'pickupDateLabel' => '',
+				'itemTitle' => '',
+				'formattedPrice' => '',
+				'categoryLabel' => '',
+				'name' => '',
+				'phone' => '',
+				'phoneHref' => '',
+				'note' => '',
+			],
+			'statusLabels' => $statusLabels,
+			'csrfToken' => $csrfToken,
+			'returnDate' => $returnDate,
+			'statusFilter' => $statusFilter,
+		]) ?>
+	</template>
 </section>

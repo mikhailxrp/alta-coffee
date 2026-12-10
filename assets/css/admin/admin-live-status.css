@@ -1,0 +1,10 @@
+.admin-live-status {
+    margin-top: var(--space-1);
+    font-size: var(--font-size-xs);
+    color: var(--admin-live-status-color);
+}
+
+.admin-live-status--error {
+    color: var(--admin-live-status-error-color);
+    font-weight: var(--font-weight-ui);
+}
