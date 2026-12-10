@@ -5,26 +5,22 @@
 						<p class="hero__eyebrow">
 							Альта-Кофе · кофейня <?= e($settings['address_area']) ?>
 						</p>
-						<h1 class="hero__title" id="hero-title">
-							Кофе, к которому
-							<br />
-							хочется вернуться.
+						<h1 class="hero__title" id="hero-title"<?= getContentBlock($contentBlocks, 'hero.title')['attributes'] ?>>
+							<?= getContentBlock($contentBlocks, 'hero.title')['html'] ?>
 						</h1>
-						<p class="hero__lead">
-							Обжариваем зерно каждую неделю и помогаем найти свой вкус: от мягкого
-							шоколадно-орехового до яркого ягодного. Выпей чашку у нас или забери
-							свежее зерно с помолом для дома.
+						<p class="hero__lead"<?= getContentBlock($contentBlocks, 'hero.lead')['attributes'] ?>>
+							<?= getContentBlock($contentBlocks, 'hero.lead')['html'] ?>
 						</p>
 						<div class="hero__actions">
-							<a class="btn btn--primary" href="#hits">Выбрать кофе</a>
-							<a class="btn btn--link" href="#first-cup">
-								Получить скидку на первый кофе
+							<a class="btn btn--primary" href="#hits"<?= getContentBlock($contentBlocks, 'hero.cta_primary')['attributes'] ?>><?= getContentBlock($contentBlocks, 'hero.cta_primary')['html'] ?></a>
+							<a class="btn btn--link" href="#first-cup"<?= getContentBlock($contentBlocks, 'hero.cta_secondary')['attributes'] ?>>
+								<?= getContentBlock($contentBlocks, 'hero.cta_secondary')['html'] ?>
 							</a>
 						</div>
 						<ul class="hero__meta" aria-label="Главные факты о кофейне">
 							<li class="hero__meta-item"><?= e($settings['address_street']) ?></li>
 							<li class="hero__meta-item">Ежедневно <?= e($settings['opens_at']) ?>–<?= e($settings['closes_at']) ?></li>
-							<li class="hero__meta-item">Свежая обжарка каждую неделю</li>
+							<li class="hero__meta-item"<?= getContentBlock($contentBlocks, 'hero.meta_roast')['attributes'] ?>><?= getContentBlock($contentBlocks, 'hero.meta_roast')['html'] ?></li>
 						</ul>
 					</div>
 

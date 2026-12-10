@@ -2,12 +2,80 @@
 
 declare(strict_types=1);
 
-function getLandingData(): array
+function getContentBlockRegistry(): array
+{
+    static $registry = null;
+    if ($registry === null) {
+        $registry = require dirname(__DIR__, 2) . '/config/content-blocks.php';
+    }
+
+    return $registry;
+}
+
+/**
+ * Готовит HTML и атрибуты редактирования для статических текстов лендинга.
+ *
+ * @return array<string, array{html: string, attributes: string}>
+ */
+function prepareContentBlocks(bool $isEditMode): array
+{
+    $registry = getContentBlockRegistry();
+    $overrides = getContentBlockOverrides();
+    $blocks = [];
+
+    foreach ($registry as $key => $meta) {
+        $default = (string) $meta['default'];
+        $value = array_key_exists($key, $overrides) ? $overrides[$key] : $default;
+        $isMultiline = (bool) $meta['multiline'];
+
+        $html = e($value);
+        if ($isMultiline) {
+            $html = str_replace("\n", "<br />\n", $html);
+        }
+
+        $attributes = '';
+        if ($isEditMode) {
+            $encodedDefault = str_replace("\n", '&#10;', e($default));
+            $attributes = ' data-content-key="' . e($key) . '"'
+                . ' data-content-kind="' . e((string) $meta['kind']) . '"'
+                . ' data-content-multiline="' . ($isMultiline ? 'true' : 'false') . '"'
+                . ' data-content-max="' . e((string) $meta['max_length']) . '"'
+                . ' data-content-label="' . e((string) $meta['label']) . '"'
+                . ' data-content-default="' . $encodedDefault . '"'
+                . ' tabindex="0"';
+        }
+
+        $blocks[$key] = [
+            'html' => $html,
+            'attributes' => $attributes,
+        ];
+    }
+
+    return $blocks;
+}
+
+/**
+ * Возвращает подготовленный блок контента по ключу или бросает исключение, если ключа нет в реестре.
+ *
+ * @param array<string, array{html: string, attributes: string}> $contentBlocks
+ * @return array{html: string, attributes: string}
+ */
+function getContentBlock(array $contentBlocks, string $key): array
+{
+    if (!array_key_exists($key, $contentBlocks)) {
+        throw new InvalidArgumentException('Неизвестный ключ контента: ' . $key);
+    }
+
+    return $contentBlocks[$key];
+}
+
+function getLandingData(bool $isEditMode = false): array
 {
     $settings = getSiteSettings();
     $rawProducts = getPublishedProducts();
     $rawFaqItems = getPublishedFaqItems();
     $rawReviews = getPublishedReviews();
+    $contentBlocks = prepareContentBlocks($isEditMode);
 
     $productsByCategory = prepareProductsByCategory($rawProducts);
     $orderedProducts = array_merge(
@@ -26,6 +94,8 @@ function getLandingData(): array
     );
 
     return [
+        'isEditMode' => $isEditMode,
+        'contentBlocks' => $contentBlocks,
         'settings' => $settings,
         'phoneHref' => formatPhoneHref((string) $settings['phone']),
         'addressNote' => rtrim((string) $settings['address_note'], '.'),

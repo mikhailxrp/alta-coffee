@@ -14,14 +14,13 @@
 								<span class="logo__sub">specialty coffee</span>
 							</span>
 						</a>
-						<p class="site-footer__mission">
-							Альта-Кофе — место, где помогут найти кофе по вкусу: для чашки
-							здесь, по дороге или дома.
+						<p class="site-footer__mission"<?= getContentBlock($contentBlocks, 'footer.mission')['attributes'] ?>>
+							<?= getContentBlock($contentBlocks, 'footer.mission')['html'] ?>
 						</p>
 					</div>
 
 					<div class="site-footer__contacts-block">
-						<h2 class="site-footer__heading">Напиши или позвони</h2>
+						<h2 class="site-footer__heading"<?= getContentBlock($contentBlocks, 'footer.contacts_title')['attributes'] ?>><?= getContentBlock($contentBlocks, 'footer.contacts_title')['html'] ?></h2>
 						<address class="site-footer__contacts">
 							<a
 								class="site-footer__contact-link"
@@ -143,9 +142,9 @@
 						<button
 							class="site-footer__route-link"
 							type="button"
-							data-modal-open="question-modal"
+							data-modal-open="question-modal"<?= getContentBlock($contentBlocks, 'footer.route_link')['attributes'] ?>
 						>
-							Спросить, как нас найти
+							<?= getContentBlock($contentBlocks, 'footer.route_link')['html'] ?>
 							<svg
 								aria-hidden="true"
 								focusable="false"
@@ -165,9 +164,8 @@
 
 					<div class="site-footer__subscribe" id="first-cup">
 						<h2 class="site-footer__heading">Попробуй первый кофе со скидкой <?= e((string) $settings['subscribe_discount_percent']) ?>%</h2>
-						<p class="site-footer__subscribe-note">
-							Оставь почту — пришлём промокод на первую чашку в кофейне. Без
-							спама.
+						<p class="site-footer__subscribe-note"<?= getContentBlock($contentBlocks, 'footer.subscribe_note')['attributes'] ?>>
+							<?= getContentBlock($contentBlocks, 'footer.subscribe_note')['html'] ?>
 						</p>
 						<form
 							class="form form--subscribe"
@@ -198,8 +196,8 @@
 									aria-live="polite"
 								></p>
 							</div>
-							<button class="btn btn--primary" type="submit">
-								Забрать скидку
+							<button class="btn btn--primary" type="submit"<?= getContentBlock($contentBlocks, 'footer.subscribe_button')['attributes'] ?>>
+								<?= getContentBlock($contentBlocks, 'footer.subscribe_button')['html'] ?>
 							</button>
 						</form>
 					</div>
@@ -207,7 +205,7 @@
 
 				<div class="site-footer__bottom">
 					<p class="site-footer__copy">
-						<small>© 2026 Кофейня «Альта-Кофе». Демо-лендинг.</small>
+						<small<?= getContentBlock($contentBlocks, 'footer.copyright')['attributes'] ?>><?= getContentBlock($contentBlocks, 'footer.copyright')['html'] ?></small>
 					</p>
 					<nav class="site-footer__legal" aria-label="Правовая информация">
 						<a class="site-footer__legal-link" href="#top">Наверх</a>

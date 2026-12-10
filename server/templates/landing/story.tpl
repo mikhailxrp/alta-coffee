@@ -14,35 +14,33 @@
 					</div>
 
 					<div class="story__content">
-						<h2 class="section-heading__title" id="story-title">
-							Вкус, который ты выбираешь сам
+						<h2 class="section-heading__title" id="story-title"<?= getContentBlock($contentBlocks, 'story.title')['attributes'] ?>>
+							<?= getContentBlock($contentBlocks, 'story.title')['html'] ?>
 						</h2>
-						<p class="story__text">
-							«Альта» в названии отсылает к высокогорному зерну — началу пути
-							кофе до твоей чашки. А дальше всё просто: мы обжариваем зерно каждую
-							неделю, указываем дату на пачке и помогаем подобрать вкус и помол.
+						<p class="story__text"<?= getContentBlock($contentBlocks, 'story.text')['attributes'] ?>>
+							<?= getContentBlock($contentBlocks, 'story.text')['html'] ?>
 						</p>
 						<ul class="story__facts">
 							<li class="story__fact">
-								<strong>Свежая обжарка каждый вторник</strong>
-								— дата обжарки указана на пачке.
+								<strong<?= getContentBlock($contentBlocks, 'story.fact_roast_title')['attributes'] ?>><?= getContentBlock($contentBlocks, 'story.fact_roast_title')['html'] ?></strong>
+								— <span<?= getContentBlock($contentBlocks, 'story.fact_roast_text')['attributes'] ?>><?= getContentBlock($contentBlocks, 'story.fact_roast_text')['html'] ?></span>
 							</li>
 							<li class="story__fact">
-								<strong>Помол под твой способ</strong>
-								— турка, гейзерка, фильтр, френч-пресс или эспрессо.
+								<strong<?= getContentBlock($contentBlocks, 'story.fact_grind_title')['attributes'] ?>><?= getContentBlock($contentBlocks, 'story.fact_grind_title')['html'] ?></strong>
+								— <span<?= getContentBlock($contentBlocks, 'story.fact_grind_text')['attributes'] ?>><?= getContentBlock($contentBlocks, 'story.fact_grind_text')['html'] ?></span>
 							</li>
 							<li class="story__fact">
-								<strong>Понятный выбор вкуса</strong>
-								— держим мягкие шоколадно-ореховые сорта без резкой кислинки.
+								<strong<?= getContentBlock($contentBlocks, 'story.fact_taste_title')['attributes'] ?>><?= getContentBlock($contentBlocks, 'story.fact_taste_title')['html'] ?></strong>
+								— <span<?= getContentBlock($contentBlocks, 'story.fact_taste_text')['attributes'] ?>><?= getContentBlock($contentBlocks, 'story.fact_taste_text')['html'] ?></span>
 							</li>
 						</ul>
 						<div class="story__actions">
 							<button
 								class="btn btn--primary"
 								type="button"
-								data-modal-open="question-modal"
+								data-modal-open="question-modal"<?= getContentBlock($contentBlocks, 'story.cta')['attributes'] ?>
 							>
-								Помоги выбрать кофе
+								<?= getContentBlock($contentBlocks, 'story.cta')['html'] ?>
 							</button>
 						</div>
 					</div>
