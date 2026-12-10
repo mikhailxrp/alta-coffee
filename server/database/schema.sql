@@ -103,7 +103,99 @@ CREATE TABLE questions (
 );
 
 CREATE TABLE subscribers (
+    id                INTEGER PRIMARY KEY,
+    email             TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    unsubscribe_token TEXT UNIQUE,
+    unsubscribed_at   TEXT,
+    created_at        TEXT NOT NULL
+);
+CREATE UNIQUE INDEX idx_subscribers_unsubscribe_token ON subscribers (unsubscribe_token);
+
+CREATE TABLE schema_migrations (
+    name       TEXT PRIMARY KEY,
+    applied_at TEXT NOT NULL
+);
+
+CREATE TABLE content_blocks (
+    content_key TEXT PRIMARY KEY,
+    value       TEXT NOT NULL,
+    updated_at  TEXT NOT NULL
+);
+
+CREATE TABLE mail_settings (
+    id                 INTEGER PRIMARY KEY CHECK (id = 1),
+    is_enabled         INTEGER NOT NULL DEFAULT 0 CHECK (is_enabled IN (0, 1)),
+    host               TEXT    NOT NULL DEFAULT '',
+    port               INTEGER NOT NULL DEFAULT 465,
+    encryption         TEXT    NOT NULL DEFAULT 'ssl' CHECK (encryption IN ('ssl', 'tls', 'none')),
+    username           TEXT    NOT NULL DEFAULT '',
+    password_encrypted TEXT    NOT NULL DEFAULT '',
+    from_email         TEXT    NOT NULL DEFAULT '',
+    from_name          TEXT    NOT NULL DEFAULT 'Альта-Кофе',
+    recipients         TEXT    NOT NULL DEFAULT '',
+    notify_orders      INTEGER NOT NULL DEFAULT 1 CHECK (notify_orders IN (0, 1)),
+    notify_questions   INTEGER NOT NULL DEFAULT 1 CHECK (notify_questions IN (0, 1)),
+    updated_at         TEXT    NOT NULL
+);
+
+CREATE TABLE mail_log (
     id         INTEGER PRIMARY KEY,
-    email      TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    kind       TEXT NOT NULL CHECK (kind IN ('order', 'question', 'test')),
+    recipients TEXT NOT NULL,
+    subject    TEXT NOT NULL,
+    status     TEXT NOT NULL CHECK (status IN ('sent', 'failed')),
+    error      TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL
 );
+CREATE INDEX idx_mail_log_created ON mail_log (created_at);
+
+CREATE TABLE mail_templates (
+    id           INTEGER PRIMARY KEY,
+    name         TEXT    NOT NULL,
+    style        TEXT    NOT NULL CHECK (style IN ('sale', 'promo', 'news', 'plain')),
+    is_system    INTEGER NOT NULL DEFAULT 0 CHECK (is_system IN (0, 1)),
+    subject      TEXT    NOT NULL,
+    preheader    TEXT    NOT NULL DEFAULT '',
+    badge        TEXT    NOT NULL DEFAULT '',
+    heading      TEXT    NOT NULL,
+    body         TEXT    NOT NULL,
+    button_text  TEXT    NOT NULL DEFAULT '',
+    button_url   TEXT    NOT NULL DEFAULT '',
+    created_at   TEXT    NOT NULL,
+    updated_at   TEXT    NOT NULL
+);
+
+CREATE TABLE campaigns (
+    id                 INTEGER PRIMARY KEY,
+    template_id        INTEGER REFERENCES mail_templates (id) ON DELETE SET NULL,
+    name               TEXT    NOT NULL,
+    style              TEXT    NOT NULL CHECK (style IN ('sale', 'promo', 'news', 'plain')),
+    subject            TEXT    NOT NULL,
+    preheader          TEXT    NOT NULL DEFAULT '',
+    badge              TEXT    NOT NULL DEFAULT '',
+    heading            TEXT    NOT NULL,
+    body               TEXT    NOT NULL,
+    button_text        TEXT    NOT NULL DEFAULT '',
+    button_url         TEXT    NOT NULL DEFAULT '',
+    status             TEXT    NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'sending', 'sent')),
+    recipients_total   INTEGER NOT NULL DEFAULT 0,
+    sent_count         INTEGER NOT NULL DEFAULT 0,
+    failed_count       INTEGER NOT NULL DEFAULT 0,
+    batch_locked_until TEXT,
+    created_at         TEXT    NOT NULL,
+    updated_at         TEXT    NOT NULL,
+    started_at         TEXT,
+    finished_at        TEXT
+);
+
+CREATE TABLE campaign_recipients (
+    id            INTEGER PRIMARY KEY,
+    campaign_id   INTEGER NOT NULL REFERENCES campaigns (id) ON DELETE CASCADE,
+    subscriber_id INTEGER REFERENCES subscribers (id) ON DELETE SET NULL,
+    email         TEXT    NOT NULL,
+    status        TEXT    NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'sent', 'failed', 'skipped')),
+    error         TEXT    NOT NULL DEFAULT '',
+    sent_at       TEXT,
+    UNIQUE (campaign_id, email)
+);
+CREATE INDEX idx_campaign_recipients_status ON campaign_recipients (campaign_id, status);

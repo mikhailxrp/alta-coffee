@@ -49,6 +49,43 @@
     backdrop-filter: blur(4px);
 }
 
+.modal[open] {
+    animation: modal-appear var(--transition-modal) both;
+}
+
+.modal[open]::backdrop {
+    animation: modal-backdrop-appear var(--transition-modal) both;
+}
+
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-4)) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes modal-backdrop-appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal[open],
+    .modal[open]::backdrop {
+        animation: none;
+    }
+}
+
 .modal__box {
     display: grid;
     gap: var(--space-5);

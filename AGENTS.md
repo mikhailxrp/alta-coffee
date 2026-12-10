@@ -40,7 +40,7 @@
 
 | Слой      | Технологии                                                                        |
 |-----------|-----------------------------------------------------------------------------------|
-| Backend   | PHP 8+, процедурный стиль на функциях, простой MVC, свой роутер, шаблоны `.tpl`   |
+| Backend   | PHP 8+, процедурный стиль на функциях, простой MVC, свой роутер, шаблоны `.tpl`. Единственная внешняя библиотека — PHPMailer (`server/vendor/phpmailer/`, без Composer), только в `mailer-service.php` |
 | БД        | Только SQLite, доступ только через PDO с подготовленными запросами, без ORM       |
 | Разметка  | HTML5, семантика, доступность WCAG 2.1 AA                                          |
 | Стили     | Чистый CSS, BEM, `@import`, CSS-переменные. Без SCSS/Tailwind/CSS-in-JS/фреймворков |
@@ -77,6 +77,8 @@
 В проект установлены 7 навыков из архива `Design skills.zip`:
 `copywriting`, `gpt-taste`, `high-end-visual-design`, `minimalist-ui`,
 `redesign-existing-projects`, `semantic-html-css-bem`, `stitch-design-taste`.
+Отдельно из архива `security-audit.zip` установлен навык `security-audit` — статический
+аудит безопасности PHP / JS / HTML / CSS с отчётом и исправлением по выбору пользователя.
 
 - Codex и Antigravity: `.agents/skills/<имя>/SKILL.md`.
 - Claude Code: `.claude/skills/<имя>/SKILL.md` (полная копия общего набора).
@@ -88,6 +90,10 @@
   остановись и уточни решение у пользователя, как предписано выше.
 - Не применяй одновременно взаимоисключающие визуальные направления. Ориентируйся
   на `docs/design/direction.md` и текущую задачу.
+- `security-audit` запускается только по просьбе пользователя. Аудит статический:
+  без запросов к рабочему сайту и без изменения файлов до выбора варианта исправления.
+  Отчёты `security-audit-*.md` не коммитятся (они в `.gitignore`); правила безопасности
+  проекта — [docs/specs/php.md](docs/specs/php.md), они главнее базовых правил `SR-*` навыка.
 - При обновлении навыка синхронно обновляй оба каталога вместе со справочными файлами.
 
 Состав, совместимость и проверка установки:
@@ -147,7 +153,7 @@
 - Поток: запрос → роутер → контроллер → модель/сервис → шаблон.
 - Контроллеры тонкие: без SQL, без HTML, без объёмной логики. SQL — только в моделях.
 - Шаблоны только выводят подготовленные данные и экранируют вывод: без SQL, логики и изменения состояния.
-- ООП только где оправдано (PDO, внешние библиотеки, мелкая инфраструктура).
+- ООП только где оправдано (PDO, внешние библиотеки, мелкая инфраструктура). Единственная внешняя библиотека — PHPMailer (`server/vendor/phpmailer/`, без Composer), только в `mailer-service.php`.
 - Каждый файл — `declare(strict_types=1);`, типы у аргументов и возвращаемых значений.
 - Имена функций — глагол + смысл (`getPageBySlug()`, `validateContactRequestData()`), не `processData()`.
 - Ввод: однострочные поля — `trim($_POST['x'] ?? '')`, textarea — `postText('x')` из `app/helpers/`
@@ -235,6 +241,10 @@
 | Документ | Что описывает |
 |----------|---------------|
 | [order-pickup.md](docs/product/logic/order-pickup.md) | Время получения заказа по категориям; бэклог сервера и админки заказов |
+| [admin-sorting.md](docs/product/logic/admin-sorting.md) | Сортировка товаров, FAQ и отзывов: перетаскивание, кнопки и ограничения |
+| [content-editor.md](docs/product/logic/content-editor.md) | Визуальный редактор статических текстов: границы, формат, лимиты и сохранение |
+| [notifications.md](docs/product/logic/notifications.md) | Почтовые уведомления о новых заказах и вопросах: правила, тексты, поведение при ошибке |
+| [newsletters.md](docs/product/logic/newsletters.md) | Шаблоны писем, подстановки, жизненный цикл рассылок, отписка и повторная подписка |
 
 ### Модули (`docs/modules/`)
 
@@ -245,12 +255,17 @@
 | [server.md](docs/modules/server.md) | Каркас PHP, БД SQLite, приём форм и полная админка (этапы 1–8) |
 | [order-pickup.md](docs/modules/order-pickup.md) | Выбор даты и времени получения заказа в модалке `#order-modal` |
 | [show-more.md](docs/modules/show-more.md) | Раскрытие и сворачивание списка товаров |
+| [admin-sort.md](docs/modules/admin-sort.md) | Перетаскивание строк админки, мобильные кнопки и сохранение порядка |
+| [admin-live.md](docs/modules/admin-live.md) | Автообновление сводки и списка заказов в админке через опрос `fetch` |
+| [content-editor.md](docs/modules/content-editor.md) | Визуальный редактор текстов лендинга (`/admin/editor`), хуки `data-content-*` и API сохранения |
+| [newsletter.md](docs/modules/newsletter.md) | Макет писем, рендер рассылок, пакетная отправка `send-batch`, блокировка и JS прогресса |
 
 ### Интеграции (`docs/integrations/`)
 
 | Документ | Что описывает |
 |----------|---------------|
 | [agent-skills.md](docs/integrations/agent-skills.md) | Проектные навыки для Codex, Claude Code и Antigravity |
+| [smtp.md](docs/integrations/smtp.md) | Интеграция PHPMailer и SMTP: шифрование, хранение пароля, проверка через Mailpit и провайдеры |
 
 ### Схема БД
 

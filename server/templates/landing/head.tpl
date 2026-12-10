@@ -5,7 +5,11 @@
 			name="description"
 			content="Кофейня «Альта-Кофе»: спешелти-кофе на месте и с собой, свежеобжаренное зерно с помолом под твой способ заваривания и минималистичный фирменный мерч."
 		/>
+<?php if (!empty($isEditMode)): ?>
+		<meta name="robots" content="noindex, nofollow" />
+<?php else: ?>
 		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<?php endif; ?>
 		<meta name="theme-color" content="#eeeff1" />
 		<title>Альта-Кофе — свежая обжарка, кофе с собой и зерно для дома</title>
 		<link rel="canonical" href="https://landing.nakode.online/" />
@@ -63,4 +67,8 @@
 		/>
 		<link rel="stylesheet" href="<?= e(asset('assets/css/main.css')) ?>" />
 		<script type="module" src="<?= e(asset('assets/js/main.js')) ?>"></script>
+<?php if (!empty($isEditMode)): ?>
+		<link rel="stylesheet" href="<?= e(asset('assets/css/editor.css')) ?>" />
+		<script type="module" src="<?= e(asset('assets/js/editor.js')) ?>"></script>
+<?php endif; ?>
 <?= $jsonLd ?>

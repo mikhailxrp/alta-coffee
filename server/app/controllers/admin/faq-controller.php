@@ -122,8 +122,22 @@ function moveAdminFaq(int $id): void
     }
 
     $direction = is_string($_POST['direction'] ?? null) ? trim($_POST['direction']) : '';
-    if (moveFaqItem($id, $direction)) {
+    $targetId = null;
+    if (array_key_exists('target_id', $_POST)) {
+        $rawTargetId = filter_var($_POST['target_id'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        $targetId = is_int($rawTargetId) ? $rawTargetId : 0;
+    }
+    $moved = moveFaqItem($id, $direction, $targetId);
+    if (isJsonRequest()) {
+        if (!$moved) {
+            sendJson(['success' => false, 'errors' => ['form' => 'Не удалось изменить порядок. Обнови список и повтори действие.']], 422);
+        }
+        sendJson(['success' => true, 'data' => ['message' => 'Порядок вопросов сохранён.']]);
+    }
+    if ($moved) {
         setFlashMessage('success', 'Порядок вопросов обновлён.');
+    } elseif ($targetId !== null) {
+        setFlashMessage('error', 'Не удалось изменить порядок. Список мог измениться — попробуй ещё раз.');
     }
 
     redirect('/admin/faq', 303);

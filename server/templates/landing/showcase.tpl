@@ -12,12 +12,11 @@
 
 				<div class="container showcase__inner">
 					<div class="section-heading section-heading--center">
-						<h2 class="section-heading__title" id="showcase-title">
-							Что попробовать в Альта-Кофе
+						<h2 class="section-heading__title" id="showcase-title"<?= getContentBlock($contentBlocks, 'showcase.title')['attributes'] ?>>
+							<?= getContentBlock($contentBlocks, 'showcase.title')['html'] ?>
 						</h2>
-						<p class="section-heading__lead">
-							То, за чем гости возвращаются чаще всего — выбирай напиток в
-							кофейне, пачку свежего зерна или мерч в дорогу.
+						<p class="section-heading__lead"<?= getContentBlock($contentBlocks, 'showcase.lead')['attributes'] ?>>
+							<?= getContentBlock($contentBlocks, 'showcase.lead')['html'] ?>
 						</p>
 					</div>
 

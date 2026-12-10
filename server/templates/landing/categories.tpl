@@ -16,12 +16,11 @@
 
 				<div class="container categories__inner">
 					<div class="section-heading section-heading--center">
-						<h2 class="section-heading__title" id="categories-title">
-							Кофе для твоего дня
+						<h2 class="section-heading__title" id="categories-title"<?= getContentBlock($contentBlocks, 'categories.title')['attributes'] ?>>
+							<?= getContentBlock($contentBlocks, 'categories.title')['html'] ?>
 						</h2>
-						<p class="section-heading__lead">
-							Загляни за любимым напитком, возьми свежее зерно домой или выбери
-							чашку или термос для кофе с собой.
+						<p class="section-heading__lead"<?= getContentBlock($contentBlocks, 'categories.lead')['attributes'] ?>>
+							<?= getContentBlock($contentBlocks, 'categories.lead')['html'] ?>
 						</p>
 					</div>
 
@@ -29,11 +28,9 @@
 						<li class="categories__item">
 							<article class="card card--category">
 								<div class="card__head">
-									<h3 class="card__title">Твоя чашка в кофейне или с собой</h3>
-									<p class="card__desc">
-										Классика и авторские напитки на свежем зерне: стабильный
-										мягкий вкус каждый день, на обычном или альтернативном
-										молоке.
+									<h3 class="card__title"<?= getContentBlock($contentBlocks, 'categories.drinks_title')['attributes'] ?>><?= getContentBlock($contentBlocks, 'categories.drinks_title')['html'] ?></h3>
+									<p class="card__desc"<?= getContentBlock($contentBlocks, 'categories.drinks_text')['attributes'] ?>>
+										<?= getContentBlock($contentBlocks, 'categories.drinks_text')['html'] ?>
 									</p>
 								</div>
 								<div class="card__illustration" aria-hidden="true">
@@ -59,9 +56,9 @@
 								<a
 									class="btn btn--primary"
 									href="#hits"
-									data-tab-jump="tab-drinks"
+									data-tab-jump="tab-drinks"<?= getContentBlock($contentBlocks, 'categories.drinks_link')['attributes'] ?>
 								>
-									Смотреть напитки
+									<?= getContentBlock($contentBlocks, 'categories.drinks_link')['html'] ?>
 								</a>
 							</article>
 						</li>
@@ -69,11 +66,9 @@
 						<li class="categories__item">
 							<article class="card card--category">
 								<div class="card__head">
-									<h3 class="card__title">Зерно для дома</h3>
-									<p class="card__desc">
-										Обжариваем малыми партиями раз в неделю и мелем пачку прямо
-										под твой способ заваривания — турку, гейзерку, фильтр или
-										эспрессо.
+									<h3 class="card__title"<?= getContentBlock($contentBlocks, 'categories.beans_title')['attributes'] ?>><?= getContentBlock($contentBlocks, 'categories.beans_title')['html'] ?></h3>
+									<p class="card__desc"<?= getContentBlock($contentBlocks, 'categories.beans_text')['attributes'] ?>>
+										<?= getContentBlock($contentBlocks, 'categories.beans_text')['html'] ?>
 									</p>
 								</div>
 								<div class="card__illustration" aria-hidden="true">
@@ -99,9 +94,9 @@
 								<a
 									class="btn btn--primary"
 									href="#hits"
-									data-tab-jump="tab-beans"
+									data-tab-jump="tab-beans"<?= getContentBlock($contentBlocks, 'categories.beans_link')['attributes'] ?>
 								>
-									Выбрать зерно
+									<?= getContentBlock($contentBlocks, 'categories.beans_link')['html'] ?>
 								</a>
 							</article>
 						</li>
@@ -109,11 +104,9 @@
 						<li class="categories__item">
 							<article class="card card--category">
 								<div class="card__head">
-									<h3 class="card__title">Чашки и термосы</h3>
-									<p class="card__desc">
-										Минималистичные керамические чашки и герметичные термосы в
-										эстетике «Альта-Кофе» — держат тепло до 6 часов и не протекают в
-										сумке.
+									<h3 class="card__title"<?= getContentBlock($contentBlocks, 'categories.merch_title')['attributes'] ?>><?= getContentBlock($contentBlocks, 'categories.merch_title')['html'] ?></h3>
+									<p class="card__desc"<?= getContentBlock($contentBlocks, 'categories.merch_text')['attributes'] ?>>
+										<?= getContentBlock($contentBlocks, 'categories.merch_text')['html'] ?>
 									</p>
 								</div>
 								<div class="card__illustration" aria-hidden="true">
@@ -139,9 +132,9 @@
 								<a
 									class="btn btn--primary"
 									href="#hits"
-									data-tab-jump="tab-merch"
+									data-tab-jump="tab-merch"<?= getContentBlock($contentBlocks, 'categories.merch_link')['attributes'] ?>
 								>
-									Смотреть мерч
+									<?= getContentBlock($contentBlocks, 'categories.merch_link')['html'] ?>
 								</a>
 							</article>
 						</li>

@@ -399,6 +399,48 @@ function getSeedReviews(): array
     ];
 }
 
+function getSeedMailTemplates(): array
+{
+    return [
+        [
+            'name' => 'Акция',
+            'style' => 'sale',
+            'is_system' => 1,
+            'subject' => '[Название акции] в Альта-Кофе',
+            'preheader' => '[Коротко: что, на сколько дешевле, до какого числа]',
+            'badge' => 'Акция',
+            'heading' => '[Что и на сколько дешевле]',
+            'body' => "[Условия: на что скидка, размер, сроки].\n\nЖдём тебя на {address}, ежедневно {opening_hours}.",
+            'button_text' => 'Выбрать кофе',
+            'button_url' => '/#hits',
+        ],
+        [
+            'name' => 'Промо',
+            'style' => 'promo',
+            'is_system' => 1,
+            'subject' => 'Скидка {discount_percent}% на первый кофе — промокод внутри',
+            'preheader' => 'Назови промокод бариста у стойки',
+            'badge' => 'Промокод',
+            'heading' => 'Первый кофе со скидкой {discount_percent}%',
+            'body' => "Назови бариста промокод {promo_code} — скидка {discount_percent}% на первую чашку.\n\nЖдём тебя на {address}, ежедневно {opening_hours}.",
+            'button_text' => 'Как нас найти',
+            'button_url' => '/#contacts',
+        ],
+        [
+            'name' => 'Новости',
+            'style' => 'news',
+            'is_system' => 1,
+            'subject' => '[Тема новости] — новости Альта-Кофе',
+            'preheader' => '[Одна фраза о главном]',
+            'badge' => 'Новости',
+            'heading' => '[Заголовок новости]',
+            'body' => "[Что нового: лот, напиток или изменение графика — коротко и с фактами].\n\nЗаходи на {address}, мы работаем ежедневно {opening_hours}.",
+            'button_text' => 'Открыть сайт',
+            'button_url' => '/',
+        ],
+    ];
+}
+
 function seedDatabase(PDO $pdo): void
 {
     $now = (new DateTimeImmutable('now'))->format('Y-m-d H:i:s');
@@ -501,6 +543,37 @@ function seedDatabase(PDO $pdo): void
                 ':photo_width' => $review['photo_width'],
                 ':photo_height' => $review['photo_height'],
                 ':sort_order' => $review['sort_order'],
+                ':created_at' => $now,
+                ':updated_at' => $now,
+            ]);
+        }
+
+        $mailSettingsStatement = $pdo->prepare(
+            'INSERT OR IGNORE INTO mail_settings (id, updated_at) VALUES (1, :updated_at)'
+        );
+        $mailSettingsStatement->execute([':updated_at' => $now]);
+
+        $mailTemplateStatement = $pdo->prepare(
+            'INSERT INTO mail_templates (
+                name, style, is_system, subject, preheader, badge,
+                heading, body, button_text, button_url, created_at, updated_at
+            ) VALUES (
+                :name, :style, :is_system, :subject, :preheader, :badge,
+                :heading, :body, :button_text, :button_url, :created_at, :updated_at
+            )'
+        );
+        foreach (getSeedMailTemplates() as $template) {
+            $mailTemplateStatement->execute([
+                ':name' => $template['name'],
+                ':style' => $template['style'],
+                ':is_system' => $template['is_system'],
+                ':subject' => $template['subject'],
+                ':preheader' => $template['preheader'],
+                ':badge' => $template['badge'],
+                ':heading' => $template['heading'],
+                ':body' => $template['body'],
+                ':button_text' => $template['button_text'],
+                ':button_url' => $template['button_url'],
                 ':created_at' => $now,
                 ':updated_at' => $now,
             ]);

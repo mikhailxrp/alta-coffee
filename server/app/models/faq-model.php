@@ -163,9 +163,10 @@ function toggleFaqItemPublished(int $id): ?int
     return $nextState;
 }
 
-function moveFaqItem(int $id, string $direction): bool
+function moveFaqItem(int $id, string $direction, ?int $targetId = null): bool
 {
-    if ($direction !== 'up' && $direction !== 'down') {
+    $allowedDirections = $targetId === null ? ['up', 'down'] : ['before', 'after'];
+    if (!in_array($direction, $allowedDirections, true) || ($targetId !== null && $targetId < 1)) {
         return false;
     }
 
@@ -185,16 +186,27 @@ function moveFaqItem(int $id, string $direction): bool
             return false;
         }
 
-        $targetIndex = $direction === 'up' ? $currentIndex - 1 : $currentIndex + 1;
-        if (!isset($orderedIds[$targetIndex])) {
-            $pdo->commit();
-            return false;
-        }
+        if ($targetId !== null) {
+            if ($targetId === $id || !in_array($targetId, $orderedIds, true)) {
+                $pdo->commit();
+                return false;
+            }
 
-        [$orderedIds[$currentIndex], $orderedIds[$targetIndex]] = [
-            $orderedIds[$targetIndex],
-            $orderedIds[$currentIndex],
-        ];
+            array_splice($orderedIds, $currentIndex, 1);
+            $targetIndex = array_search($targetId, $orderedIds, true);
+            array_splice($orderedIds, $targetIndex + ($direction === 'after' ? 1 : 0), 0, [$id]);
+        } else {
+            $targetIndex = $direction === 'up' ? $currentIndex - 1 : $currentIndex + 1;
+            if (!isset($orderedIds[$targetIndex])) {
+                $pdo->commit();
+                return false;
+            }
+
+            [$orderedIds[$currentIndex], $orderedIds[$targetIndex]] = [
+                $orderedIds[$targetIndex],
+                $orderedIds[$currentIndex],
+            ];
+        }
 
         $updateStatement = $pdo->prepare(
             'UPDATE faq_items

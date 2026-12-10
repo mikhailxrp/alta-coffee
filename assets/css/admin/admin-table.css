@@ -6,6 +6,10 @@
     background-color: var(--admin-table-bg);
 }
 
+.admin-table__wrap[hidden] {
+    display: none;
+}
+
 .admin-table {
     width: 100%;
     border-collapse: collapse;
@@ -43,6 +47,38 @@
 
 .admin-table__row:hover {
     background-color: var(--admin-table-row-hover-bg);
+}
+
+.admin-table__row .admin-table__cell {
+    transition: background-color var(--transition-base);
+}
+
+.admin-table__row--status-new .admin-table__cell {
+    background-color: var(--admin-table-row-status-new-bg);
+}
+
+.admin-table__row--status-new .admin-table__cell:first-child {
+    box-shadow: inset 4px 0 0 var(--admin-table-row-status-new-accent);
+}
+
+.admin-table__row--status-done .admin-table__cell {
+    background-color: var(--admin-table-row-status-done-bg);
+}
+
+.admin-table__row--status-done .admin-table__cell:first-child {
+    box-shadow: inset 4px 0 0 var(--admin-table-row-status-done-accent);
+}
+
+.admin-table__row--status-cancelled .admin-table__cell {
+    background-color: var(--admin-table-row-status-cancelled-bg);
+}
+
+.admin-table__row--status-cancelled .admin-table__cell:first-child {
+    box-shadow: inset 4px 0 0 var(--admin-table-row-status-cancelled-accent);
+}
+
+.admin-table__row.is-new .admin-table__cell {
+    background-color: var(--admin-table-row-new-bg);
 }
 
 .admin-table__row:last-child .admin-table__cell {
@@ -95,6 +131,16 @@
     color: var(--admin-table-badge-hidden-color);
 }
 
+.admin-table__badge--danger {
+    background-color: var(--admin-table-badge-danger-bg);
+    color: var(--admin-table-badge-danger-color);
+}
+
+.admin-table__badge--info {
+    background-color: var(--admin-table-badge-info-bg);
+    color: var(--admin-table-badge-info-color);
+}
+
 .admin-table__actions {
     display: flex;
     flex-wrap: wrap;
@@ -109,6 +155,125 @@
 .admin-table__btn {
     min-height: 2.25rem;
     padding: 0.4rem 0.8rem;
+}
+
+.admin-table__btn--compact {
+    min-width: var(--space-5);
+    min-height: var(--space-6);
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--font-size-2xs);
+}
+
+.admin-table__cell--title {
+    width: 100%;
+    min-width: var(--size-table-title-min);
+    overflow-wrap: anywhere;
+}
+
+.admin-table__cell--fit,
+.admin-table__cell--sort,
+.admin-table__cell--actions {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.admin-table__cell--actions {
+    text-align: right;
+}
+
+.admin-table__actions--end {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+}
+
+.admin-table__inline-form,
+.admin-table__btn--compact {
+    flex-shrink: 0;
+}
+
+.admin-table__sort {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.admin-table__sort-controls {
+    display: flex;
+    gap: var(--space-1);
+}
+
+.admin-table__sort-button {
+    width: var(--size-touch-target);
+    min-width: var(--size-touch-target);
+    height: var(--size-touch-target);
+    min-height: var(--size-touch-target);
+    padding: 0;
+    flex-shrink: 0;
+    font-size: var(--font-size-base);
+    letter-spacing: normal;
+}
+
+.admin-table__drag-handle {
+    display: grid;
+    place-items: center;
+    width: var(--space-6);
+    min-height: var(--space-6);
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    color: var(--admin-table-sort-handle-color);
+    cursor: grab;
+    transition: background-color var(--transition-fast);
+}
+
+.admin-table__drag-handle[hidden] {
+    display: none;
+}
+
+.admin-table__drag-handle:hover {
+    background-color: var(--admin-table-sort-handle-hover-bg);
+}
+
+.admin-table__drag-handle:active {
+    cursor: grabbing;
+}
+
+.admin-table.is-sortable .admin-table__sort-controls {
+    display: none;
+}
+
+.admin-table__row.is-sort-controls-open .admin-table__sort-controls {
+    display: flex;
+}
+
+.admin-table__row.is-dragging {
+    position: relative;
+    z-index: var(--z-header);
+    box-shadow: var(--admin-table-drag-shadow);
+    pointer-events: none;
+}
+
+.admin-table.is-sortable {
+    overflow-anchor: none;
+}
+
+.admin-table.is-dragging {
+    user-select: none;
+    cursor: grabbing;
+}
+
+.admin-table__row.is-dragging .admin-table__cell {
+    background-color: var(--admin-table-drag-bg);
+}
+
+.admin-table.is-saving {
+    cursor: progress;
+    pointer-events: none;
+}
+
+.admin-table__sort-help {
+    margin-block: var(--space-3);
+    color: var(--admin-table-muted-color);
+    font-size: var(--font-size-xs);
 }
 
 .admin-table__btn--danger {

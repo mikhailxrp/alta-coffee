@@ -1,23 +1,32 @@
-<section class="admin-section" aria-labelledby="orders-admin-title">
+<section
+	class="admin-section"
+	aria-labelledby="orders-admin-title"
+	data-live-orders
+	data-live-url="/admin/live/orders"
+	data-live-interval="<?= e((string) $liveIntervalMs) ?>"
+>
 	<div class="admin-toolbar">
 		<div>
 			<h1 class="admin-toolbar__title" id="orders-admin-title">Заказы</h1>
 			<p class="admin-toolbar__subtitle">
 				<?= $onlyUpcoming ? 'Все предстоящие заказы (сортировка по времени получения).' : 'Заказы на выбранную дату (сортировка по времени получения).' ?>
 			</p>
+			<p class="admin-live-status" data-live-status aria-live="polite">
+				Обновляется автоматически
+			</p>
 		</div>
 		<div class="admin-toolbar__actions">
 			<a
-				class="admin-nav__link<?= !$onlyUpcoming && $dateFilter === $todayYmd ? ' is-active' : '' ?>"
-				href="/admin/orders<?= $statusFilter !== '' ? '?status=' . e(urlencode($statusFilter)) : '' ?>"
-			>
-				Сегодня
-			</a>
-			<a
 				class="admin-nav__link<?= $onlyUpcoming ? ' is-active' : '' ?>"
-				href="/admin/orders?date=upcoming<?= $statusFilter !== '' ? '&status=' . e(urlencode($statusFilter)) : '' ?>"
+				href="/admin/orders<?= $statusFilter !== '' ? '?status=' . e(urlencode($statusFilter)) : '' ?>"<?= $onlyUpcoming ? ' aria-current="page"' : '' ?>
 			>
 				Все предстоящие
+			</a>
+			<a
+				class="admin-nav__link<?= !$onlyUpcoming && $dateFilter === $todayYmd ? ' is-active' : '' ?>"
+				href="/admin/orders?date=<?= e($todayYmd) ?><?= $statusFilter !== '' ? '&status=' . e(urlencode($statusFilter)) : '' ?>"<?= !$onlyUpcoming && $dateFilter === $todayYmd ? ' aria-current="page"' : '' ?>
+			>
+				Сегодня
 			</a>
 		</div>
 	</div>
@@ -52,15 +61,16 @@
 		</div>
 	</form>
 
-<?php if ($orders === []): ?>
-	<div class="admin-card">
+	<p class="sr-only" data-live-announce aria-live="polite"></p>
+
+	<div class="admin-card" data-live-empty<?= $orders !== [] ? ' hidden' : '' ?>>
 		<p class="admin-card__label">По выбранному фильтру заказов нет.</p>
 	</div>
-<?php else: ?>
-	<div class="admin-table__wrap">
+
+	<div class="admin-table__wrap" data-live-table-wrap<?= $orders === [] ? ' hidden' : '' ?>>
 		<table class="admin-table">
 			<caption class="admin-table__caption">
-				Найдено заказов: <?= e((string) count($orders)) ?>
+				Найдено заказов: <span data-live-count><?= e((string) $count) ?></span>
 			</caption>
 			<thead class="admin-table__head">
 				<tr>
@@ -72,58 +82,39 @@
 					<th class="admin-table__cell admin-table__cell--head" scope="col">Статус</th>
 				</tr>
 			</thead>
-			<tbody>
+			<tbody data-live-rows data-live-signature="<?= e($signature) ?>">
 <?php foreach ($orders as $order): ?>
-				<tr class="admin-table__row">
-					<th class="admin-table__cell admin-table__cell--nowrap" scope="row">
-						<span class="admin-table__primary"><?= e((string) $order['pickup_time_label']) ?></span>
-						<span class="admin-table__meta"><?= e((string) $order['pickup_date_label']) ?></span>
-					</th>
-					<td class="admin-table__cell">
-						<span class="admin-table__primary"><?= e((string) $order['item_title']) ?></span>
-						<span class="admin-table__meta">
-							<?= e((string) $order['formatted_price']) ?> · <?= e((string) $order['category_label']) ?>
-						</span>
-					</td>
-					<td class="admin-table__cell"><?= e((string) $order['name']) ?></td>
-					<td class="admin-table__cell admin-table__cell--nowrap">
-						<a class="admin-table__link" href="<?= e((string) $order['phone_href']) ?>">
-							<?= e((string) $order['phone']) ?>
-						</a>
-					</td>
-					<td class="admin-table__cell">
-						<span class="admin-table__text"><?= (string) $order['note'] !== '' ? e((string) $order['note']) : '—' ?></span>
-					</td>
-					<td class="admin-table__cell">
-						<form
-							class="admin-table__status-form"
-							action="/admin/orders/<?= e((string) $order['id']) ?>/status"
-							method="post"
-						>
-							<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
-							<input type="hidden" name="return_date" value="<?= e($returnDate) ?>" />
-							<input type="hidden" name="return_status" value="<?= e($statusFilter) ?>" />
-							<label class="sr-only" for="order-status-<?= e((string) $order['id']) ?>">
-								Статус заказа №<?= e((string) $order['id']) ?>
-							</label>
-							<select
-								class="form__select admin-table__select"
-								id="order-status-<?= e((string) $order['id']) ?>"
-								name="status"
-							>
-<?php foreach ($statusLabels as $statusKey => $statusLabel): ?>
-								<option value="<?= e($statusKey) ?>"<?= (string) $order['status'] === $statusKey ? ' selected' : '' ?>>
-									<?= e($statusLabel) ?>
-								</option>
-<?php endforeach; ?>
-							</select>
-							<button class="btn btn--secondary admin-table__btn" type="submit">Сохранить</button>
-						</form>
-					</td>
-				</tr>
+				<?= renderTemplate('components/admin-order-row', [
+					'order' => $order,
+					'statusLabels' => $statusLabels,
+					'csrfToken' => $csrfToken,
+					'returnDate' => $returnDate,
+					'statusFilter' => $statusFilter,
+				]) ?>
 <?php endforeach; ?>
 			</tbody>
 		</table>
 	</div>
-<?php endif; ?>
+
+	<template data-live-row-template>
+		<?= renderTemplate('components/admin-order-row', [
+			'order' => [
+				'id' => 0,
+				'status' => '',
+				'pickupTimeLabel' => '',
+				'pickupDateLabel' => '',
+				'itemTitle' => '',
+				'formattedPrice' => '',
+				'categoryLabel' => '',
+				'name' => '',
+				'phone' => '',
+				'phoneHref' => '',
+				'note' => '',
+			],
+			'statusLabels' => $statusLabels,
+			'csrfToken' => $csrfToken,
+			'returnDate' => $returnDate,
+			'statusFilter' => $statusFilter,
+		]) ?>
+	</template>
 </section>

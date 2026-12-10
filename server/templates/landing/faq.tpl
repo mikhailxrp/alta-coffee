@@ -12,12 +12,11 @@
 				/>
 				<div class="container faq__inner">
 					<div class="section-heading section-heading--center">
-						<h2 class="section-heading__title" id="faq-title">
-							Отвечаем на вопросы
+						<h2 class="section-heading__title" id="faq-title"<?= getContentBlock($contentBlocks, 'faq.title')['attributes'] ?>>
+							<?= getContentBlock($contentBlocks, 'faq.title')['html'] ?>
 						</h2>
-						<p class="section-heading__lead">
-							Отвечаем честно и простыми словами — чтобы выбрать кофе было
-							легко.
+						<p class="section-heading__lead"<?= getContentBlock($contentBlocks, 'faq.lead')['attributes'] ?>>
+							<?= getContentBlock($contentBlocks, 'faq.lead')['html'] ?>
 						</p>
 					</div>
 

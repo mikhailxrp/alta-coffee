@@ -2,25 +2,48 @@
 
 declare(strict_types=1);
 
+function getSubscriberStatusFilterLabels(): array
+{
+    return [
+        'active' => 'Активные',
+        'unsubscribed' => 'Отписавшиеся',
+    ];
+}
+
 function showAdminSubscribers(): void
 {
-    $rawSubscribers = getAllSubscribers();
+    $filterLabels = getSubscriberStatusFilterLabels();
+    $rawStatus = is_string($_GET['status'] ?? null) ? trim($_GET['status']) : '';
+    $statusFilter = array_key_exists($rawStatus, $filterLabels) ? $rawStatus : '';
+
+    $rawSubscribers = getAllSubscribers($statusFilter !== '' ? $statusFilter : null);
     $subscribers = [];
     foreach ($rawSubscribers as $subscriber) {
+        $unsubscribedAt = $subscriber['unsubscribed_at'] !== null ? (string) $subscriber['unsubscribed_at'] : '';
+        $isActive = $unsubscribedAt === '';
         $subscribers[] = [
             ...$subscriber,
             'created_label' => formatAdminDateTime((string) $subscriber['created_at']),
+            'is_active' => $isActive,
+            'status_label' => $isActive ? 'Активен' : 'Отписан ' . formatAdminDate($unsubscribedAt),
         ];
     }
 
     renderAdminLayout('admin/subscribers/index', [
         'subscribers' => $subscribers,
+        'statusFilter' => $statusFilter,
+        'filterLabels' => $filterLabels,
+        'statusCounts' => getSubscriberCountsByStatus(),
     ], 'Подписчики — Админка Альта-Кофе', 'subscribers');
 }
 
 function exportAdminSubscribersCsv(): void
 {
-    $subscribers = getAllSubscribers();
+    $filterLabels = getSubscriberStatusFilterLabels();
+    $rawStatus = is_string($_GET['status'] ?? null) ? trim($_GET['status']) : '';
+    $statusFilter = array_key_exists($rawStatus, $filterLabels) ? $rawStatus : '';
+
+    $subscribers = getAllSubscribers($statusFilter !== '' ? $statusFilter : null);
     $dateSlug = (new DateTimeImmutable('now'))->format('Y-m-d');
     $filename = 'subscribers-' . $dateSlug . '.csv';
 
@@ -35,16 +58,29 @@ function exportAdminSubscribersCsv(): void
 
     // UTF-8 BOM для корректного отображения кириллицы в Excel.
     fwrite($stream, "\xEF\xBB\xBF");
-    writeCsvLine($stream, ['Email', 'Дата подписки']);
+    writeCsvLine($stream, ['Email', 'Дата подписки', 'Статус', 'Дата отписки']);
 
     foreach ($subscribers as $subscriber) {
+        $unsubscribedAt = $subscriber['unsubscribed_at'] !== null ? (string) $subscriber['unsubscribed_at'] : '';
+        $statusText = $unsubscribedAt === '' ? 'Активен' : 'Отписан';
+
         writeCsvLine($stream, [
             sanitizeCsvCell((string) $subscriber['email']),
             sanitizeCsvCell((string) $subscriber['created_at']),
+            sanitizeCsvCell($statusText),
+            sanitizeCsvCell($unsubscribedAt),
         ]);
     }
 
     fclose($stream);
+}
+
+function formatAdminDate(string $sqlDateTime): string
+{
+    $timezone = new DateTimeZone(APP_CONFIG['timezone']);
+    $parsed = DateTimeImmutable::createFromFormat('Y-m-d H:i:s', $sqlDateTime, $timezone);
+
+    return $parsed !== false ? $parsed->format('d.m.Y') : substr($sqlDateTime, 0, 10);
 }
 
 function sanitizeCsvCell(string $value): string

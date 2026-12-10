@@ -22,8 +22,8 @@
 					</div>
 
 					<div class="reviews__summary">
-						<h2 class="section-heading__title" id="reviews-title">
-							За что к нам возвращаются
+						<h2 class="section-heading__title" id="reviews-title"<?= getContentBlock($contentBlocks, 'reviews.title')['attributes'] ?>>
+							<?= getContentBlock($contentBlocks, 'reviews.title')['html'] ?>
 						</h2>
 
 						<div class="reviews__rating">

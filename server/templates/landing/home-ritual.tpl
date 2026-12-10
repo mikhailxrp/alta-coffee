@@ -16,12 +16,11 @@
 
 				<div class="container home-ritual__grid">
 					<div class="home-ritual__content">
-						<h2 class="section-heading__title" id="home-ritual-title">
-							Любимый кофе начинается с правильного помола
+						<h2 class="section-heading__title" id="home-ritual-title"<?= getContentBlock($contentBlocks, 'home_ritual.title')['attributes'] ?>>
+							<?= getContentBlock($contentBlocks, 'home_ritual.title')['html'] ?>
 						</h2>
-						<p class="home-ritual__text">
-							Расскажи, какой кофе любишь и в чём готовишь дома. Бариста поможет
-							выбрать зерно, смелет его под твою кофеварку и подскажет пропорции.
+						<p class="home-ritual__text"<?= getContentBlock($contentBlocks, 'home_ritual.text')['attributes'] ?>>
+							<?= getContentBlock($contentBlocks, 'home_ritual.text')['html'] ?>
 						</p>
 						<ul
 							class="home-ritual__methods"

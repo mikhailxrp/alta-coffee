@@ -5,10 +5,11 @@
 }
 
 .reviews__decor {
-    right: -4rem;
+    right: -8rem;
     bottom: -2rem;
     width: 13rem;
     opacity: 0.92;
+    transform: translateX(-50%);
 }
 
 .reviews__grid {

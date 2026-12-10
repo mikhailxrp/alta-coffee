@@ -51,9 +51,9 @@
 ## Заявки в админке (этап 8)
 
 - **Заказы** (`GET /admin/orders`, `POST /admin/orders/{id}/status`, `order-controller.php`):
-  по умолчанию дата получения = сегодня (`Europe/Moscow`), сортировка по `pickup_at`,
-  фильтр по дате и статусу (`new` «Новый», `confirmed` «Подтверждён», `done` «Выдан»,
-  `cancelled` «Отменён»), быстрые ссылки «Сегодня» и «Все предстоящие» (`?date=upcoming`).
+  по умолчанию показываются все предстоящие заказы (`>= сегодня`, `Europe/Moscow`), сортировка
+  по `pickup_at`, фильтр по конкретной дате и статусу (`new` «Новый», `confirmed` «Подтверждён»,
+  `done` «Выдан», `cancelled` «Отменён»), быстрые ссылки «Все предстоящие» и «Сегодня».
   В таблице: время и дата получения, позиция/цена/категория, имя, телефон (`tel:`-ссылка),
   комментарий и форма смены статуса с CSRF и возвратом к текущему фильтру.
 - **Вопросы** (`GET /admin/questions`, `POST /admin/questions/{id}/status`, `question-controller.php`):
@@ -221,13 +221,18 @@
 ## База данных и данные лендинга (этап 2)
 
 - Схема БД — `server/database/schema.sql` (описание таблиц — [docs/app/database-schema.md](../app/database-schema.md)).
+- Миграции схемы — `server/database/migrations/NNN-описание.sql` и CLI-скрипт `server/bin/migrate.php`
+  (запускать PHP 8.3 из OSPanel). Изменение схемы — новый файл миграции + правка `schema.sql`,
+  применение к существующей БД — `migrate.php`. `init-db.php` при создании БД с нуля отмечает все
+  текущие миграции применёнными в таблице `schema_migrations`.
 - Сид — `server/database/seed.php` (дословный перенос из коммита `831a8e940eebcd74b0c252ae657241ced5450182`:
   настройки, 11 напитков, 6 зерна, 6 мерча, 5 FAQ, 3 отзыва).
 - Инициализация и сброс — `server/bin/init-db.php` (запускать PHP 8.3 из OSPanel; флаг `--reset` пересоздаёт файл).
 - Подключение — `server/app/core/database.php`: одно соединение PDO на запрос,
   `ERRMODE_EXCEPTION`, `FETCH_ASSOC`, `EMULATE_PREPARES = false`, `PRAGMA foreign_keys = ON`,
   `PRAGMA busy_timeout = 5000`.
-- Чтение — `settings-model.php`, `product-model.php`, `faq-model.php`, `review-model.php`.
+- Чтение и запись — `settings-model.php`, `product-model.php`, `faq-model.php`, `review-model.php`,
+  `content-block-model.php`.
 - Подготовка данных и сборка JSON-LD массивом (`json_encode`) — `server/app/services/landing-data-service.php`.
 - Повторяющаяся разметка вынесена в `server/templates/components/`:
   `product-card.tpl`, `review-card.tpl`, `faq-item.tpl`, `stars.tpl`.

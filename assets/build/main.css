@@ -50,6 +50,8 @@
     --color-danger-soft:        #fdecec;
     --color-success:            #2f7d32;
     --color-success-soft:       #eaf5eb;
+    --color-info:               #2563eb;
+    --color-info-soft:          #edf4ff;
 
     --color-border:             #e5e6ea;
     --color-border-strong:      #c9cbd2;
@@ -57,6 +59,7 @@
 
     --font-family-base:         'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-family-heading:      var(--font-family-base);
+    --font-size-2xs:            0.75rem;
     --font-size-xs:             0.8125rem;
     --font-size-sm:             0.9375rem;
     --font-size-base:           1rem;
@@ -108,15 +111,24 @@
     --shadow-md:                0 20px 45px rgba(27, 27, 29, 0.07);
     --shadow-lg:                0 28px 64px rgba(27, 27, 29, 0.12);
     --shadow-focus:             0 0 0 3px rgba(27, 27, 29, 0.14);
+    --size-touch-target:        2.75rem;
+    --size-table-title-min:     14rem;
     --drop-shadow-product:      drop-shadow(0 16px 24px rgba(27, 27, 29, 0.14));
 
     --transition-fast:          160ms ease;
     --transition-base:          240ms ease;
+    --transition-modal:         320ms cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-disclosure:    320ms ease-in-out;
+    --duration-expandable:      480ms;
+    --easing-expandable:        cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-sort:            220ms;
+    --easing-sort:              cubic-bezier(0.22, 1, 0.36, 1);
 
     --z-decor:                  0;
     --z-base:                   1;
     --z-header:                 50;
     --z-drawer:                 80;
+    --z-editor-panel:           100;
     --z-notify:                 120;
 }
 
@@ -249,6 +261,8 @@
     --notify-error-bg:          var(--color-danger-soft);
     --notify-error-color:       var(--color-danger);
     --notify-error-border-color: var(--color-danger);
+    --notify-close-hover-bg:           var(--color-bg-surface);
+    --notify-close-hover-border-color: var(--color-border-strong);
 }
 
 :root {
@@ -297,6 +311,7 @@
     --admin-card-border-color:         var(--color-border);
     --admin-card-shadow:               var(--shadow-sm);
     --admin-card-preview-bg:           var(--color-bg-surface-subtle);
+    --admin-card-metric-updated-bg:    var(--color-brand-green-soft);
 }
 
 :root {
@@ -312,14 +327,69 @@
     --admin-table-badge-published-color: var(--color-success);
     --admin-table-badge-hidden-bg:       var(--color-bg-surface-subtle);
     --admin-table-badge-hidden-color:    var(--color-text-secondary);
+    --admin-table-badge-danger-bg:       var(--color-danger-soft);
+    --admin-table-badge-danger-color:    var(--color-danger);
+    --admin-table-badge-info-bg:         var(--color-info-soft);
+    --admin-table-badge-info-color:      var(--color-info);
     --admin-table-danger-color:          var(--color-danger);
     --admin-table-danger-border-color:   var(--color-danger);
     --admin-table-danger-hover-bg:       var(--color-danger-soft);
+    --admin-table-sort-handle-color:     var(--color-text-secondary);
+    --admin-table-sort-handle-hover-bg:  var(--color-bg-surface-hover);
+    --admin-table-drag-bg:               var(--color-bg-surface);
+    --admin-table-drag-shadow:           var(--shadow-md);
+    --admin-table-row-new-bg:            var(--color-brand-green-soft);
+    --admin-table-row-status-new-bg:           var(--color-info-soft);
+    --admin-table-row-status-new-accent:       var(--color-info);
+    --admin-table-row-status-done-bg:          var(--color-success-soft);
+    --admin-table-row-status-done-accent:      var(--color-success);
+    --admin-table-row-status-cancelled-bg:     var(--color-danger-soft);
+    --admin-table-row-status-cancelled-accent: var(--color-danger);
 }
 
 :root {
     --admin-toolbar-color:             var(--color-text-primary);
     --admin-toolbar-muted-color:       var(--color-text-secondary);
+}
+
+:root {
+    --admin-live-status-color:         var(--color-text-secondary);
+    --admin-live-status-error-color:   var(--color-danger);
+}
+
+:root {
+    --admin-mail-preview-bg:           var(--color-bg-page);
+    --admin-mail-preview-border-color: var(--color-border);
+}
+
+:root {
+    --admin-campaign-color:              var(--color-text-primary);
+    --admin-campaign-muted-color:        var(--color-text-secondary);
+    --admin-campaign-error-color:        var(--color-danger);
+    --admin-campaign-progress-track-bg:  var(--color-bg-surface-subtle);
+    --admin-campaign-progress-fill-bg:   var(--color-accent);
+    --admin-campaign-stat-bg:            var(--color-bg-surface-subtle);
+    --admin-campaign-stat-border-color:  var(--color-border);
+}
+
+:root {
+    --content-editor-outline-color:          var(--color-info);
+    --content-editor-hover-outline-color:    var(--color-info);
+    --content-editor-active-outline-color:   var(--color-accent);
+    --content-editor-active-bg:              var(--color-info-soft);
+    --content-editor-changed-color:          var(--color-brand-green);
+    --content-editor-error-color:            var(--color-danger);
+    --content-editor-error-bg:               var(--color-danger-soft);
+    --content-editor-panel-bg:               var(--color-bg-surface);
+    --content-editor-panel-color:            var(--color-text-primary);
+    --content-editor-panel-muted-color:      var(--color-text-secondary);
+    --content-editor-panel-border-color:     var(--color-border);
+    --content-editor-panel-inspector-bg:     var(--color-bg-surface-subtle);
+    --content-editor-panel-shadow:           var(--shadow-lg);
+    --content-editor-panel-success-color:    var(--color-success);
+    --content-editor-panel-error-color:      var(--color-danger);
+    --content-editor-panel-toggle-bg:        var(--color-accent);
+    --content-editor-panel-toggle-color:     var(--color-text-inverse);
 }
 
 *,
@@ -1259,6 +1329,43 @@ h3 {
     backdrop-filter: blur(4px);
 }
 
+.modal[open] {
+    animation: modal-appear var(--transition-modal) both;
+}
+
+.modal[open]::backdrop {
+    animation: modal-backdrop-appear var(--transition-modal) both;
+}
+
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-4)) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes modal-backdrop-appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal[open],
+    .modal[open]::backdrop {
+        animation: none;
+    }
+}
+
 .modal__box {
     display: grid;
     gap: var(--space-5);
@@ -1327,6 +1434,51 @@ h3 {
     background-color: var(--notify-error-bg);
     color: var(--notify-error-color);
     border-color: var(--notify-error-border-color);
+}
+
+.notify--dismissible {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+    transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.notify--dismissible.is-closing {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+}
+
+.notify__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.notify__close {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    margin: -0.25rem -0.35rem -0.25rem 0;
+    padding: 0;
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+    color: currentColor;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.notify__close:hover {
+    background-color: var(--notify-close-hover-bg);
+    border-color: var(--notify-close-hover-border-color);
+}
+
+.notify__close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 
 .site-header {
@@ -1710,6 +1862,12 @@ h3 {
     padding-top: var(--space-7);
 }
 
+.showcase__list.is-animating {
+    align-content: start;
+    overflow: clip;
+    overflow-clip-margin: var(--space-8);
+}
+
 @media (min-width: 48em) {
     .showcase__list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1897,6 +2055,33 @@ h3 {
     font-size: var(--font-size-base);
 }
 
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .faq__item {
+        interpolate-size: allow-keywords;
+    }
+
+    .faq__item::details-content {
+        block-size: 0;
+        opacity: 0;
+        overflow: clip;
+        transition:
+            block-size var(--transition-disclosure),
+            opacity var(--transition-disclosure),
+            content-visibility var(--transition-disclosure) allow-discrete;
+    }
+
+    .faq__item[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faq__item::details-content {
+        transition: none;
+    }
+}
+
 .reviews {
     position: relative;
     padding-block: var(--space-section);
@@ -1904,10 +2089,11 @@ h3 {
 }
 
 .reviews__decor {
-    right: -4rem;
+    right: -8rem;
     bottom: -2rem;
     width: 13rem;
     opacity: 0.92;
+    transform: translateX(-50%);
 }
 
 .reviews__grid {
@@ -2112,6 +2298,17 @@ h3 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--space-8) var(--space-10);
     }
+}
+
+.error-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.error-page__main {
+    display: grid;
+    flex: 1;
 }
 
 .sr-only {

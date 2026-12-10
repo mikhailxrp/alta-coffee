@@ -3,7 +3,7 @@
 	<head>
 <?= $sections['head'] ?>
 	</head>
-	<body id="top">
+	<body id="top"<?= !empty($isEditMode) ? ' class="is-content-editing is-content-highlight"' : '' ?>>
 		<a class="skip-link" href="#main">Перейти к основному содержимому</a>
 
 <?= $sections['header'] ?>
@@ -35,6 +35,9 @@
 			</p>
 <?php endforeach; ?>
 		</div>
+<?php endif; ?>
+<?php if (!empty($editorPanelHtml)): ?>
+<?= $editorPanelHtml ?>
 <?php endif; ?>
 	</body>
 </html>

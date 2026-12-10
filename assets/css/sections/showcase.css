@@ -31,6 +31,12 @@
     padding-top: var(--space-7);
 }
 
+.showcase__list.is-animating {
+    align-content: start;
+    overflow: clip;
+    overflow-clip-margin: var(--space-8);
+}
+
 @media (min-width: 48em) {
     .showcase__list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
