@@ -20,15 +20,16 @@
 - **Готово (фаза 1):** прототип лендинга, перенесённый на PHP в фазе 2,
   стили в `assets/css/`, ES-модули в `assets/js/`, сборка бандлов `bin/build-assets.php`.
 - **В работе (фаза 2):** серверная часть на PHP + SQLite и админ-панель лендинга.
-  Готовы этапы 1–7: `index.php`, `server/app/`, `server/templates/`, `server/config/`,
+  Готовы этапы 1–8: `index.php`, `server/app/`, `server/templates/`, `server/config/`,
   `server/database/` (`schema.sql`, `seed.php`), `server/bin/` (`init-db.php`, `create-admin.php`);
   лендинг и JSON-LD собираются из `.tpl` и SQLite; формы лендинга (`/forms/order`,
   `/forms/question`, `/forms/subscribe`) принимаются на сервере с валидацией, CSRF, JSON и PRG;
-  реализованы вход в админку (`/admin/login`, `/admin/logout`), защита `/admin/*`, ограничение
-  попыток входа, сводка `/admin`, редактирование настроек `/admin/settings`, CRUD товаров
-  `/admin/products`, FAQ `/admin/faq` и отзывов `/admin/reviews` с сортировкой, скрытием и
-  загрузкой фото в WebP (`image-service.php`, `server/config/images.php`), бандлы `admin.css`
-  и `admin.js`. Разделов заявок (заказы, вопросы, подписчики) в админке ещё нет.
+  в админке реализованы вход (`/admin/login`, `/admin/logout`), защита `/admin/*`, ограничение
+  попыток входа, сводка `/admin`, настройки `/admin/settings`, CRUD товаров `/admin/products`,
+  FAQ `/admin/faq`, отзывов `/admin/reviews` с загрузкой фото в WebP (`image-service.php`,
+  `server/config/images.php`), а также разделы заявок `/admin/orders`, `/admin/questions` и
+  `/admin/subscribers` (с экспортом CSV), бандлы `admin.css` и `admin.js`. Остался этап 9
+  (публикация: динамический `/llms.txt`, `robots.txt`, `deploy.md`, `README.md`).
   План — [current-task.md](current-task.md), правила PHP — [docs/specs/php.md](docs/specs/php.md).
   Требования к заявкам и бэклог админки —
   в [docs/product/logic/order-pickup.md](docs/product/logic/order-pickup.md).
@@ -241,7 +242,7 @@
 |----------|---------------|
 | [assets-build.md](docs/modules/assets-build.md) | Сборка CSS/JS бандлов (`bin/build-assets.php`) |
 | [images.md](docs/modules/images.md) | Загрузка, проверка `finfo`, ресайз и сохранение фото в WebP через GD |
-| [server.md](docs/modules/server.md) | Каркас PHP, БД SQLite, приём форм и админка контента (этапы 1–7) |
+| [server.md](docs/modules/server.md) | Каркас PHP, БД SQLite, приём форм и полная админка (этапы 1–8) |
 | [order-pickup.md](docs/modules/order-pickup.md) | Выбор даты и времени получения заказа в модалке `#order-modal` |
 | [show-more.md](docs/modules/show-more.md) | Раскрытие и сворачивание списка товаров |
 

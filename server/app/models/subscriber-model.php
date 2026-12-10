@@ -10,6 +10,21 @@ function countSubscribers(): int
     return (int) $statement->fetchColumn();
 }
 
+function getAllSubscribers(): array
+{
+    $statement = getDatabaseConnection()->prepare(
+        'SELECT
+            id,
+            email,
+            created_at
+        FROM subscribers
+        ORDER BY created_at DESC, id DESC'
+    );
+    $statement->execute();
+
+    return $statement->fetchAll();
+}
+
 function createSubscriberIfNotExists(string $email): void
 {
     $now = (new DateTimeImmutable('now'))->format('Y-m-d H:i:s');

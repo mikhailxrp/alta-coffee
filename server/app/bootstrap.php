@@ -72,4 +72,7 @@ require_once __DIR__ . '/controllers/admin/settings-controller.php';
 require_once __DIR__ . '/controllers/admin/product-controller.php';
 require_once __DIR__ . '/controllers/admin/faq-controller.php';
 require_once __DIR__ . '/controllers/admin/review-controller.php';
+require_once __DIR__ . '/controllers/admin/order-controller.php';
+require_once __DIR__ . '/controllers/admin/question-controller.php';
+require_once __DIR__ . '/controllers/admin/subscriber-controller.php';
 require_once __DIR__ . '/core/app.php';
