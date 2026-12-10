@@ -4,6 +4,12 @@
 			<h1 class="admin-toolbar__title" id="mail-settings-title">Почта</h1>
 			<p class="admin-toolbar__subtitle">Настройки SMTP для уведомлений о заявках и рассылок подписчикам.</p>
 		</div>
+		<div class="admin-toolbar__actions">
+			<form class="admin-table__inline-form" action="/admin/mail/test" method="post">
+				<input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
+				<button class="btn btn--secondary" type="submit">Отправить тестовое письмо</button>
+			</form>
+		</div>
 	</div>
 
 <?php if ($isPasswordUnreadable): ?>
@@ -218,4 +224,69 @@
 			<button class="btn btn--primary" type="submit">Сохранить настройки</button>
 		</div>
 	</form>
+</section>
+
+<section class="admin-section" aria-labelledby="mail-log-title">
+	<div class="admin-toolbar">
+		<div>
+			<h2 class="admin-toolbar__title" id="mail-log-title">Журнал отправок</h2>
+			<p class="admin-toolbar__subtitle">Последние 20 писем: уведомления о заказах и вопросах, тестовые отправки.</p>
+		</div>
+	</div>
+
+<?php if ($logEntries === []): ?>
+	<div class="admin-card">
+		<p class="admin-card__label">Писем ещё не было.</p>
+	</div>
+<?php else: ?>
+	<div class="admin-table__wrap">
+		<table class="admin-table">
+			<caption class="admin-table__caption">
+				Показано записей: <?= e((string) count($logEntries)) ?>
+			</caption>
+			<thead class="admin-table__head">
+				<tr>
+					<th class="admin-table__cell admin-table__cell--head" scope="col">Дата</th>
+					<th class="admin-table__cell admin-table__cell--head" scope="col">Тип</th>
+					<th class="admin-table__cell admin-table__cell--head" scope="col">Получатели</th>
+					<th class="admin-table__cell admin-table__cell--head" scope="col">Тема</th>
+					<th class="admin-table__cell admin-table__cell--head" scope="col">Статус</th>
+					<th class="admin-table__cell admin-table__cell--head" scope="col">Ошибка</th>
+				</tr>
+			</thead>
+			<tbody>
+<?php foreach ($logEntries as $entry): ?>
+				<tr class="admin-table__row">
+					<td class="admin-table__cell admin-table__cell--nowrap">
+						<?= e((string) $entry['created_label']) ?>
+					</td>
+					<td class="admin-table__cell admin-table__cell--nowrap">
+						<?= e((string) $entry['kind_label']) ?>
+					</td>
+					<td class="admin-table__cell">
+						<?= e((string) $entry['recipients']) ?>
+					</td>
+					<th class="admin-table__cell" scope="row">
+						<?= e((string) $entry['subject']) ?>
+					</th>
+					<td class="admin-table__cell admin-table__cell--nowrap">
+<?php if ((string) $entry['status'] === 'sent'): ?>
+						<span class="admin-table__badge admin-table__badge--published">Отправлено</span>
+<?php else: ?>
+						<span class="admin-table__badge admin-table__badge--danger">Ошибка</span>
+<?php endif; ?>
+					</td>
+					<td class="admin-table__cell">
+<?php if ((string) $entry['error'] !== ''): ?>
+						<span class="admin-table__text"><?= e((string) $entry['error']) ?></span>
+<?php else: ?>
+						<span class="admin-table__meta">—</span>
+<?php endif; ?>
+					</td>
+				</tr>
+<?php endforeach; ?>
+			</tbody>
+		</table>
+	</div>
+<?php endif; ?>
 </section>

@@ -55,10 +55,28 @@ function updateAdminMailSettings(): void
     redirect('/admin/mail', 303);
 }
 
+function sendAdminTestMail(): void
+{
+    $result = sendSettingsTestMail();
+    setFlashMessage($result['success'] ? 'success' : 'error', $result['message']);
+    redirect('/admin/mail', 303);
+}
+
 function renderAdminMailPage(array $values, array $errors, array $settings, int $status): void
 {
     $hasSavedPassword = (string) $settings['password_encrypted'] !== '';
     $isPasswordUnreadable = $hasSavedPassword && decryptMailPassword((string) $settings['password_encrypted']) === null;
+    $kindLabels = getMailLogKindLabels();
+
+    $logEntries = [];
+    foreach (getRecentMailLogEntries(20) as $entry) {
+        $kindKey = (string) $entry['kind'];
+        $logEntries[] = [
+            ...$entry,
+            'kind_label' => $kindLabels[$kindKey] ?? $kindKey,
+            'created_label' => formatAdminDateTime((string) $entry['created_at']),
+        ];
+    }
 
     renderAdminLayout('admin/mail', [
         'csrfToken' => getCsrfToken(),
@@ -67,6 +85,7 @@ function renderAdminMailPage(array $values, array $errors, array $settings, int 
         'encryptionOptions' => getMailEncryptionOptions(),
         'hasSavedPassword' => $hasSavedPassword,
         'isPasswordUnreadable' => $isPasswordUnreadable,
+        'logEntries' => $logEntries,
     ], 'Почта — Админка Альта-Кофе', 'mail', $status);
 }
 

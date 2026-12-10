@@ -13,7 +13,8 @@ function handleOrderForm(): void
     }
 
     $data = $validation['data'];
-    createOrder($data);
+    $orderId = createOrder($data);
+    register_shutdown_function('notifyAboutNewOrder', $orderId);
 
     $dateLabel = formatPickupSuccessDateLabel($data['pickup_date']);
     $message = sprintf(
@@ -37,7 +38,8 @@ function handleQuestionForm(): void
         return;
     }
 
-    createQuestion($validation['data']);
+    $questionId = createQuestion($validation['data']);
+    register_shutdown_function('notifyAboutNewQuestion', $questionId);
     $message = 'Спасибо! Вопрос принят — бариста ответит в течение 15 минут в рабочее время.';
 
     respondFormSuccess($message, 'contacts');

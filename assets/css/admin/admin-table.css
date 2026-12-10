@@ -131,6 +131,16 @@
     color: var(--admin-table-badge-hidden-color);
 }
 
+.admin-table__badge--danger {
+    background-color: var(--admin-table-badge-danger-bg);
+    color: var(--admin-table-badge-danger-color);
+}
+
+.admin-table__badge--info {
+    background-color: var(--admin-table-badge-info-bg);
+    color: var(--admin-table-badge-info-color);
+}
+
 .admin-table__actions {
     display: flex;
     flex-wrap: wrap;

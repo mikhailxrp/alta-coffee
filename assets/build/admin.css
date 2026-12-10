@@ -325,6 +325,10 @@
     --admin-table-badge-published-color: var(--color-success);
     --admin-table-badge-hidden-bg:       var(--color-bg-surface-subtle);
     --admin-table-badge-hidden-color:    var(--color-text-secondary);
+    --admin-table-badge-danger-bg:       var(--color-danger-soft);
+    --admin-table-badge-danger-color:    var(--color-danger);
+    --admin-table-badge-info-bg:         var(--color-info-soft);
+    --admin-table-badge-info-color:      var(--color-info);
     --admin-table-danger-color:          var(--color-danger);
     --admin-table-danger-border-color:   var(--color-danger);
     --admin-table-danger-hover-bg:       var(--color-danger-soft);
@@ -1449,6 +1453,16 @@ h3 {
 .admin-table__badge--hidden {
     background-color: var(--admin-table-badge-hidden-bg);
     color: var(--admin-table-badge-hidden-color);
+}
+
+.admin-table__badge--danger {
+    background-color: var(--admin-table-badge-danger-bg);
+    color: var(--admin-table-badge-danger-color);
+}
+
+.admin-table__badge--info {
+    background-color: var(--admin-table-badge-info-bg);
+    color: var(--admin-table-badge-info-color);
 }
 
 .admin-table__actions {

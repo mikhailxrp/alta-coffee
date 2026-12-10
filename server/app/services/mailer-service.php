@@ -98,6 +98,58 @@ function parseMailRecipientList(string $recipientsText): array
     return $result;
 }
 
+function prepareMailDeliveryConfig(array $settings, bool $requireRecipients = true): array
+{
+    $host = trim((string) ($settings['host'] ?? ''));
+    $fromEmail = trim((string) ($settings['from_email'] ?? ''));
+    $username = (string) ($settings['username'] ?? '');
+    $passwordEncrypted = (string) ($settings['password_encrypted'] ?? '');
+    $recipients = parseMailRecipientList((string) ($settings['recipients'] ?? ''));
+
+    if ($host === '' || !isValidEmailAddress($fromEmail) || ($requireRecipients && $recipients === [])) {
+        return [
+            'ok' => false,
+            'code' => 'incomplete',
+            'error' => 'Сначала заполни и сохрани настройки.',
+            'password' => '',
+            'recipients' => $recipients,
+        ];
+    }
+
+    $password = '';
+    if ($passwordEncrypted !== '') {
+        $decrypted = decryptMailPassword($passwordEncrypted);
+        if ($decrypted === null) {
+            return [
+                'ok' => false,
+                'code' => 'decrypt_failed',
+                'error' => 'Пароль не удаётся прочитать — введите его заново.',
+                'password' => '',
+                'recipients' => $recipients,
+            ];
+        }
+        $password = $decrypted;
+    }
+
+    if ($username !== '' && $password === '') {
+        return [
+            'ok' => false,
+            'code' => 'incomplete',
+            'error' => 'Сначала заполни и сохрани настройки.',
+            'password' => '',
+            'recipients' => $recipients,
+        ];
+    }
+
+    return [
+        'ok' => true,
+        'code' => 'ok',
+        'error' => '',
+        'password' => $password,
+        'recipients' => $recipients,
+    ];
+}
+
 function sanitizeMailError(string $message, string $password = '', string $username = ''): string
 {
     $cleaned = $message;

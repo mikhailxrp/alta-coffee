@@ -71,6 +71,7 @@ require_once __DIR__ . '/services/pickup-slot-service.php';
 require_once __DIR__ . '/services/landing-data-service.php';
 require_once __DIR__ . '/services/mail-secret-service.php';
 require_once __DIR__ . '/services/mailer-service.php';
+require_once __DIR__ . '/services/notification-service.php';
 require_once __DIR__ . '/controllers/landing-controller.php';
 require_once __DIR__ . '/controllers/form-controller.php';
 require_once __DIR__ . '/controllers/admin/auth-controller.php';
