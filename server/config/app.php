@@ -29,6 +29,7 @@ return [
         'max_login_attempts' => 5,
         'lockout_minutes' => 15,
     ],
+    'admin_live_poll_seconds' => 15,
     'asset_bundles' => [
         'assets/css/main.css' => 'assets/build/main.css',
         'assets/js/main.js' => 'assets/build/main.js',

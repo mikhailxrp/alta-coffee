@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-function showAdminOrders(): void
+function getAdminOrdersViewData(array $query): array
 {
     $timezone = new DateTimeZone(APP_CONFIG['timezone']);
     $todayYmd = (new DateTimeImmutable('now', $timezone))->format('Y-m-d');
     $statusLabels = getOrderStatusLabels();
     $categoryLabels = getProductCategoryLabels();
 
-    $rawDate = is_string($_GET['date'] ?? null) ? trim($_GET['date']) : '';
+    $rawDate = is_string($query['date'] ?? null) ? trim($query['date']) : '';
     $onlyUpcoming = $rawDate === 'upcoming';
     $dateFilter = $todayYmd;
 
@@ -19,7 +19,7 @@ function showAdminOrders(): void
         $dateFilter = $rawDate;
     }
 
-    $rawStatus = is_string($_GET['status'] ?? null) ? trim($_GET['status']) : '';
+    $rawStatus = is_string($query['status'] ?? null) ? trim($query['status']) : '';
     $statusFilter = array_key_exists($rawStatus, $statusLabels) ? $rawStatus : '';
 
     $rawOrders = getFilteredOrders(
@@ -34,25 +34,56 @@ function showAdminOrders(): void
         $pickupParts = formatOrderPickupDisplay((string) $order['pickup_at'], $timezone);
         $categoryKey = (string) $order['category'];
         $orders[] = [
-            ...$order,
-            'pickup_time_label' => $pickupParts['time'],
-            'pickup_date_label' => $pickupParts['date'],
-            'formatted_price' => formatPrice((int) $order['item_price']),
-            'category_label' => $categoryLabels[$categoryKey] ?? $categoryKey,
-            'phone_href' => formatPhoneHref((string) $order['phone']),
+            'id' => (int) $order['id'],
+            'status' => (string) $order['status'],
+            'pickupTimeLabel' => $pickupParts['time'],
+            'pickupDateLabel' => $pickupParts['date'],
+            'itemTitle' => (string) $order['item_title'],
+            'formattedPrice' => formatPrice((int) $order['item_price']),
+            'categoryLabel' => $categoryLabels[$categoryKey] ?? $categoryKey,
+            'name' => (string) $order['name'],
+            'phone' => (string) $order['phone'],
+            'phoneHref' => formatPhoneHref((string) $order['phone']),
+            'note' => (string) $order['note'],
         ];
     }
 
-    renderAdminLayout('admin/orders/index', [
+    $signature = sha1(json_encode($orders, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
+
+    return [
         'orders' => $orders,
+        'count' => count($orders),
+        'signature' => $signature,
         'todayYmd' => $todayYmd,
         'dateFilter' => $dateFilter,
         'onlyUpcoming' => $onlyUpcoming,
         'statusFilter' => $statusFilter,
         'statusLabels' => $statusLabels,
         'returnDate' => $onlyUpcoming ? 'upcoming' : $dateFilter,
-        'csrfToken' => getCsrfToken(),
-    ], 'Заказы — Админка Альта-Кофе', 'orders');
+    ];
+}
+
+function showAdminOrders(): void
+{
+    $viewData = getAdminOrdersViewData($_GET);
+    $viewData['csrfToken'] = getCsrfToken();
+
+    renderAdminLayout('admin/orders/index', $viewData, 'Заказы — Админка Альта-Кофе', 'orders');
+}
+
+function getAdminOrdersLiveData(): void
+{
+    session_write_close();
+    $viewData = getAdminOrdersViewData($_GET);
+
+    sendJson([
+        'success' => true,
+        'data' => [
+            'signature' => $viewData['signature'],
+            'count' => $viewData['count'],
+            'orders' => $viewData['orders'],
+        ],
+    ], 200);
 }
 
 function updateAdminOrderStatus(int $id): void

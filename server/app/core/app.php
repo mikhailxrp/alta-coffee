@@ -20,6 +20,10 @@ function runApplication(): void
 
     $isAdminPath = $path === '/admin' || str_starts_with($path, '/admin/');
     if ($isAdminPath && $path !== '/admin/login' && !isAdminAuthenticated()) {
+        if (isJsonRequest()) {
+            sendJson(['success' => false, 'errors' => ['form' => 'Сессия истекла. Обнови страницу и войди снова.']], 401);
+        }
+
         redirect('/admin/login', 303);
     }
 
