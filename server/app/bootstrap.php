@@ -78,6 +78,7 @@ require_once __DIR__ . '/services/notification-service.php';
 require_once __DIR__ . '/services/newsletter-service.php';
 require_once __DIR__ . '/controllers/landing-controller.php';
 require_once __DIR__ . '/controllers/form-controller.php';
+require_once __DIR__ . '/controllers/unsubscribe-controller.php';
 require_once __DIR__ . '/controllers/admin/auth-controller.php';
 require_once __DIR__ . '/controllers/admin/dashboard-controller.php';
 require_once __DIR__ . '/controllers/admin/settings-controller.php';

@@ -47,7 +47,8 @@ function runApplication(): void
         return;
     }
 
-    if ($method === 'POST' && !validateCsrfToken($_POST['csrf_token'] ?? null)) {
+    $isOneClickUnsubscribe = $method === 'POST' && preg_match('~\A/unsubscribe/[a-f0-9]{32}\z~', $path) === 1;
+    if ($method === 'POST' && !$isOneClickUnsubscribe && !validateCsrfToken($_POST['csrf_token'] ?? null)) {
         if (isJsonRequest()) {
             sendJson(['success' => false, 'errors' => ['form' => 'Обнови страницу и попробуй ещё раз.']], 419);
         }

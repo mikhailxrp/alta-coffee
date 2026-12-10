@@ -237,6 +237,8 @@
 | [order-pickup.md](docs/product/logic/order-pickup.md) | Время получения заказа по категориям; бэклог сервера и админки заказов |
 | [admin-sorting.md](docs/product/logic/admin-sorting.md) | Сортировка товаров, FAQ и отзывов: перетаскивание, кнопки и ограничения |
 | [content-editor.md](docs/product/logic/content-editor.md) | Визуальный редактор статических текстов: границы, формат, лимиты и сохранение |
+| [notifications.md](docs/product/logic/notifications.md) | Почтовые уведомления о новых заказах и вопросах: правила, тексты, поведение при ошибке |
+| [newsletters.md](docs/product/logic/newsletters.md) | Шаблоны писем, подстановки, жизненный цикл рассылок, отписка и повторная подписка |
 
 ### Модули (`docs/modules/`)
 
@@ -250,12 +252,14 @@
 | [admin-sort.md](docs/modules/admin-sort.md) | Перетаскивание строк админки, мобильные кнопки и сохранение порядка |
 | [admin-live.md](docs/modules/admin-live.md) | Автообновление сводки и списка заказов в админке через опрос `fetch` |
 | [content-editor.md](docs/modules/content-editor.md) | Визуальный редактор текстов лендинга (`/admin/editor`), хуки `data-content-*` и API сохранения |
+| [newsletter.md](docs/modules/newsletter.md) | Макет писем, рендер рассылок, пакетная отправка `send-batch`, блокировка и JS прогресса |
 
 ### Интеграции (`docs/integrations/`)
 
 | Документ | Что описывает |
 |----------|---------------|
 | [agent-skills.md](docs/integrations/agent-skills.md) | Проектные навыки для Codex, Claude Code и Antigravity |
+| [smtp.md](docs/integrations/smtp.md) | Интеграция PHPMailer и SMTP: шифрование, хранение пароля, проверка через Mailpit и провайдеры |
 
 ### Схема БД
 

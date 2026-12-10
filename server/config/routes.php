@@ -7,6 +7,8 @@ return [
     ['method' => 'POST', 'path' => '/forms/order', 'handler' => 'handleOrderForm'],
     ['method' => 'POST', 'path' => '/forms/question', 'handler' => 'handleQuestionForm'],
     ['method' => 'POST', 'path' => '/forms/subscribe', 'handler' => 'handleSubscribeForm'],
+    ['method' => 'GET', 'path' => '/unsubscribe/{token}', 'handler' => 'showUnsubscribePage'],
+    ['method' => 'POST', 'path' => '/unsubscribe/{token}', 'handler' => 'handleUnsubscribe'],
     ['method' => 'GET', 'path' => '/admin/login', 'handler' => 'showAdminLogin'],
     ['method' => 'POST', 'path' => '/admin/login', 'handler' => 'handleAdminLogin'],
     ['method' => 'POST', 'path' => '/admin/logout', 'handler' => 'handleAdminLogout'],

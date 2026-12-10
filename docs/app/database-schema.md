@@ -140,10 +140,14 @@
 
 ### `subscribers` — подписчики на промокод
 
+Уникальный индекс: `idx_subscribers_unsubscribe_token (unsubscribe_token)`.
+
 | Поле | Тип | Описание |
 |------|-----|----------|
 | `id` | `INTEGER PRIMARY KEY` | Идентификатор |
 | `email` | `TEXT NOT NULL UNIQUE COLLATE NOCASE` | Электронная почта |
+| `unsubscribe_token` | `TEXT UNIQUE` | Секретный 32-символьный hex-токен для ссылки отписки |
+| `unsubscribed_at` | `TEXT` | Дата отписки по Москве (`NULL` — подписчик активен) |
 | `created_at` | `TEXT NOT NULL` | Дата подписки |
 
 ### `schema_migrations` — применённые миграции схемы
@@ -164,6 +168,101 @@
 | `content_key` | `TEXT PRIMARY KEY` | Ключ блока из реестра (`hero.title`, `story.cta` и т. д.) |
 | `value` | `TEXT NOT NULL` | Простой текст (переносы только `\n`, без `\r`) |
 | `updated_at` | `TEXT NOT NULL` | Время последнего изменения по Москве |
+
+### `mail_settings` — настройки SMTP и уведомлений
+
+Хранит ровно одну запись (`id = 1`). Миграция `002-mail-settings.sql`.
+
+| Поле | Тип | Описание |
+|------|-----|----------|
+| `id` | `INTEGER PRIMARY KEY CHECK (id = 1)` | Фиксированный идентификатор `1` |
+| `is_enabled` | `INTEGER NOT NULL DEFAULT 0` | Включена ли отправка уведомлений (`0`/`1`) |
+| `host` | `TEXT NOT NULL DEFAULT ''` | Хост SMTP-сервера |
+| `port` | `INTEGER NOT NULL DEFAULT 465` | Порт SMTP (`1`–`65535`) |
+| `encryption` | `TEXT NOT NULL DEFAULT 'ssl'` | `ssl`, `tls` или `none` |
+| `username` | `TEXT NOT NULL DEFAULT ''` | Логин SMTP |
+| `password_encrypted` | `TEXT NOT NULL DEFAULT ''` | Зашифрованный пароль (`base64(nonce . ciphertext)`), пусто если пароля нет |
+| `from_email` | `TEXT NOT NULL DEFAULT ''` | Email отправителя |
+| `from_name` | `TEXT NOT NULL DEFAULT 'Альта-Кофе'` | Имя отправителя |
+| `recipients` | `TEXT NOT NULL DEFAULT ''` | Адреса получателей уведомлений через `\n` (до 5) |
+| `notify_orders` | `INTEGER NOT NULL DEFAULT 1` | Уведомлять о новых заказах (`0`/`1`) |
+| `notify_questions` | `INTEGER NOT NULL DEFAULT 1` | Уведомлять о новых вопросах (`0`/`1`) |
+| `updated_at` | `TEXT NOT NULL` | Дата последнего изменения |
+
+### `mail_log` — журнал уведомлений и тестовых писем
+
+Индекс: `idx_mail_log_created (created_at)`. Хранит последние 200 записей. Миграция `002-mail-settings.sql`.
+
+| Поле | Тип | Описание |
+|------|-----|----------|
+| `id` | `INTEGER PRIMARY KEY` | Идентификатор |
+| `kind` | `TEXT NOT NULL` | Тип: `order`, `question` или `test` |
+| `recipients` | `TEXT NOT NULL` | Список получателей через запятую |
+| `subject` | `TEXT NOT NULL` | Тема письма |
+| `status` | `TEXT NOT NULL` | `sent` или `failed` |
+| `error` | `TEXT NOT NULL DEFAULT ''` | Очищенный текст ошибки (без пароля) |
+| `created_at` | `TEXT NOT NULL` | Время попытки отправки |
+
+### `mail_templates` — шаблоны писем для рассылок
+
+Миграция `003-newsletters.sql`. Содержит 3 системных шаблона (`is_system = 1`) и пользовательские шаблоны.
+
+| Поле | Тип | Описание |
+|------|-----|----------|
+| `id` | `INTEGER PRIMARY KEY` | Идентификатор |
+| `name` | `TEXT NOT NULL` | Название в админке |
+| `style` | `TEXT NOT NULL` | `sale`, `promo`, `news` или `plain` |
+| `is_system` | `INTEGER NOT NULL DEFAULT 0` | Системный шаблон (`1` — нельзя удалить) |
+| `subject` | `TEXT NOT NULL` | Тема письма |
+| `preheader` | `TEXT NOT NULL DEFAULT ''` | Строка превью в почтовом клиенте |
+| `badge` | `TEXT NOT NULL DEFAULT ''` | Метка над заголовком |
+| `heading` | `TEXT NOT NULL` | Заголовок письма |
+| `body` | `TEXT NOT NULL` | Простой текст (абзацы через `\n\n`) |
+| `button_text` | `TEXT NOT NULL DEFAULT ''` | Текст кнопки-ссылки |
+| `button_url` | `TEXT NOT NULL DEFAULT ''` | Относительный (`/…`) или `https://` URL кнопки |
+| `created_at` | `TEXT NOT NULL` | Дата создания |
+| `updated_at` | `TEXT NOT NULL` | Дата изменения |
+
+### `campaigns` — рассылки подписчикам
+
+Миграция `003-newsletters.sql`. При создании копирует поля шаблона и редактируется независимо.
+
+| Поле | Тип | Описание |
+|------|-----|----------|
+| `id` | `INTEGER PRIMARY KEY` | Идентификатор |
+| `template_id` | `INTEGER REFERENCES mail_templates (id) ON DELETE SET NULL` | Исходный шаблон |
+| `name` | `TEXT NOT NULL` | Название рассылки |
+| `style` | `TEXT NOT NULL` | `sale`, `promo`, `news` или `plain` |
+| `subject` | `TEXT NOT NULL` | Тема письма |
+| `preheader` | `TEXT NOT NULL DEFAULT ''` | Прехедер |
+| `badge` | `TEXT NOT NULL DEFAULT ''` | Метка над заголовком |
+| `heading` | `TEXT NOT NULL` | Заголовок |
+| `body` | `TEXT NOT NULL` | Текст письма |
+| `button_text` | `TEXT NOT NULL DEFAULT ''` | Текст кнопки |
+| `button_url` | `TEXT NOT NULL DEFAULT ''` | URL кнопки |
+| `status` | `TEXT NOT NULL DEFAULT 'draft'` | `draft`, `sending` или `sent` |
+| `recipients_total` | `INTEGER NOT NULL DEFAULT 0` | Число получателей в снимке запуска |
+| `sent_count` | `INTEGER NOT NULL DEFAULT 0` | Число успешно отправленных писем |
+| `failed_count` | `INTEGER NOT NULL DEFAULT 0` | Число ошибок доставки |
+| `batch_locked_until` | `TEXT` | Блокировка порции от параллельных вкладок (UTC/Москва) |
+| `created_at` | `TEXT NOT NULL` | Дата создания |
+| `updated_at` | `TEXT NOT NULL` | Дата изменения |
+| `started_at` | `TEXT` | Время запуска отправки |
+| `finished_at` | `TEXT` | Время завершения отправки |
+
+### `campaign_recipients` — получатели конкретной рассылки
+
+Уникальный ключ `(campaign_id, email)`, индекс `idx_campaign_recipients_status (campaign_id, status)`. Миграция `003-newsletters.sql`.
+
+| Поле | Тип | Описание |
+|------|-----|----------|
+| `id` | `INTEGER PRIMARY KEY` | Идентификатор |
+| `campaign_id` | `INTEGER NOT NULL REFERENCES campaigns (id) ON DELETE CASCADE` | Ссылка на рассылку |
+| `subscriber_id` | `INTEGER REFERENCES subscribers (id) ON DELETE SET NULL` | Ссылка на подписчика |
+| `email` | `TEXT NOT NULL` | Снимок адреса получателя |
+| `status` | `TEXT NOT NULL DEFAULT 'pending'` | `pending`, `sent`, `failed` или `skipped` |
+| `error` | `TEXT NOT NULL DEFAULT ''` | Очищенный текст ошибки |
+| `sent_at` | `TEXT` | Время отправки письма |
 
 ## Миграции схемы
 
