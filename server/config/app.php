@@ -36,5 +36,7 @@ return [
         'assets/js/main.js' => 'assets/build/main.js',
         'assets/css/admin.css' => 'assets/build/admin.css',
         'assets/js/admin.js' => 'assets/build/admin.js',
+        'assets/css/editor.css' => 'assets/build/editor.css',
+        'assets/js/editor.js' => 'assets/build/editor.js',
     ],
 ];

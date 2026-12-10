@@ -45,4 +45,6 @@ return [
     ['method' => 'POST', 'path' => '/admin/questions/{id}/status', 'handler' => 'updateAdminQuestionStatus'],
     ['method' => 'GET', 'path' => '/admin/subscribers', 'handler' => 'showAdminSubscribers'],
     ['method' => 'GET', 'path' => '/admin/subscribers/export', 'handler' => 'exportAdminSubscribersCsv'],
+    ['method' => 'GET', 'path' => '/admin/editor', 'handler' => 'showContentEditor'],
+    ['method' => 'POST', 'path' => '/admin/editor/content', 'handler' => 'saveContentEditorBlocks'],
 ];

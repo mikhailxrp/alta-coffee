@@ -18,10 +18,12 @@ function getDefaultAssetBundles(): array
         'css' => [
             'assets/css/main.css' => 'assets/build/main.css',
             'assets/css/admin.css' => 'assets/build/admin.css',
+            'assets/css/editor.css' => 'assets/build/editor.css',
         ],
         'js' => [
             'assets/js/main.js' => 'assets/build/main.js',
             'assets/js/admin.js' => 'assets/build/admin.js',
+            'assets/js/editor.js' => 'assets/build/editor.js',
         ],
     ];
 }

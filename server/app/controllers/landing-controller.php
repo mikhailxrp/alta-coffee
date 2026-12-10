@@ -4,10 +4,16 @@ declare(strict_types=1);
 
 function showLanding(): void
 {
-    $landingData = getLandingData();
+    renderLandingPage(false);
+}
+
+function renderLandingPage(bool $isEditMode = false): void
+{
+    $landingData = getLandingData($isEditMode);
+    $csrfToken = getCsrfToken();
     $data = [
         ...$landingData,
-        'csrfToken' => getCsrfToken(),
+        'csrfToken' => $csrfToken,
         'jsonLd' => renderTemplate('landing/json-ld', ['jsonLdContent' => $landingData['jsonLdContent']]),
     ];
 
@@ -16,8 +22,14 @@ function showLanding(): void
         $sections[$section] = renderTemplate('landing/' . $section, $data);
     }
 
+    $editorPanelHtml = $isEditMode
+        ? renderTemplate('components/content-editor-panel', ['csrfToken' => $csrfToken])
+        : '';
+
     echo renderTemplate('layouts/landing', [
+        'isEditMode' => $isEditMode,
         'sections' => $sections,
-        'flashMessages' => pullFlashMessages(),
+        'flashMessages' => $isEditMode ? [] : pullFlashMessages(),
+        'editorPanelHtml' => $editorPanelHtml,
     ]);
 }

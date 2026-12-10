@@ -146,6 +146,7 @@
     --z-base:                   1;
     --z-header:                 50;
     --z-drawer:                 80;
+    --z-editor-panel:           100;
     --z-notify:                 120;
 }
 
@@ -420,4 +421,27 @@
 :root {
     --admin-live-status-color:         var(--color-text-secondary);
     --admin-live-status-error-color:   var(--color-danger);
+}
+
+/* --------------------------------------------------------------------------
+   content-editor
+-------------------------------------------------------------------------- */
+:root {
+    --content-editor-outline-color:          var(--color-info);
+    --content-editor-hover-outline-color:    var(--color-info);
+    --content-editor-active-outline-color:   var(--color-accent);
+    --content-editor-active-bg:              var(--color-info-soft);
+    --content-editor-changed-color:          var(--color-brand-green);
+    --content-editor-error-color:            var(--color-danger);
+    --content-editor-error-bg:               var(--color-danger-soft);
+    --content-editor-panel-bg:               var(--color-bg-surface);
+    --content-editor-panel-color:            var(--color-text-primary);
+    --content-editor-panel-muted-color:      var(--color-text-secondary);
+    --content-editor-panel-border-color:     var(--color-border);
+    --content-editor-panel-inspector-bg:     var(--color-bg-surface-subtle);
+    --content-editor-panel-shadow:           var(--shadow-lg);
+    --content-editor-panel-success-color:    var(--color-success);
+    --content-editor-panel-error-color:      var(--color-danger);
+    --content-editor-panel-toggle-bg:        var(--color-accent);
+    --content-editor-panel-toggle-color:     var(--color-text-inverse);
 }

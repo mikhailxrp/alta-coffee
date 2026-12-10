@@ -236,6 +236,7 @@
 |----------|---------------|
 | [order-pickup.md](docs/product/logic/order-pickup.md) | Время получения заказа по категориям; бэклог сервера и админки заказов |
 | [admin-sorting.md](docs/product/logic/admin-sorting.md) | Сортировка товаров, FAQ и отзывов: перетаскивание, кнопки и ограничения |
+| [content-editor.md](docs/product/logic/content-editor.md) | Визуальный редактор статических текстов: границы, формат, лимиты и сохранение |
 
 ### Модули (`docs/modules/`)
 
@@ -248,6 +249,7 @@
 | [show-more.md](docs/modules/show-more.md) | Раскрытие и сворачивание списка товаров |
 | [admin-sort.md](docs/modules/admin-sort.md) | Перетаскивание строк админки, мобильные кнопки и сохранение порядка |
 | [admin-live.md](docs/modules/admin-live.md) | Автообновление сводки и списка заказов в админке через опрос `fetch` |
+| [content-editor.md](docs/modules/content-editor.md) | Визуальный редактор текстов лендинга (`/admin/editor`), хуки `data-content-*` и API сохранения |
 
 ### Интеграции (`docs/integrations/`)
 

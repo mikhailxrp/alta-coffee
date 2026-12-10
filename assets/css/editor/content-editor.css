@@ -1,0 +1,61 @@
+.is-content-editing [data-content-key] {
+    transition:
+        outline-color var(--transition-fast),
+        background-color var(--transition-fast);
+}
+
+.is-content-highlight [data-content-key] {
+    outline: 1.5px dashed var(--content-editor-outline-color);
+    outline-offset: 3px;
+    cursor: text;
+}
+
+.is-content-highlight [data-content-key]:hover,
+.is-content-editing [data-content-key]:focus-visible {
+    outline: 2px solid var(--content-editor-hover-outline-color);
+    outline-offset: 3px;
+    cursor: text;
+}
+
+.is-content-editing [data-content-key].is-editing {
+    outline: 2px solid var(--content-editor-active-outline-color);
+    outline-offset: 3px;
+    background-color: var(--content-editor-active-bg);
+    cursor: text;
+    min-height: 1em;
+    min-width: 2ch;
+}
+
+.is-content-editing [data-content-key].is-changed {
+    position: relative;
+}
+
+.is-content-editing [data-content-key].is-changed::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--content-editor-changed-color);
+    pointer-events: none;
+}
+
+.is-content-editing [data-content-key].is-invalid {
+    outline: 2px solid var(--content-editor-error-color);
+    outline-offset: 3px;
+    background-color: var(--content-editor-error-bg);
+    min-height: 1em;
+    min-width: 2ch;
+}
+
+.is-content-editing [data-content-key].is-invalid::after {
+    background-color: var(--content-editor-error-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .is-content-editing [data-content-key] {
+        transition: none;
+    }
+}
