@@ -18,6 +18,7 @@ function runApplication(): void
         }
     }
 
+    refreshAdminSessionActivity($path);
     $isAdminPath = $path === '/admin' || str_starts_with($path, '/admin/');
     if ($isAdminPath && $path !== '/admin/login' && !isAdminAuthenticated()) {
         if (isJsonRequest()) {

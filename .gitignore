@@ -7,3 +7,6 @@ uploads/*
 !uploads/.gitkeep
 # Security audit reports (may contain sensitive findings)
 security-audit-*.md
+
+# Hosting package contains a database snapshot and possibly SMTP secrets
+/deploy/

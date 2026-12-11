@@ -245,6 +245,7 @@
 | [content-editor.md](docs/product/logic/content-editor.md) | Визуальный редактор статических текстов: границы, формат, лимиты и сохранение |
 | [notifications.md](docs/product/logic/notifications.md) | Почтовые уведомления о новых заказах и вопросах: правила, тексты, поведение при ошибке |
 | [newsletters.md](docs/product/logic/newsletters.md) | Шаблоны писем, подстановки, жизненный цикл рассылок, отписка и повторная подписка |
+| [request-protection.md](docs/product/logic/request-protection.md) | Лимиты публичных форм, атомарные счётчики и сроки админских сессий |
 
 ### Модули (`docs/modules/`)
 

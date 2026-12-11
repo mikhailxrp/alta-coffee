@@ -214,6 +214,23 @@ function sendNewsletterTestEmail(array $content): array
     }
 }
 
+function acquireCampaignBatchFileLock(int $campaignId): mixed
+{
+    $directory = dirname((string) APP_CONFIG['database_path']);
+    $handle = fopen($directory . '/campaign-' . $campaignId . '.lock', 'c');
+    if ($handle === false) {
+        throw new RuntimeException('Не удалось открыть блокировку рассылки.');
+    }
+
+    if (!flock($handle, LOCK_EX | LOCK_NB)) {
+        fclose($handle);
+        return null;
+    }
+
+    // Файл не удаляется: все процессы должны блокировать один и тот же inode.
+    return $handle;
+}
+
 function sendCampaignBatch(int $campaignId): array
 {
     $campaign = findCampaignById($campaignId);
@@ -235,7 +252,8 @@ function sendCampaignBatch(int $campaignId): array
         ];
     }
 
-    if (!acquireCampaignBatchLock($campaignId, 120)) {
+    $batchLock = acquireCampaignBatchFileLock($campaignId);
+    if ($batchLock === null) {
         return [
             'http_status' => 409,
             'success' => false,
@@ -244,7 +262,29 @@ function sendCampaignBatch(int $campaignId): array
         ];
     }
 
+    $hasDatabaseLock = false;
     try {
+        if (!acquireCampaignBatchLock($campaignId, 120)) {
+            return [
+                'http_status' => 409,
+                'success' => false,
+                'data' => null,
+                'error' => 'Отправка уже идёт в другой вкладке.',
+            ];
+        }
+        $hasDatabaseLock = true;
+
+        // Статус мог измениться между первоначальной проверкой и захватом замка.
+        $campaign = findCampaignById($campaignId);
+        if ($campaign === null || (string) $campaign['status'] !== 'sending') {
+            return [
+                'http_status' => 409,
+                'success' => false,
+                'data' => null,
+                'error' => 'Рассылка не находится в процессе отправки.',
+            ];
+        }
+
         $batchSize = max(1, (int) (APP_CONFIG['campaign_batch_size'] ?? 20));
         $recipients = getPendingCampaignRecipients($campaignId, $batchSize);
         if ($recipients === []) {
@@ -391,6 +431,13 @@ function sendCampaignBatch(int $campaignId): array
             'error' => '',
         ];
     } finally {
-        releaseCampaignBatchLock($campaignId);
+        try {
+            if ($hasDatabaseLock) {
+                releaseCampaignBatchLock($campaignId);
+            }
+        } finally {
+            flock($batchLock, LOCK_UN);
+            fclose($batchLock);
+        }
     }
 }

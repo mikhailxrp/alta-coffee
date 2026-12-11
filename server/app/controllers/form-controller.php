@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 function handleOrderForm(): void
 {
+    if (!allowPublicFormSubmission('order')) {
+        return;
+    }
+
     $settings = getSiteSettings();
     $validation = validateOrderRequestData($_POST, $settings);
 
@@ -29,6 +33,10 @@ function handleOrderForm(): void
 
 function handleQuestionForm(): void
 {
+    if (!allowPublicFormSubmission('question')) {
+        return;
+    }
+
     $input = $_POST;
     $input['message'] = postText('message');
     $validation = validateQuestionRequestData($input);
@@ -47,6 +55,10 @@ function handleQuestionForm(): void
 
 function handleSubscribeForm(): void
 {
+    if (!allowPublicFormSubmission('subscribe')) {
+        return;
+    }
+
     $validation = validateSubscriberRequestData($_POST);
 
     if ($validation['errors'] !== []) {
@@ -64,6 +76,30 @@ function handleSubscribeForm(): void
     );
 
     respondFormSuccess($message, 'first-cup');
+}
+
+function allowPublicFormSubmission(string $formType): bool
+{
+    $limits = APP_CONFIG['public_form_limits'];
+    $windowSeconds = (int) $limits['window_seconds'];
+    if (consumePublicFormLimit($formType, getClientIp(), (int) $limits[$formType], $windowSeconds)) {
+        return true;
+    }
+
+    $message = 'Слишком много отправок. Попробуй снова через 15 минут.';
+    header('Retry-After: ' . $windowSeconds);
+    if (isJsonRequest()) {
+        sendJson(['success' => false, 'errors' => ['form' => $message]], 429);
+    }
+
+    http_response_code(429);
+    echo renderTemplate('pages/error', [
+        'status' => 429,
+        'title' => 'Слишком много отправок',
+        'message' => $message,
+    ]);
+
+    return false;
 }
 
 function respondFormSuccess(string $message, string $anchor): void

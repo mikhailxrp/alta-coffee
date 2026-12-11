@@ -67,9 +67,19 @@ function validateUploadedImageFile(?array $file, bool $isRequired): array
         return ['error' => 'Файл должен быть изображением JPG, PNG или WebP.', 'mime' => null];
     }
 
+    if (($config['extension_mime_types'][$extension] ?? null) !== $detectedMime) {
+        return ['error' => 'Расширение файла не соответствует формату изображения.', 'mime' => null];
+    }
+
     $imageInfo = getimagesize($tmpPath);
     if (!is_array($imageInfo) || (int) $imageInfo[0] < 1 || (int) $imageInfo[1] < 1) {
         return ['error' => 'Файл повреждён или не является изображением.', 'mime' => null];
+    }
+
+    if ((int) $imageInfo[0] > (int) $config['max_dimension']
+        || (int) $imageInfo[1] > (int) $config['max_dimension']
+        || (int) $imageInfo[0] * (int) $imageInfo[1] > (int) $config['max_pixels']) {
+        return ['error' => 'Изображение слишком большое: максимум 6000 пикселей на сторону и 12 мегапикселей.', 'mime' => null];
     }
 
     return ['error' => null, 'mime' => $detectedMime];

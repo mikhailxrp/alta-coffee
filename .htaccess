@@ -19,6 +19,8 @@ DirectoryIndex index.php
     RewriteRule ^(server|docs|bin)(/|$) - [F,L,NC]
     RewriteRule (^|/)\. - [F,L]
 
+    RewriteRule ^uploads/.*(?<!\.webp)$ - [F,L,NC]
+
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [QSA,L]
 </IfModule>

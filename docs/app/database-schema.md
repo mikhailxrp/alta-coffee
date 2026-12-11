@@ -33,6 +33,19 @@
 | `ip` | `TEXT NOT NULL` | IP-адрес клиента |
 | `attempted_at` | `TEXT NOT NULL` | Время неудачной попытки |
 
+### `public_form_limits` — счётчики публичных форм
+
+Миграция `004-public-form-limits.sql`. Составной первичный ключ `(form_type, ip_hash)`.
+Индекс `idx_public_form_limits_window (window_started_at)` для удаления истёкших окон.
+Правила — [request-protection.md](../product/logic/request-protection.md).
+
+| Поле | Тип | Описание |
+|------|-----|----------|
+| `form_type` | `TEXT NOT NULL` | `order`, `question` или `subscribe` |
+| `ip_hash` | `TEXT NOT NULL` | SHA-256 адреса из `REMOTE_ADDR` |
+| `window_started_at` | `INTEGER NOT NULL` | Начало окна, Unix timestamp |
+| `attempts` | `INTEGER NOT NULL CHECK (attempts > 0)` | Число разрешённых попыток |
+
 ### `site_settings` — настройки лендинга
 
 Хранит ровно одну запись (`id = 1`).

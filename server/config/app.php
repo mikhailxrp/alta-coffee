@@ -30,6 +30,14 @@ return [
     'auth' => [
         'max_login_attempts' => 5,
         'lockout_minutes' => 15,
+        'idle_timeout_seconds' => 30 * 60,
+        'absolute_timeout_seconds' => 8 * 60 * 60,
+    ],
+    'public_form_limits' => [
+        'window_seconds' => 15 * 60,
+        'order' => 5,
+        'question' => 3,
+        'subscribe' => 5,
     ],
     'admin_live_poll_seconds' => 15,
     'campaign_batch_size' => 20,
