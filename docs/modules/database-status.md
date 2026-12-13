@@ -34,17 +34,44 @@
 
 ## Уведомления на странице
 
-Сообщения о состоянии схемы («Все миграции применены», «Есть неприменённые миграции»,
-«Файла нет на диске») выводятся как flash-уведомления админки: с крестиком, автоскрытием
-через 5 с (ошибки — через 8 с) и паузой, пока на них держат курсор или фокус.
-Их обрабатывает `initAdminFlash()` из `assets/js/modules/admin-flash.js`.
+Уведомления выводятся как flash-сообщения админки: с крестиком, автоскрытием через 5 с
+(ошибки — через 8 с) и паузой, пока на них держат курсор или фокус. Их обрабатывает
+`initAdminFlash()` из `assets/js/modules/admin-flash.js`.
+
+- «Применены новые миграции — версия БД N» показывается **однократно**: контроллер
+  сравнивает текущую версию с сохранённой в сессии (`admin_database_seen_version`)
+  и обновляет её. При обычном заходе на страницу без изменений уведомлений нет.
+- «Есть неприменённые миграции» и «Файла нет на диске» показываются, пока проблема
+  не устранена: это требует действий администратора.
+- Ошибки имеют приоритет: если есть неприменённые миграции, уведомление об успехе
+  не выводится.
 
 ## Файлы
 
 - маршрут — `server/config/routes.php` (`GET /admin/database`);
 - контроллер — `server/app/controllers/admin/database-controller.php`;
 - модель — `server/app/models/migration-model.php`;
-- сервис — `server/app/services/database-status-service.php`;
+- сервисы — `server/app/services/database-status-service.php`, `server/app/services/database-backup-service.php`;
 - описания миграций — `server/config/migrations.php`;
-- шаблон — `server/templates/admin/database.tpl`;
+- шаблоны — `server/templates/admin/database.tpl`, `server/templates/admin/database-backup.tpl`,
+  вкладки — `server/templates/components/admin-database-tabs.tpl`;
 - пункт навигации — `getAdminNavigationItems()` в `server/app/core/view.php`.
+
+## Резервная копия
+
+Вкладка `/admin/database/backup` позволяет скачать базу на компьютер.
+
+| Метод | Путь | Что делает |
+|-------|------|------------|
+| GET | `/admin/database/backup` | Страница с кнопкой «Скачать копию БД» |
+| GET | `/admin/database/backup/download` | Создаёт снимок и отдаёт файл `alta-coffee-ГГГГ-ММ-ДД-ЧЧММ.sqlite` |
+
+- Снимок создаётся через `VACUUM INTO` в каталог `server/storage/backups`: это
+  согласованная копия, сайт не нужно останавливать.
+- Временный файл удаляется сразу после отправки; копии старше часа подчищаются
+  при следующем запросе к скачиванию.
+- Если каталог недоступен для записи, страница показывает предупреждение
+  с правами на `server/storage`.
+- Скачивание доступно только администратору, как и остальные страницы `/admin/*`;
+  каталог `server/` закрыт от HTTP, копии в docroot не попадают.
+- Скачивание — `GET`, без CSRF, как экспорт подписчиков в CSV.

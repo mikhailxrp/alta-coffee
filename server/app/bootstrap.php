@@ -79,6 +79,7 @@ require_once __DIR__ . '/services/mailer-service.php';
 require_once __DIR__ . '/services/notification-service.php';
 require_once __DIR__ . '/services/newsletter-service.php';
 require_once __DIR__ . '/services/database-status-service.php';
+require_once __DIR__ . '/services/database-backup-service.php';
 require_once __DIR__ . '/controllers/landing-controller.php';
 require_once __DIR__ . '/controllers/form-controller.php';
 require_once __DIR__ . '/controllers/unsubscribe-controller.php';

@@ -8,6 +8,9 @@
 		</div>
 	</div>
 
+	<?= renderTemplate('components/admin-database-tabs', ['activeTab' => 'status']) ?>
+
+<?php if ($notices !== []): ?>
 	<div class="admin-section__notices" role="status" aria-live="polite" data-admin-flash-list>
 <?php foreach ($notices as $notice): ?>
 		<div
@@ -39,6 +42,7 @@
 		</div>
 <?php endforeach; ?>
 	</div>
+<?php endif; ?>
 
 	<ul class="admin-card__grid">
 		<li>

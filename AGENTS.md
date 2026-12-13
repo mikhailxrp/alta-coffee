@@ -260,7 +260,7 @@
 | [admin-live.md](docs/modules/admin-live.md) | Автообновление сводки и списка заказов в админке через опрос `fetch` |
 | [content-editor.md](docs/modules/content-editor.md) | Визуальный редактор текстов лендинга (`/admin/editor`), хуки `data-content-*` и API сохранения |
 | [newsletter.md](docs/modules/newsletter.md) | Макет писем, рендер рассылок, пакетная отправка `send-batch`, блокировка и JS прогресса |
-| [database-status.md](docs/modules/database-status.md) | Страница «База данных»: версия схемы, применённые миграции, описания и статистика SQLite |
+| [database-status.md](docs/modules/database-status.md) | Страница «База данных»: версия схемы, миграции и скачивание резервной копии SQLite |
 
 ### Интеграции (`docs/integrations/`)
 

@@ -89,14 +89,8 @@ function getDatabaseStatus(): array
         ];
     }
 
-    if ($notices === []) {
-        $notices[] = [
-            'type' => 'success',
-            'message' => 'Все миграции применены, схема БД актуальна.',
-        ];
-    }
-
     return [
+        'databaseVersion' => $databaseVersion,
         'databaseVersionLabel' => $databaseVersion > 0 ? (string) $databaseVersion : '—',
         'appliedCount' => $appliedCount,
         'totalCount' => count($migrationFiles),

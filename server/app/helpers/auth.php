@@ -50,6 +50,13 @@ function loginAdminSession(array $admin): void
 
 function logoutAdminSession(): void
 {
-    unset($_SESSION['admin_id'], $_SESSION['admin_login'], $_SESSION['admin_login_at'], $_SESSION['admin_active_at'], $_SESSION['csrf_token']);
+    unset(
+        $_SESSION['admin_id'],
+        $_SESSION['admin_login'],
+        $_SESSION['admin_login_at'],
+        $_SESSION['admin_active_at'],
+        $_SESSION['csrf_token'],
+        $_SESSION['admin_database_seen_version']
+    );
     session_regenerate_id(true);
 }
