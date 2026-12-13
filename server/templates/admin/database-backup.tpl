@@ -30,9 +30,10 @@
 	<div class="admin-section__notices" role="status" aria-live="polite" data-admin-flash-list>
 		<div class="notify notify--error notify--dismissible" data-admin-flash data-flash-type="error">
 			<p class="notify__text">
-				Создание копии требует SQLite 3.27 или новее. На сервере:
-				<?= e($sqliteVersion !== '' ? $sqliteVersion : 'версия неизвестна') ?>.
-				Скачай базу через панель хостинга или обнови SQLite.
+				Для копии нужна SQLite 3.27 или новее либо PHP-расширение sqlite3. На сервере:
+				SQLite <?= e($sqliteVersion !== '' ? $sqliteVersion : 'версия неизвестна') ?>,
+				расширения sqlite3 нет. Включи sqlite3 в настройках PHP хостинга
+				или скачай базу через панель хостинга.
 			</p>
 			<button class="notify__close" type="button" aria-label="Закрыть уведомление" data-admin-flash-close>
 				<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -47,8 +48,12 @@
 		<div class="admin-card__head">
 			<h2 class="admin-card__title">Резервная копия</h2>
 			<p class="admin-card__label">
-				Копия создаётся командой VACUUM INTO — это согласованный снимок базы,
+<?php if ($isSnapshotSupported): ?>
+				Копия создаётся <?= e($snapshotMethodLabel) ?> — это согласованный снимок базы,
 				его можно делать, пока сайт принимает заявки.
+<?php else: ?>
+				Создать копию на этом сервере нечем — см. уведомление выше.
+<?php endif; ?>
 			</p>
 		</div>
 
@@ -57,7 +62,10 @@
 			Размер: <?= e((string) $databaseSizeLabel) ?> · таблиц: <?= e((string) $tablesCount) ?> ·
 			имя при скачивании: <?= e((string) $backupFileName) ?>
 		</p>
-		<p class="admin-card__hint">SQLite на сервере: <?= e($sqliteVersion !== '' ? $sqliteVersion : 'версия неизвестна') ?></p>
+		<p class="admin-card__hint">
+			SQLite на сервере: <?= e($sqliteVersion !== '' ? $sqliteVersion : 'версия неизвестна') ?> ·
+			расширение sqlite3: <?= $isSqlite3Available ? 'есть' : 'нет' ?>
+		</p>
 		<p class="admin-card__hint">
 			Копия создаётся по нажатию кнопки и удаляется с сервера
 			сразу после скачивания. Открывается в DB Browser for SQLite или другом клиенте.

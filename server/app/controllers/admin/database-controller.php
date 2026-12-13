@@ -49,6 +49,7 @@ function showAdminDatabaseBackup(): void
 {
     $status = getDatabaseStatus();
     $now = new DateTimeImmutable('now');
+    $snapshotMethod = getDatabaseSnapshotMethod();
 
     renderAdminLayout('admin/database-backup', [
         'databasePath' => $status['databasePath'],
@@ -57,7 +58,9 @@ function showAdminDatabaseBackup(): void
         'backupDirectory' => getDatabaseBackupDirectory(),
         'backupFileName' => 'alta-coffee-' . $now->format('Y-m-d-Hi') . '.sqlite',
         'sqliteVersion' => getSqliteVersion(),
-        'isSnapshotSupported' => isDatabaseSnapshotSupported(),
+        'isSnapshotSupported' => $snapshotMethod !== null,
+        'snapshotMethodLabel' => getDatabaseSnapshotMethodLabel($snapshotMethod),
+        'isSqlite3Available' => isSqlite3ExtensionAvailable(),
         'isBackupWritable' => isDatabaseBackupWritable(),
         'csrfToken' => getCsrfToken(),
     ], 'Резервная копия БД — Админка Альта-Кофе', 'database');
@@ -66,7 +69,11 @@ function showAdminDatabaseBackup(): void
 function downloadAdminDatabaseBackup(): void
 {
     if (!isDatabaseSnapshotSupported()) {
-        setFlashMessage('error', 'Создание копии требует SQLite 3.27 или новее. На сервере: ' . getSqliteVersion() . '.');
+        setFlashMessage(
+            'error',
+            'Для копии нужна SQLite 3.27+ или PHP-расширение sqlite3. На сервере: SQLite '
+                . getSqliteVersion() . ', расширения sqlite3 нет.'
+        );
         redirect('/admin/database/backup', 303);
     }
 

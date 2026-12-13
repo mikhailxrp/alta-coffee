@@ -14,9 +14,40 @@ function getSqliteVersion(): string
     return is_string($version) ? $version : '';
 }
 
+/**
+ * Способ создания копии: VACUUM INTO (SQLite 3.27+) или SQLite3::backup()
+ * (расширение sqlite3, работает и на более старой SQLite). null — копию сделать нечем.
+ */
+function getDatabaseSnapshotMethod(): ?string
+{
+    if (version_compare(getSqliteVersion(), '3.27.0', '>=')) {
+        return 'vacuum';
+    }
+
+    if (class_exists('SQLite3') && method_exists('SQLite3', 'backup')) {
+        return 'backup-api';
+    }
+
+    return null;
+}
+
+function getDatabaseSnapshotMethodLabel(?string $method): string
+{
+    return match ($method) {
+        'vacuum' => 'командой VACUUM INTO',
+        'backup-api' => 'через SQLite Online Backup API (SQLite3::backup)',
+        default => '',
+    };
+}
+
 function isDatabaseSnapshotSupported(): bool
 {
-    return version_compare(getSqliteVersion(), '3.27.0', '>=');
+    return getDatabaseSnapshotMethod() !== null;
+}
+
+function isSqlite3ExtensionAvailable(): bool
+{
+    return class_exists('SQLite3');
 }
 
 function isDatabaseBackupWritable(): bool
@@ -43,12 +74,32 @@ function createDatabaseSnapshot(?string $directory = null): string
         . '.sqlite';
     $path = $targetDirectory . '/' . $fileName;
 
-    // VACUUM INTO создаёт согласованную копию даже во время работы сайта.
-    $pdo = getDatabaseConnection();
-    $pdo->exec('VACUUM INTO ' . $pdo->quote($path));
+    $method = getDatabaseSnapshotMethod();
 
-    if (!is_file($path)) {
-        throw new RuntimeException('Не удалось создать резервную копию базы данных.');
+    try {
+        // Оба способа дают согласованную копию даже во время работы сайта.
+        if ($method === 'vacuum') {
+            $pdo = getDatabaseConnection();
+            $pdo->exec('VACUUM INTO ' . $pdo->quote($path));
+        } elseif ($method === 'backup-api') {
+            copyDatabaseWithBackupApi(APP_CONFIG['database_path'], $path);
+        } else {
+            throw new RuntimeException('Нет способа создать копию: нужна SQLite 3.27+ или расширение sqlite3.');
+        }
+
+        if (!is_file($path)) {
+            throw new RuntimeException('Не удалось создать резервную копию базы данных.');
+        }
+    } catch (Throwable $exception) {
+        if (is_file($path)) {
+            try {
+                unlink($path);
+            } catch (Throwable $unlinkException) {
+                error_log('Не удалось удалить неполную резервную копию БД: ' . $unlinkException->getMessage());
+            }
+        }
+
+        throw $exception;
     }
 
     try {
@@ -58,6 +109,33 @@ function createDatabaseSnapshot(?string $directory = null): string
     }
 
     return $path;
+}
+
+/**
+ * Копия через Online Backup API SQLite: работает на SQLite старше 3.27,
+ * где нет VACUUM INTO. Источник открывается без флага CREATE — пустая БД не создастся.
+ */
+function copyDatabaseWithBackupApi(string $sourcePath, string $targetPath): void
+{
+    $source = new SQLite3($sourcePath, SQLITE3_OPEN_READWRITE);
+    $target = null;
+
+    try {
+        $source->enableExceptions(true);
+        $source->busyTimeout(5000);
+
+        $target = new SQLite3($targetPath, SQLITE3_OPEN_READWRITE | SQLITE3_OPEN_CREATE);
+        $target->enableExceptions(true);
+
+        if (!$source->backup($target)) {
+            throw new RuntimeException('SQLite3::backup() вернул ошибку: ' . $source->lastErrorMsg());
+        }
+    } finally {
+        if ($target instanceof SQLite3) {
+            $target->close();
+        }
+        $source->close();
+    }
 }
 
 function removeExpiredDatabaseSnapshots(?string $directory = null, int $lifetimeSeconds = 3600): void
