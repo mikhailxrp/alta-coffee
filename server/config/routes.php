@@ -21,7 +21,7 @@ return [
     ['method' => 'POST', 'path' => '/admin/mail/test', 'handler' => 'sendAdminTestMail'],
     ['method' => 'GET', 'path' => '/admin/database', 'handler' => 'showAdminDatabaseStatus'],
     ['method' => 'GET', 'path' => '/admin/database/backup', 'handler' => 'showAdminDatabaseBackup'],
-    ['method' => 'GET', 'path' => '/admin/database/backup/download', 'handler' => 'downloadAdminDatabaseBackup'],
+    ['method' => 'POST', 'path' => '/admin/database/backup/download', 'handler' => 'downloadAdminDatabaseBackup'],
     ['method' => 'GET', 'path' => '/admin/mail-templates', 'handler' => 'showAdminMailTemplates'],
     ['method' => 'GET', 'path' => '/admin/mail-templates/new', 'handler' => 'showAdminMailTemplateCreateForm'],
     ['method' => 'POST', 'path' => '/admin/mail-templates', 'handler' => 'createAdminMailTemplate'],

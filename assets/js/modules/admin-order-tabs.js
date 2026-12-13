@@ -1,6 +1,7 @@
 const STORAGE_KEY = 'admin_orders_open_tabs';
 const LIST_TAB = 'orders';
 const ORDER_PREFIX = 'order-';
+const NOTICE_HIDE_MS = 8000;
 
 export function initAdminOrderTabs() {
     const workspace = document.querySelector('[data-orders-workspace]');
@@ -25,6 +26,13 @@ export function initAdminOrderTabs() {
 
     function getPanel(name) {
         return panels.querySelector(`[data-admin-tab-panel="${name}"]`);
+    }
+
+    function createPanel(name) {
+        const panel = document.createElement('div');
+        panel.className = 'admin-tabs__panel';
+        panel.dataset.adminTabPanel = name;
+        return panel;
     }
 
     function renderTabs() {
@@ -87,10 +95,18 @@ export function initAdminOrderTabs() {
         renderTabs();
         syncPanels();
 
-        if (name === LIST_TAB || getPanel(name)) return;
+        if (name === LIST_TAB) return;
+        if (getPanel(name)) return;
 
         const id = name.slice(ORDER_PREFIX.length);
-        await loadOrderPanel(id);
+        const placeholder = createPanel(name);
+        placeholder.append(createLoadingCard());
+        panels.append(placeholder);
+        syncPanels();
+
+        if (!loadingIds.has(id)) {
+            await loadOrderPanel(id);
+        }
     }
 
     async function loadOrderPanel(id) {
@@ -100,29 +116,46 @@ export function initAdminOrderTabs() {
         const panelName = ORDER_PREFIX + id;
         let panel = getPanel(panelName);
         if (!(panel instanceof HTMLElement)) {
-            panel = document.createElement('div');
-            panel.className = 'admin-tabs__panel';
-            panel.dataset.adminTabPanel = panelName;
-            panel.append(createLoadingCard());
+            panel = createPanel(panelName);
             panels.append(panel);
-            syncPanels();
         }
+        panel.replaceChildren(createLoadingCard());
+        syncPanels();
 
         try {
             const response = await fetch(`${fragmentBase}${encodeURIComponent(id)}?fragment=1`, {
                 headers: { 'X-Requested-With': 'fetch' },
                 credentials: 'same-origin',
             });
+
+            if (response.status === 404) {
+                if (openTabs.includes(id)) {
+                    closeTab(panelName);
+                    showNotice(`Заказ №${id} не найден — вкладка закрыта.`);
+                }
+                return;
+            }
+
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
             const documentFragment = new DOMParser().parseFromString(await response.text(), 'text/html');
             const sections = [...documentFragment.querySelectorAll('.admin-section')];
             if (sections.length === 0) throw new Error('empty fragment');
 
-            panel.replaceChildren(...sections.map((section) => document.importNode(section, true)));
+            const target = getPanel(panelName);
+            if (!(target instanceof HTMLElement)) return;
+            target.replaceChildren(...sections.map((section) => document.importNode(section, true)));
             syncPanels();
         } catch {
-            window.location.href = `${fragmentBase}${id}`;
+            if (!openTabs.includes(id)) return;
+
+            const target = getPanel(panelName);
+            if (target instanceof HTMLElement) {
+                target.replaceChildren(createErrorCard(() => {
+                    loadOrderPanel(id);
+                }));
+                syncPanels();
+            }
         } finally {
             loadingIds.delete(id);
         }
@@ -138,22 +171,72 @@ export function initAdminOrderTabs() {
             panel.remove();
         }
 
-        if (activeTab === name) {
-            activeTab = LIST_TAB;
-            if (!getPanel(LIST_TAB)) {
-                window.location.href = listUrl;
-                return;
-            }
+        if (activeTab !== name) {
+            renderTabs();
+            syncPanels();
+            return;
+        }
+
+        const fallback = openTabs.length > 0
+            ? ORDER_PREFIX + openTabs[openTabs.length - 1]
+            : LIST_TAB;
+        activeTab = fallback;
+
+        if (fallback === LIST_TAB && !getPanel(LIST_TAB)) {
+            window.location.href = listUrl;
+            return;
         }
 
         renderTabs();
         syncPanels();
+
+        if (!getPanel(fallback)) {
+            activateTab(fallback);
+        }
     }
 
     function openOrder(id) {
         openTabs = addTab(openTabs, id);
         writeOpenTabs(openTabs);
         activateTab(ORDER_PREFIX + id);
+    }
+
+    function showNotice(message) {
+        let container = workspace.querySelector('[data-tab-notices]');
+        if (!(container instanceof HTMLElement)) {
+            container = document.createElement('div');
+            container.className = 'admin-section__notices';
+            container.dataset.tabNotices = '';
+            container.setAttribute('role', 'status');
+            container.setAttribute('aria-live', 'polite');
+            workspace.prepend(container);
+        }
+
+        const notice = document.createElement('div');
+        notice.className = 'notify notify--error notify--dismissible';
+
+        const text = document.createElement('p');
+        text.className = 'notify__text';
+        text.textContent = message;
+
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'notify__close';
+        close.textContent = '×';
+        close.setAttribute('aria-label', 'Закрыть уведомление');
+        close.addEventListener('click', () => removeNotice(notice, container));
+
+        notice.append(text, close);
+        container.prepend(notice);
+
+        window.setTimeout(() => removeNotice(notice, container), NOTICE_HIDE_MS);
+    }
+
+    function removeNotice(notice, container) {
+        notice.remove();
+        if (container instanceof HTMLElement && container.isConnected && container.children.length === 0) {
+            container.remove();
+        }
     }
 
     document.addEventListener('click', (event) => {
@@ -182,6 +265,24 @@ function createLoadingCard() {
     text.textContent = 'Загружаем заказ…';
 
     card.append(text);
+    return card;
+}
+
+function createErrorCard(onRetry) {
+    const card = document.createElement('div');
+    card.className = 'admin-card';
+
+    const text = document.createElement('p');
+    text.className = 'admin-card__label';
+    text.textContent = 'Не удалось загрузить заказ. Проверь соединение и попробуй ещё раз.';
+
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'btn btn--secondary';
+    retry.textContent = 'Повторить';
+    retry.addEventListener('click', onRetry);
+
+    card.append(text, retry);
     return card;
 }
 
