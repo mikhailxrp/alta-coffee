@@ -117,6 +117,7 @@
 | [docs/specs/theming.md](docs/specs/theming.md) | Единая светлая цветовая схема |
 | [docs/specs/js.md](docs/specs/js.md) | Любой JS, модули, формы, fetch, уведомления, сборка `main.js` |
 | [docs/specs/deploy.md](docs/specs/deploy.md) | Подготовка к публикации на хостинге, `.htaccess`, кеш, графика и SEO-файлы |
+| [docs/specs/deploy-checklist.md](docs/specs/deploy-checklist.md) | Выгрузка на хостинг: что не грузить, миграции, проверки и откат |
 
 ## Смыслы, структура и тексты лендинга — [docs/product/specs.md](docs/product/specs.md)
 
