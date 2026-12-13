@@ -67,6 +67,8 @@ return [
     ['method' => 'POST', 'path' => '/admin/reviews/{id}/move', 'handler' => 'moveAdminReview'],
     ['method' => 'POST', 'path' => '/admin/reviews/{id}/toggle', 'handler' => 'toggleAdminReview'],
     ['method' => 'GET', 'path' => '/admin/orders', 'handler' => 'showAdminOrders'],
+    ['method' => 'GET', 'path' => '/admin/orders/{id}', 'handler' => 'showAdminOrder'],
+    ['method' => 'POST', 'path' => '/admin/orders/{id}/comment', 'handler' => 'addAdminOrderComment'],
     ['method' => 'GET', 'path' => '/admin/live/orders', 'handler' => 'getAdminOrdersLiveData'],
     ['method' => 'POST', 'path' => '/admin/orders/{id}/status', 'handler' => 'updateAdminOrderStatus'],
     ['method' => 'GET', 'path' => '/admin/questions', 'handler' => 'showAdminQuestions'],

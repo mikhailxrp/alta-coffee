@@ -67,6 +67,11 @@ function showAdminOrders(): void
     renderAdminLayout('admin/orders/index', $viewData, 'Заказы — Админка Альта-Кофе', 'orders');
 }
 
+function isOrderFragmentRequest(): bool
+{
+    return is_string($_GET['fragment'] ?? null) && $_GET['fragment'] === '1';
+}
+
 function getAdminOrdersLiveData(): void
 {
     session_write_close();
@@ -101,7 +106,90 @@ function updateAdminOrderStatus(int $id): void
         setFlashMessage('success', 'Статус заказа обновлён.');
     }
 
+    $returnTo = is_string($_POST['return_to'] ?? null) ? trim($_POST['return_to']) : '';
+    if ($returnTo === 'detail') {
+        redirect('/admin/orders/' . $id, 303);
+    }
+
     redirect(buildOrdersReturnUrl($_POST), 303);
+}
+
+function showAdminOrder(int $id): void
+{
+    $order = findOrderById($id);
+    if ($order === null) {
+        http_response_code(404);
+        echo renderTemplate('pages/404');
+        return;
+    }
+
+    $timezone = new DateTimeZone(APP_CONFIG['timezone']);
+    $pickupParts = formatOrderPickupDisplay((string) $order['pickup_at'], $timezone);
+    $statusLabels = getOrderStatusLabels();
+    $categoryLabels = getProductCategoryLabels();
+    $status = (string) $order['status'];
+    $note = (string) $order['note'];
+
+    $comments = [];
+    foreach (getOrderComments($id) as $comment) {
+        $comments[] = [
+            'author' => (string) $comment['author_login'],
+            'created_label' => formatAdminDateTime((string) $comment['created_at']),
+            'body' => (string) $comment['body'],
+        ];
+    }
+
+    $viewData = [
+        'order' => [
+            'id' => (int) $order['id'],
+            'status' => $status,
+            'status_label' => $statusLabels[$status] ?? $status,
+            'pickup_date_label' => $pickupParts['date'],
+            'pickup_time_label' => $pickupParts['time'],
+            'item_title' => (string) $order['item_title'],
+            'formatted_price' => formatPrice((int) $order['item_price']),
+            'category_label' => $categoryLabels[(string) $order['category']] ?? (string) $order['category'],
+            'name' => (string) $order['name'],
+            'phone' => (string) $order['phone'],
+            'phone_href' => formatPhoneHref((string) $order['phone']),
+            'note' => $note !== '' ? $note : '—',
+            'created_label' => formatAdminDateTime((string) $order['created_at']),
+            'updated_label' => formatAdminDateTime((string) $order['updated_at']),
+        ],
+        'statusLabels' => $statusLabels,
+        'comments' => $comments,
+        'csrfToken' => getCsrfToken(),
+    ];
+
+    if (isOrderFragmentRequest()) {
+        echo renderTemplate('admin/orders/show', $viewData);
+        return;
+    }
+
+    renderAdminLayout('admin/orders/show', $viewData, 'Заказ №' . $id . ' — Админка Альта-Кофе', 'orders');
+}
+
+function addAdminOrderComment(int $id): void
+{
+    $order = findOrderById($id);
+    if ($order === null) {
+        http_response_code(404);
+        echo renderTemplate('pages/404');
+        return;
+    }
+
+    $body = postText('body');
+    $bodyLength = mb_strlen($body, 'UTF-8');
+    if ($bodyLength < 1 || $bodyLength > 1000) {
+        setFlashMessage('error', 'Комментарий должен быть от 1 до 1000 символов.');
+        redirect('/admin/orders/' . $id . '#order-comments-' . $id, 303);
+    }
+
+    $adminId = isset($_SESSION['admin_id']) ? (int) $_SESSION['admin_id'] : null;
+    createOrderComment($id, $adminId, getAuthenticatedAdminLogin(), $body);
+    setFlashMessage('success', 'Комментарий добавлен.');
+
+    redirect('/admin/orders/' . $id . '#order-comments-' . $id, 303);
 }
 
 function buildOrdersReturnUrl(array $post): string

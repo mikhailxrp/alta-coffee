@@ -1,10 +1,19 @@
-<section
-	class="admin-section"
-	aria-labelledby="orders-admin-title"
-	data-live-orders
-	data-live-url="/admin/live/orders"
-	data-live-interval="<?= e((string) $liveIntervalMs) ?>"
+<div
+	class="admin-workspace"
+	data-orders-workspace
+	data-order-fragment-base="/admin/orders/"
 >
+	<div class="admin-tabs" data-admin-tabs role="group" aria-label="Открытые вкладки"></div>
+
+	<div class="admin-tabs__panels" data-admin-tab-panels>
+		<div class="admin-tabs__panel" data-admin-tab-panel="orders">
+			<section
+				class="admin-section"
+				aria-labelledby="orders-admin-title"
+				data-live-orders
+				data-live-url="/admin/live/orders"
+				data-live-interval="<?= e((string) $liveIntervalMs) ?>"
+			>
 	<div class="admin-toolbar">
 		<div>
 			<h1 class="admin-toolbar__title" id="orders-admin-title">Заказы</h1>
@@ -80,6 +89,7 @@
 					<th class="admin-table__cell admin-table__cell--head" scope="col">Телефон</th>
 					<th class="admin-table__cell admin-table__cell--head" scope="col">Комментарий</th>
 					<th class="admin-table__cell admin-table__cell--head" scope="col">Статус</th>
+					<th class="admin-table__cell admin-table__cell--head admin-table__cell--actions" scope="col">Действия</th>
 				</tr>
 			</thead>
 			<tbody data-live-rows data-live-signature="<?= e($signature) ?>">
@@ -117,4 +127,7 @@
 			'statusFilter' => $statusFilter,
 		]) ?>
 	</template>
-</section>
+			</section>
+		</div>
+	</div>
+</div>

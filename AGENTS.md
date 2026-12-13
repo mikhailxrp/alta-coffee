@@ -262,6 +262,7 @@
 | [content-editor.md](docs/modules/content-editor.md) | Визуальный редактор текстов лендинга (`/admin/editor`), хуки `data-content-*` и API сохранения |
 | [newsletter.md](docs/modules/newsletter.md) | Макет писем, рендер рассылок, пакетная отправка `send-batch`, блокировка и JS прогресса |
 | [database-status.md](docs/modules/database-status.md) | Страница «База данных»: версия схемы, миграции и скачивание резервной копии SQLite |
+| [order-detail.md](docs/modules/order-detail.md) | Карточка заказа `/admin/orders/{id}`: данные, смена статуса и внутренние комментарии |
 
 ### Интеграции (`docs/integrations/`)
 

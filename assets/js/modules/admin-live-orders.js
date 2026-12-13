@@ -131,6 +131,12 @@ function buildOrderRow(template, order) {
         phoneLink.href = order.phoneHref;
     }
 
+    row.querySelectorAll('[data-order-open]').forEach((link) => {
+        if (!(link instanceof HTMLAnchorElement)) return;
+        link.href = `/admin/orders/${idText}`;
+        link.dataset.orderId = idText;
+    });
+
     const form = row.querySelector('[data-order-status-form]');
     if (form instanceof HTMLFormElement) {
         form.action = `/admin/orders/${idText}/status`;

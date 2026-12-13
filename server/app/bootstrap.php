@@ -52,6 +52,7 @@ require_once __DIR__ . '/models/admin-model.php';
 require_once __DIR__ . '/models/login-attempt-model.php';
 require_once __DIR__ . '/models/public-form-limit-model.php';
 require_once __DIR__ . '/models/order-model.php';
+require_once __DIR__ . '/models/order-comment-model.php';
 require_once __DIR__ . '/models/question-model.php';
 require_once __DIR__ . '/models/subscriber-model.php';
 require_once __DIR__ . '/models/content-block-model.php';

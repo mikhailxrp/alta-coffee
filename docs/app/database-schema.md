@@ -139,6 +139,20 @@
 | `created_at` | `TEXT NOT NULL` | Дата создания |
 | `updated_at` | `TEXT NOT NULL` | Дата изменения |
 
+### `order_comments` — внутренние комментарии к заказам
+
+Миграция `005-order-comments.sql`. Индекс: `idx_order_comments_order (order_id, created_at)`.
+Комментарии видны только в админке, гостю не показываются.
+
+| Поле | Тип | Описание |
+|------|-----|----------|
+| `id` | `INTEGER PRIMARY KEY` | Идентификатор |
+| `order_id` | `INTEGER NOT NULL REFERENCES orders (id) ON DELETE CASCADE` | Заказ |
+| `admin_id` | `INTEGER REFERENCES admins (id) ON DELETE SET NULL` | Автор-администратор |
+| `author_login` | `TEXT NOT NULL` | Логин автора на момент записи |
+| `body` | `TEXT NOT NULL` | Текст комментария (1–1000 символов) |
+| `created_at` | `TEXT NOT NULL` | Время по Москве |
+
 ### `questions` — вопросы бариста
 
 | Поле | Тип | Описание |

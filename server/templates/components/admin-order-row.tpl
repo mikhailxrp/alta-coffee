@@ -8,11 +8,27 @@ $statusRowClass = in_array($orderStatus, ['new', 'done', 'cancelled'], true)
 ?>
 <tr class="admin-table__row<?= e($statusRowClass) ?>" data-order-id="<?= e((string) $orderId) ?>">
 	<th class="admin-table__cell admin-table__cell--nowrap" scope="row">
-		<span class="admin-table__primary" data-field="pickupTimeLabel"><?= e((string) ($order['pickupTimeLabel'] ?? '')) ?></span>
+		<a
+			class="admin-table__link"
+			data-field-href="orderHref"
+			data-order-open
+			data-order-id="<?= e((string) $orderId) ?>"
+			href="/admin/orders/<?= e((string) $orderId) ?>"
+		>
+			<span class="admin-table__primary" data-field="pickupTimeLabel"><?= e((string) ($order['pickupTimeLabel'] ?? '')) ?></span>
+		</a>
 		<span class="admin-table__meta" data-field="pickupDateLabel"><?= e((string) ($order['pickupDateLabel'] ?? '')) ?></span>
 	</th>
 	<td class="admin-table__cell">
-		<span class="admin-table__primary" data-field="itemTitle"><?= e((string) ($order['itemTitle'] ?? '')) ?></span>
+		<a
+			class="admin-table__link"
+			data-field-href="orderHref"
+			data-order-open
+			data-order-id="<?= e((string) $orderId) ?>"
+			href="/admin/orders/<?= e((string) $orderId) ?>"
+		>
+			<span class="admin-table__primary" data-field="itemTitle"><?= e((string) ($order['itemTitle'] ?? '')) ?></span>
+		</a>
 		<span class="admin-table__meta">
 			<span data-field="formattedPrice"><?= e((string) ($order['formattedPrice'] ?? '')) ?></span> · <span data-field="categoryLabel"><?= e((string) ($order['categoryLabel'] ?? '')) ?></span>
 		</span>
@@ -54,5 +70,16 @@ $statusRowClass = in_array($orderStatus, ['new', 'done', 'cancelled'], true)
 			</select>
 			<button class="btn btn--secondary admin-table__btn" type="submit">Сохранить</button>
 		</form>
+	</td>
+	<td class="admin-table__cell admin-table__cell--actions">
+		<a
+			class="btn btn--secondary admin-table__btn admin-table__btn--compact"
+			data-field-href="orderHref"
+			data-order-open
+			data-order-id="<?= e((string) $orderId) ?>"
+			href="/admin/orders/<?= e((string) $orderId) ?>"
+		>
+			Открыть
+		</a>
 	</td>
 </tr>
