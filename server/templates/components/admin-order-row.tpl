@@ -10,7 +10,6 @@ $statusRowClass = in_array($orderStatus, ['new', 'done', 'cancelled'], true)
 	<th class="admin-table__cell admin-table__cell--nowrap" scope="row">
 		<a
 			class="admin-table__link"
-			data-field-href="orderHref"
 			data-order-open
 			data-order-id="<?= e((string) $orderId) ?>"
 			href="/admin/orders/<?= e((string) $orderId) ?>"
@@ -22,7 +21,6 @@ $statusRowClass = in_array($orderStatus, ['new', 'done', 'cancelled'], true)
 	<td class="admin-table__cell">
 		<a
 			class="admin-table__link"
-			data-field-href="orderHref"
 			data-order-open
 			data-order-id="<?= e((string) $orderId) ?>"
 			href="/admin/orders/<?= e((string) $orderId) ?>"
@@ -74,7 +72,6 @@ $statusRowClass = in_array($orderStatus, ['new', 'done', 'cancelled'], true)
 	<td class="admin-table__cell admin-table__cell--actions">
 		<a
 			class="btn btn--secondary admin-table__btn admin-table__btn--compact"
-			data-field-href="orderHref"
 			data-order-open
 			data-order-id="<?= e((string) $orderId) ?>"
 			href="/admin/orders/<?= e((string) $orderId) ?>"

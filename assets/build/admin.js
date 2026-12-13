@@ -860,6 +860,12 @@ __modules['modules/admin-order-tabs.js'] = (() => {
                     credentials: 'same-origin',
                 });
 
+                // Сессия истекла: сервер перенаправил на страницу входа — уходим туда.
+                if (response.redirected) {
+                    window.location.href = response.url;
+                    return;
+                }
+
                 if (response.status === 404) {
                     if (openTabs.includes(id)) {
                         closeTab(panelName);

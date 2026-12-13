@@ -77,7 +77,7 @@
 }
 
 .admin-tabs__tab.is-active .admin-tabs__close:hover {
-    background-color: var(--color-accent-hover);
+    background-color: var(--admin-tabs-close-active-hover-bg);
     color: var(--admin-nav-link-active-color);
 }
 

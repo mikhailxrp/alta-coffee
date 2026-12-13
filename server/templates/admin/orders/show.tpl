@@ -3,7 +3,6 @@
 	data-orders-workspace
 	data-order-fragment-base="/admin/orders/"
 	data-current-order-id="<?= e((string) $order['id']) ?>"
-	data-current-order-label="Заказ №<?= e((string) $order['id']) ?>"
 >
 	<div class="admin-tabs" data-admin-tabs role="group" aria-label="Открытые вкладки"></div>
 

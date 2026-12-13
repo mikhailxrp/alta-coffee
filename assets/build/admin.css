@@ -305,6 +305,10 @@
 }
 
 :root {
+    --admin-tabs-close-active-hover-bg: var(--color-accent-hover);
+}
+
+:root {
     --admin-card-bg:                   var(--color-bg-surface);
     --admin-card-color:                var(--color-text-primary);
     --admin-card-muted-color:          var(--color-text-secondary);
@@ -2037,7 +2041,7 @@ h3 {
 }
 
 .admin-tabs__tab.is-active .admin-tabs__close:hover {
-    background-color: var(--color-accent-hover);
+    background-color: var(--admin-tabs-close-active-hover-bg);
     color: var(--admin-nav-link-active-color);
 }
 
