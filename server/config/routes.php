@@ -19,6 +19,7 @@ return [
     ['method' => 'GET', 'path' => '/admin/mail', 'handler' => 'showAdminMailSettings'],
     ['method' => 'POST', 'path' => '/admin/mail', 'handler' => 'updateAdminMailSettings'],
     ['method' => 'POST', 'path' => '/admin/mail/test', 'handler' => 'sendAdminTestMail'],
+    ['method' => 'GET', 'path' => '/admin/database', 'handler' => 'showAdminDatabaseStatus'],
     ['method' => 'GET', 'path' => '/admin/mail-templates', 'handler' => 'showAdminMailTemplates'],
     ['method' => 'GET', 'path' => '/admin/mail-templates/new', 'handler' => 'showAdminMailTemplateCreateForm'],
     ['method' => 'POST', 'path' => '/admin/mail-templates', 'handler' => 'createAdminMailTemplate'],

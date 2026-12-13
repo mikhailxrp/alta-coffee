@@ -1188,6 +1188,12 @@ h3 {
     min-width: 0;
 }
 
+.admin-section__notices {
+    display: grid;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
 .admin-layout__flashes {
     display: grid;
     gap: var(--space-3);
@@ -1382,6 +1388,13 @@ h3 {
     border: var(--border-width) solid var(--admin-card-border-color);
     background-color: var(--admin-card-preview-bg);
     padding: var(--space-2);
+}
+
+.admin-card__hint,
+.admin-card__path {
+    font-size: var(--font-size-xs);
+    color: var(--admin-card-muted-color);
+    overflow-wrap: anywhere;
 }
 
 .admin-table__wrap {

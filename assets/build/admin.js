@@ -240,17 +240,15 @@ __modules['modules/admin-flash.js'] = (() => {
     const CLOSE_ANIMATION_MS = 240;
 
     function initAdminFlash() {
-        const list = document.querySelector('[data-admin-flash-list]');
-        if (!(list instanceof HTMLElement)) return;
-
-        const items = list.querySelectorAll('[data-admin-flash]');
-        if (!items.length) return;
-
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        items.forEach((item) => {
-            if (!(item instanceof HTMLElement)) return;
-            setupFlashItem(item, list, prefersReducedMotion);
+        document.querySelectorAll('[data-admin-flash-list]').forEach((list) => {
+            if (!(list instanceof HTMLElement)) return;
+
+            list.querySelectorAll('[data-admin-flash]').forEach((item) => {
+                if (!(item instanceof HTMLElement)) return;
+                setupFlashItem(item, list, prefersReducedMotion);
+            });
         });
     }
 

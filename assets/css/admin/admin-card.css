@@ -140,3 +140,10 @@
     background-color: var(--admin-card-preview-bg);
     padding: var(--space-2);
 }
+
+.admin-card__hint,
+.admin-card__path {
+    font-size: var(--font-size-xs);
+    color: var(--admin-card-muted-color);
+    overflow-wrap: anywhere;
+}

@@ -82,6 +82,12 @@
     min-width: 0;
 }
 
+.admin-section__notices {
+    display: grid;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
 .admin-layout__flashes {
     display: grid;
     gap: var(--space-3);
