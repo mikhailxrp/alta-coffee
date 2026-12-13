@@ -781,7 +781,7 @@ __modules['modules/admin-order-tabs.js'] = (() => {
             link.addEventListener('click', (event) => {
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
-                activateTab(name);
+                activateTab(name, true);
             });
             wrapper.append(link);
 
@@ -807,7 +807,14 @@ __modules['modules/admin-order-tabs.js'] = (() => {
             });
         }
 
-        async function activateTab(name) {
+        function focusActiveTab() {
+            const link = tabsBar.querySelector('.is-active .admin-tabs__link');
+            if (link instanceof HTMLElement) {
+                link.focus();
+            }
+        }
+
+        async function activateTab(name, restoreFocus = false) {
             if (name === LIST_TAB && !getPanel(LIST_TAB)) {
                 window.location.href = listUrl;
                 return;
@@ -816,6 +823,9 @@ __modules['modules/admin-order-tabs.js'] = (() => {
             activeTab = name;
             renderTabs();
             syncPanels();
+            if (restoreFocus) {
+                focusActiveTab();
+            }
 
             if (name === LIST_TAB) return;
             if (getPanel(name)) return;
@@ -884,6 +894,7 @@ __modules['modules/admin-order-tabs.js'] = (() => {
         }
 
         function closeTab(name) {
+            const restoreFocus = tabsBar.contains(document.activeElement);
             const id = name.slice(ORDER_PREFIX.length);
             openTabs = openTabs.filter((value) => value !== id);
             writeOpenTabs(openTabs);
@@ -896,6 +907,9 @@ __modules['modules/admin-order-tabs.js'] = (() => {
             if (activeTab !== name) {
                 renderTabs();
                 syncPanels();
+                if (restoreFocus) {
+                    focusActiveTab();
+                }
                 return;
             }
 
@@ -911,9 +925,12 @@ __modules['modules/admin-order-tabs.js'] = (() => {
 
             renderTabs();
             syncPanels();
+            if (restoreFocus) {
+                focusActiveTab();
+            }
 
             if (!getPanel(fallback)) {
-                activateTab(fallback);
+                activateTab(fallback, restoreFocus);
             }
         }
 
